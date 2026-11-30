@@ -364,9 +364,15 @@ function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
 }
 
 function unlockedDays() {
-  // Modo de preparación: las 24 casitas están disponibles para probarlas.
-  // Los días aún no personalizados mostrarán su contenido provisional.
-  return 24;
+  // Desbloqueo diario: del 1 al 24 de diciembre de 2026, a las 09:00
+  // en la zona horaria Europe/Madrid. Los días anteriores permanecen abiertos.
+  const p = madridParts();
+  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) return 0;
+  if (p.year > YEAR || (p.year === YEAR && p.month > 12)) return 24;
+  if (p.day < 1) return 0;
+  if (p.day > 24) return 24;
+  const releaseToday = madridToUTC(YEAR, 12, p.day, RELEASE_HOUR);
+  return Date.now() >= releaseToday ? p.day : p.day - 1;
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -630,7 +636,6 @@ modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
 
 function updateCountdown() {
-  const p = madridParts();
   const available = unlockedDays();
   if (available >= 24) {
     document.getElementById("days").textContent = "00";
@@ -641,13 +646,9 @@ function updateCountdown() {
     return;
   }
 
-  let target;
-  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) {
-    target = madridToUTC(YEAR, 12, 1);
-  } else {
-    target = madridToUTC(p.year, p.month, p.day + 1);
-  }
-
+  // El siguiente desbloqueo es siempre el día siguiente al último disponible.
+  const nextDay = available + 1;
+  const target = madridToUTC(YEAR, 12, nextDay, RELEASE_HOUR);
   const remaining = Math.max(0, target - Date.now());
   const d = Math.floor(remaining / 86400000);
   const h = Math.floor(remaining / 3600000) % 24;
@@ -660,10 +661,8 @@ function updateCountdown() {
   document.getElementById("minutes").textContent = pad(m);
   document.getElementById("seconds").textContent = pad(s);
   document.getElementById("countdown-note").textContent =
-    available === 0 ? "La primera casita se abrirá el 1 de diciembre a las 09:00."
-    : `La casita del día ${Math.min(24, p.day + 1)} se abrirá a las 09:00.`;
+    `La casita del día ${nextDay} se abrirá el ${nextDay} de diciembre a las 09:00.`;
 }
-
 function update() {
   updateCountdown();
   const available = unlockedDays();
