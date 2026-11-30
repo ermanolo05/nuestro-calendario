@@ -205,10 +205,11 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .wave-progress{position:absolute;left:0;right:0;bottom:1px;width:100%;height:17px;overflow:visible;pointer-events:none}
 .wave-progress path{fill:none;stroke:#8b623b;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .12s linear}
 .player-controls{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:3px;color:#805b39}
-.player-play{width:42px;height:42px;border:0;border-radius:50%;background:#805333;color:#fff8e9;font-size:17px;cursor:pointer;box-shadow:0 3px 8px #5b351533}
+.player-play{width:42px;height:42px;flex:0 0 42px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:#805333;color:#fff8e9;font-size:0;line-height:1;cursor:pointer;box-shadow:0 3px 8px #5b351533}
+.player-play svg{display:block;width:17px;height:17px;fill:currentColor}
 .player-play:focus-visible,.waveform:focus-visible{outline:2px solid #805333;outline-offset:3px}
-.player-time{font-size:12px;font-variant-numeric:tabular-nums;color:#8a6a4b;min-width:38px}
-.song-player-note{font-size:12px;color:#8a6a4b;margin:12px 0 0}
+.player-time{font-size:12px;font-variant-numeric:tabular-nums;color:#765536;min-width:38px}
+.song-player-note{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;font-size:12px!important;line-height:1.5!important;font-weight:500;color:#765536!important;margin:13px 0 0!important;text-align:center;text-shadow:none!important}
 @media(max-width:480px){.song-player{padding:15px 12px}.waveform{height:76px;gap:2px}.waveform-bar{max-width:4px}.player-play{width:40px;height:40px}}
 
 </style>
@@ -565,7 +566,7 @@ function openDay(day) {
             <div class="waveform" id="day3-waveform" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
             <div class="player-controls">
               <span class="player-time" id="audio-current">0:00</span>
-              <button class="player-play" id="audio-play" type="button" aria-label="Reproducir canción">▶</button>
+              <button class="player-play" id="audio-play" type="button" aria-label="Reproducir canción"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .7.8 1.1 1.4.7l11-7.2a.9.9 0 0 0 0-1.5l-11-7.2c-.6-.4-1.4 0-1.4.8z"/></svg></button>
               <span class="player-time" id="audio-duration">0:00</span>
             </div>
             <p class="song-player-note">Un recuerdo para escuchar siempre que quieras.</p>
@@ -735,19 +736,19 @@ function initDay3Player() {
     if (audio.paused) {
       try { await audio.play(); }
       catch (err) {
-        play.textContent = '!';
+        play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
         play.setAttribute('aria-label', 'No se pudo reproducir. Comprueba que el MP3 esté publicado.');
       }
     } else audio.pause();
   });
-  audio.addEventListener('play', () => { play.textContent = 'Ⅱ'; play.setAttribute('aria-label', 'Pausar canción'); });
-  audio.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', 'Reproducir canción'); });
+  audio.addEventListener('play', () => { play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'; play.setAttribute('aria-label', 'Pausar canción'); });
+  audio.addEventListener('pause', () => { play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4c0 .7.8 1.1 1.4.7l11-7.2a.9.9 0 0 0 0-1.5l-11-7.2c-.6-.4-1.4 0-1.4.8z"/></svg>'; play.setAttribute('aria-label', 'Reproducir canción'); });
   audio.addEventListener('timeupdate', render);
   audio.addEventListener('loadedmetadata', render);
   audio.addEventListener('durationchange', render);
   audio.addEventListener('ended', () => { audio.currentTime = 0; render(); });
   audio.addEventListener('error', () => {
-    play.textContent = '!';
+    play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
     play.setAttribute('aria-label', 'No se pudo cargar el archivo de audio');
   });
   function seek(e) {
