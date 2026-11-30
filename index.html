@@ -206,24 +206,18 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 
 <script>
 /* Vídeo de bienvenida: solo una vez por navegador/dispositivo */
-const INTRO_KEY = "nuestro-primer-ano-intro-visto";
 const introScreen = document.getElementById("intro-screen");
 const introVideo = document.getElementById("intro-video");
 const introStart = document.getElementById("intro-start");
 const introSkip = document.getElementById("intro-skip");
 function finishIntro() {
-  try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {}
   introVideo.pause();
   introScreen.classList.remove("show");
   document.body.classList.remove("intro-open");
 }
-function showIntroIfNeeded() {
-  let seen = false;
-  try { seen = localStorage.getItem(INTRO_KEY) === "1"; } catch (e) {}
-  if (!seen) {
-    introScreen.classList.add("show");
-    document.body.classList.add("intro-open");
-  }
+function showIntroEveryVisit() {
+  introScreen.classList.add("show");
+  document.body.classList.add("intro-open");
 }
 introStart.addEventListener("click", async () => {
   introStart.textContent = "Reproduciendo…";
@@ -236,7 +230,7 @@ introVideo.addEventListener("ended", finishIntro);
 introVideo.addEventListener("error", () => {
   introStart.textContent = "No se ha podido cargar el vídeo";
 });
-showIntroIfNeeded();
+showIntroEveryVisit();
 
 /* CONFIGURACIÓN: diciembre de 2026, desbloqueo a las 09:00 de Alicante */
 const YEAR = 2026;
