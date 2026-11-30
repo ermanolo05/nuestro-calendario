@@ -110,6 +110,16 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .surprise h2{font-size:24px;font-weight:normal;color:#f5d69c;margin:0 0 10px}
 .surprise p{line-height:1.65;color:#f1dfc8;margin:0}
 .surprise .special-note{color:#f2cf89}
+/* Presentación especial de la carta del primer día */
+.surprise.romantic-letter{background:transparent;border:0;padding:0;margin-top:8px;box-shadow:none}
+.letter-paper{position:relative;max-width:620px;margin:0 auto;padding:clamp(24px,5vw,42px);color:#4a3022;background:linear-gradient(145deg,#fff8e9,#f2e3c9);border:1px solid #d5bd94;border-radius:4px;box-shadow:0 12px 30px #0005;text-align:left}
+.letter-paper:before{content:"";position:absolute;inset:9px;border:1px solid #d9c5a2;pointer-events:none}
+.letter-top{position:relative;text-align:center;color:#a4774d;font-family:Georgia,serif;font-size:12px;letter-spacing:3px;margin:0 0 22px}
+.letter-paper h2{position:relative;text-align:center;color:#74472e;font-family:Georgia,serif;font-size:clamp(22px,4vw,29px);font-style:italic;margin:0 0 22px}
+.letter-body{position:relative;font-family:Georgia,'Times New Roman',serif;font-size:clamp(15px,2.4vw,17px);line-height:1.85;color:#4a3022}
+.letter-body p{color:inherit;margin:0 0 15px;line-height:inherit}
+.letter-sign{font-family:Georgia,serif;font-style:italic;text-align:right;color:#815638;margin-top:24px!important}
+.letter-heart{text-align:center;color:#b47755;font-size:19px;margin-top:14px}
 .modal-caption{font-size:11px;color:#c9a987;margin:12px 0 0}
 @media(max-width:520px){
   header{padding-top:27px}
@@ -271,15 +281,30 @@ function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
 function unlockedDays() {
   const now = new Date();
   const p = madridParts(now);
-  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) return 0;
+  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) return 1;
   if (p.year > YEAR || (p.year === YEAR && p.month > 12)) return 24;
   const todayRelease = madridToUTC(YEAR, 12, p.day);
-  return Math.min(24, p.day - (now.getTime() < todayRelease ? 1 : 0));
+  return Math.max(1, Math.min(24, p.day - (now.getTime() < todayRelease ? 1 : 0)));
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
    cada día con vuestras fotos, vídeos, audios y mensajes. */
 function getSurprise(day) {
+  if (day === 1) {
+    return {
+      title: "Para ti, desde el principio",
+      letter: true,
+      paragraphs: [
+        "No sé muy bien cómo empezar esta pequeña aventura, pero sí sé que quería que el primer día fuese para nosotros. Para recordar dónde empezó todo.",
+        "A veces pienso en cómo empezó nuestra historia, en aquellos primeros momentos, en las primeras conversaciones, en las miradas, en los nervios y en esa sensación tan bonita de ir descubriendo poco a poco a una persona que, sin darte cuenta, empieza a convertirse en alguien tan importante.",
+        "Si aquel día, cuando nos hicimos nuestra primera foto, alguien me hubiese contado todo lo que íbamos a vivir juntos, seguramente no habría imaginado ni la mitad.",
+        "Después llegó aquel 20 de diciembre en Altea, cuando te pedí que fueras mi novia. Y desde entonces empezamos a escribir una historia llena de momentos que hoy guardo con muchísimo cariño.",
+        "Quería que este calendario empezase precisamente aquí, recordando nuestros comienzos, porque antes de todos los viajes, las aventuras y las fotografías, estuvimos nosotros, dos personas que decidieron darse una oportunidad.",
+        "Gracias por formar parte de mi vida y por todos los recuerdos que hemos ido creando. Y si algo tengo claro es que todavía nos quedan muchísimas páginas por escribir."
+      ],
+      sign: "Bienvenida a nuestro primer año. Te quiero."
+    };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -337,12 +362,12 @@ function createCalendar() {
 }
 
 function openDay(day) {
-  if (day > unlockedDays()) return;
+  if (day > Math.max(1, unlockedDays())) return;
 
   modalTimers.forEach(clearTimeout);
   modalTimers = [];
   bigHouse.classList.remove("open");
-  surprise.classList.remove("visible");
+  surprise.classList.remove("visible", "romantic-letter");
   surprise.innerHTML = "";
   bigHouse.style.animation = "none";
   void bigHouse.offsetWidth;
@@ -354,10 +379,27 @@ function openDay(day) {
   modalTimers.push(setTimeout(() => bigHouse.classList.add("open"), 350));
   modalTimers.push(setTimeout(() => {
     const content = getSurprise(day);
-    surprise.innerHTML = `
-      <h2 id="surprise-title" class="${content.special ? "special-note" : ""}">${content.title}</h2>
-      <p>${content.text}</p>
-    `;
+    if (content.letter) {
+      surprise.classList.add("romantic-letter");
+      surprise.innerHTML = `
+        <article class="letter-paper">
+          <div class="letter-top">♥ UNA CARTA PARA TI ♥</div>
+          <h2 id="surprise-title">${content.title}</h2>
+          <div class="letter-body">
+            <p><em>Mi niña:</em></p>
+            ${content.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}
+            <p class="letter-sign">${content.sign}</p>
+            <div class="letter-heart">♥</div>
+          </div>
+        </article>
+      `;
+    } else {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <h2 id="surprise-title" class="${content.special ? "special-note" : ""}">${content.title}</h2>
+        <p>${content.text}</p>
+      `;
+    }
     surprise.classList.add("visible");
   }, 1450));
 }
