@@ -145,6 +145,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .song-memory h2{position:relative;font:italic clamp(25px,5vw,34px) Georgia,serif;color:#74472e;margin:0 0 8px}
 .song-subtitle{position:relative;font:italic 14px Georgia,serif;color:#a4774d;margin:0 0 22px}
 .song-intro{position:relative;font:15px/1.8 Georgia,serif;text-align:left;color:#5a3b2b;margin:0 auto 24px;max-width:500px}
+.surprise .song-memory .song-intro{color:#5a3b2b!important;opacity:1!important;text-shadow:none!important}
 .song-section{position:relative;padding:15px 10px;margin:0 auto 10px;max-width:500px;border-top:1px solid #ddc9a9}
 .song-section h3{font:11px Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#a4774d;margin:0 0 10px}
 .song-section p{font:15px/1.8 Georgia,'Times New Roman',serif;color:#4a3022;margin:0}
@@ -575,6 +576,7 @@ function openDay(day) {
           <div class="song-heart">♥</div>
         </article>
       `;
+      initDay3Player();
     } else if (content.photo) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
@@ -688,30 +690,81 @@ for (let i = 0; i < 42; i++) {
   snow.appendChild(flake);
 }
 
-/* Reproductor visual: barras de volumen y línea de progreso ondulada */
-(() => {
+/* Reproductor visual: se inicializa cuando el contenido del día 3 ya existe */
+function initDay3Player() {
   const audio = document.getElementById('day3-audio');
   const wave = document.getElementById('day3-waveform');
   const play = document.getElementById('audio-play');
   const current = document.getElementById('audio-current');
   const duration = document.getElementById('audio-duration');
-  if (!audio || !wave || !play) return;
-  const heights = [22,34,48,29,57,39,68,44,31,53,74,42,60,35,49,78,43,27,56,69,38,51,30,63,45,73,34,55,41,66,28,48,76,37,59,32,70,46,54,25,64,40,72,35,50,61,29,44,68,38,57,31,75,47,59,34,66,42,53,27,71,39,56,33];
-  const bars = heights.map(h => { const b=document.createElement('span'); b.className='waveform-bar'; b.style.setProperty('--bar-height', h+'%'); wave.appendChild(b); return b; });
-  const svgNS='http://www.w3.org/2000/svg';
-  const svg=document.createElementNS(svgNS,'svg'); svg.setAttribute('class','wave-progress'); svg.setAttribute('viewBox','0 0 1000 18'); svg.setAttribute('preserveAspectRatio','none');
-  const path=document.createElementNS(svgNS,'path'); path.setAttribute('d','M0 9 C40 1 60 17 100 9 S160 1 200 9 S260 17 300 9 S360 1 400 9 S460 17 500 9 S560 1 600 9 S660 17 700 9 S760 1 800 9 S860 17 900 9 S960 1 1000 9'); path.setAttribute('pathLength','1000'); svg.appendChild(path); wave.appendChild(svg);
-  const fmt=t=>{if(!Number.isFinite(t))return '0:00';const m=Math.floor(t/60);return m+':'+String(Math.floor(t%60)).padStart(2,'0')};
-  function render(){const pct=audio.duration?audio.currentTime/audio.duration:0;const n=Math.round(pct*bars.length);bars.forEach((b,i)=>b.classList.toggle('played',i<n));path.style.strokeDashoffset=String(1000-pct*1000);current.textContent=fmt(audio.currentTime);duration.textContent=fmt(audio.duration);wave.setAttribute('aria-valuenow',String(Math.round(pct*100)));}
-  play.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{});}else audio.pause();});
-  audio.addEventListener('play',()=>{play.textContent='Ⅱ';play.setAttribute('aria-label','Pausar canción');});
-  audio.addEventListener('pause',()=>{play.textContent='▶';play.setAttribute('aria-label','Reproducir canción');});
-  audio.addEventListener('timeupdate',render); audio.addEventListener('loadedmetadata',render); audio.addEventListener('durationchange',render); audio.addEventListener('ended',()=>{audio.currentTime=0;render();});
-  function seek(e){const r=wave.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));if(audio.duration)audio.currentTime=x*audio.duration;}
-  wave.addEventListener('click',seek);wave.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(audio.duration)audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+(e.key==='ArrowRight'?5:-5)));}});
-  render();
-})();
+  if (!audio || !wave || !play || wave.dataset.ready === 'true') return;
+  wave.dataset.ready = 'true';
 
+  const heights = [22,34,48,29,57,39,68,44,31,53,74,42,60,35,49,78,43,27,56,69,38,51,30,63,45,73,34,55,41,66,28,48,76,37,59,32,70,46,54,25,64,40,72,35,50,61,29,44,68,38,57,31,75,47,59,34,66,42,53,27,71,39,56,33];
+  const bars = heights.map(h => {
+    const b = document.createElement('span');
+    b.className = 'waveform-bar';
+    b.style.setProperty('--bar-height', h + '%');
+    wave.appendChild(b);
+    return b;
+  });
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('class', 'wave-progress');
+  svg.setAttribute('viewBox', '0 0 1000 18');
+  svg.setAttribute('preserveAspectRatio', 'none');
+  const path = document.createElementNS(svgNS, 'path');
+  path.setAttribute('d', 'M0 9 C40 1 60 17 100 9 S160 1 200 9 S260 17 300 9 S360 1 400 9 S460 17 500 9 S560 1 600 9 S660 17 700 9 S760 1 800 9 S860 17 900 9 S960 1 1000 9');
+  path.setAttribute('pathLength', '1000');
+  svg.appendChild(path);
+  wave.appendChild(svg);
+
+  const fmt = t => !Number.isFinite(t) ? '0:00' : Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  function render() {
+    const pct = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.currentTime / audio.duration : 0;
+    const n = Math.round(pct * bars.length);
+    bars.forEach((b, i) => b.classList.toggle('played', i < n));
+    path.style.strokeDashoffset = String(1000 - pct * 1000);
+    current.textContent = fmt(audio.currentTime);
+    duration.textContent = fmt(audio.duration);
+    wave.setAttribute('aria-valuenow', String(Math.round(pct * 100)));
+  }
+
+  play.addEventListener('click', async () => {
+    if (audio.paused) {
+      try { await audio.play(); }
+      catch (err) {
+        play.textContent = '!';
+        play.setAttribute('aria-label', 'No se pudo reproducir. Comprueba que el MP3 esté publicado.');
+      }
+    } else audio.pause();
+  });
+  audio.addEventListener('play', () => { play.textContent = 'Ⅱ'; play.setAttribute('aria-label', 'Pausar canción'); });
+  audio.addEventListener('pause', () => { play.textContent = '▶'; play.setAttribute('aria-label', 'Reproducir canción'); });
+  audio.addEventListener('timeupdate', render);
+  audio.addEventListener('loadedmetadata', render);
+  audio.addEventListener('durationchange', render);
+  audio.addEventListener('ended', () => { audio.currentTime = 0; render(); });
+  audio.addEventListener('error', () => {
+    play.textContent = '!';
+    play.setAttribute('aria-label', 'No se pudo cargar el archivo de audio');
+  });
+  function seek(e) {
+    if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
+    const r = wave.getBoundingClientRect();
+    audio.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * audio.duration;
+  }
+  wave.addEventListener('click', seek);
+  wave.addEventListener('keydown', e => {
+    if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && Number.isFinite(audio.duration)) {
+      e.preventDefault();
+      audio.currentTime = Math.max(0, Math.min(audio.duration, audio.currentTime + (e.key === 'ArrowRight' ? 5 : -5)));
+    }
+  });
+  audio.load();
+  render();
+}
 </script>
 </body>
 </html>
