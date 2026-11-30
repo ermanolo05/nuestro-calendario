@@ -1,0 +1,828 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nuestro primer año ♥</title>
+
+<style>
+:root {
+  --fondo: #21140f;
+  --casa: #493023;
+  --marron: #38251b;
+  --dorado: #f4d18a;
+  --crema: #f6e8d0;
+  --burdeos: #762f39;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #493023 0%, #21140f 65%);
+  color: var(--crema);
+  font-family: Georgia, serif;
+  text-align: center;
+  padding: 30px 16px 50px;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "✦";
+  position: fixed;
+  top: 10%;
+  left: 8%;
+  color: #d6b77c;
+  opacity: .4;
+  font-size: 20px;
+  pointer-events: none;
+}
+
+body::after {
+  content: "✧";
+  position: fixed;
+  bottom: 12%;
+  right: 9%;
+  color: #d6b77c;
+  opacity: .4;
+  font-size: 30px;
+  pointer-events: none;
+}
+
+.encabezado {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.etiqueta {
+  color: var(--dorado);
+  letter-spacing: 4px;
+  font-size: 11px;
+}
+
+h1 {
+  color: var(--crema);
+  font-size: clamp(30px, 6vw, 46px);
+  font-weight: normal;
+  margin: 12px 0;
+}
+
+.subtitulo {
+  color: #d8b98b;
+  font-style: italic;
+  font-size: 15px;
+}
+
+.separador {
+  width: 100px;
+  height: 1px;
+  background: var(--dorado);
+  margin: 25px auto;
+}
+
+#reloj {
+  margin: 25px auto;
+  color: var(--dorado);
+}
+
+.reloj-titulo {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.reloj-numeros {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 15px auto 8px;
+}
+
+.unidad {
+  min-width: 55px;
+}
+
+.unidad strong {
+  display: block;
+  font-size: 29px;
+  font-weight: normal;
+}
+
+.unidad span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #d5bd9c;
+}
+
+#mensajeReloj {
+  color: #d8b98b;
+  font-size: 13px;
+}
+
+/* CALENDARIO */
+
+.calendario {
+  max-width: 700px;
+  margin: 35px auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 13px;
+}
+
+.casa {
+  position: relative;
+  min-height: 120px;
+  background: linear-gradient(145deg, #65402c, #382319);
+  color: var(--crema);
+  border: 1px solid #a17b51;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  padding: 12px 5px;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s;
+}
+
+.casa:hover:not(:disabled) {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #c99b4b;
+}
+
+.numero {
+  display: block;
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.icono {
+  display: block;
+  font-size: 31px;
+}
+
+.estado {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #e8c994;
+}
+
+.casa.bloqueada {
+  opacity: .48;
+  cursor: not-allowed;
+  filter: grayscale(.6);
+}
+
+.casa:disabled {
+  pointer-events: none;
+}
+
+.casa.especial {
+  background: linear-gradient(145deg, #91632e, #53361d);
+  border: 2px solid var(--dorado);
+  box-shadow: 0 0 20px #c99b4b;
+  min-height: 135px;
+  animation: brillo 3s infinite alternate;
+}
+
+.casa.especial .numero {
+  font-size: 31px;
+  color: #ffe6a6;
+}
+
+@keyframes brillo {
+  from { box-shadow: 0 0 10px #a77a3e; }
+  to { box-shadow: 0 0 28px #f4d18a; }
+}
+
+/* MODAL */
+
+#modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(12, 7, 5, .94);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#modal.visible {
+  display: flex;
+  animation: aparecer .5s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.contenido-modal {
+  width: 100%;
+  max-width: 430px;
+  position: relative;
+}
+
+.cerrar {
+  position: absolute;
+  right: 0;
+  top: -38px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+}
+
+/* CASITA ANIMADA */
+
+.escena {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+  margin-bottom: 5px;
+}
+
+.casita {
+  position: relative;
+  width: 190px;
+  height: 180px;
+  margin-top: 65px;
+  animation: entrada .7s ease;
+}
+
+@keyframes entrada {
+  from {
+    transform: scale(.5) translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.techo {
+  position: absolute;
+  top: -65px;
+  left: -12px;
+  width: 214px;
+  height: 105px;
+  background: #a65c36;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  border-bottom: 7px solid #f5e8d2;
+  z-index: 3;
+}
+
+.cuerpo-casa {
+  position: absolute;
+  inset: 0;
+  background: #a65c36;
+  border: 5px solid #f5e8d2;
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: 0 0 35px #a76b3d;
+}
+
+.ventana {
+  position: absolute;
+  top: 28px;
+  width: 30px;
+  height: 35px;
+  background: #ffd98c;
+  box-shadow: 0 0 20px #ffbd52;
+  border: 3px solid #f5e8d2;
+}
+
+.ventana.izquierda { left: 18px; }
+.ventana.derecha { right: 18px; }
+
+.puerta {
+  position: absolute;
+  bottom: 0;
+  left: 63px;
+  width: 64px;
+  height: 112px;
+  background: #54301f;
+  border: 4px solid #f5e8d2;
+  border-radius: 30px 30px 0 0;
+  transform-origin: left center;
+  transform: rotateY(0deg);
+  transition: transform 1.3s cubic-bezier(.2,.8,.2,1);
+  z-index: 5;
+  backface-visibility: visible;
+}
+
+.puerta::after {
+  content: "●";
+  position: absolute;
+  right: 7px;
+  top: 52%;
+  color: var(--dorado);
+  font-size: 12px;
+}
+
+.casita.abierta .puerta {
+  transform: rotateY(-115deg);
+}
+
+/* SORPRESA */
+
+#sorpresa {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all .8s ease;
+  background: var(--marron);
+  border: 1px solid #bd9254;
+  border-radius: 15px;
+  padding: 23px;
+  margin-top: 10px;
+  color: var(--crema);
+}
+
+#sorpresa.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#sorpresa h2 {
+  color: var(--dorado);
+  font-weight: normal;
+}
+
+.especial-texto {
+  color: var(--dorado);
+}
+
+.pie {
+  color: #c9a66c;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 45px;
+}
+
+/* MÓVILES */
+
+@media(max-width: 450px) {
+  body {
+    padding: 25px 12px;
+  }
+
+  .calendario {
+    gap: 8px;
+  }
+
+  .casa {
+    min-height: 95px;
+  }
+
+  .casa.especial {
+    min-height: 110px;
+  }
+
+  .icono {
+    font-size: 26px;
+  }
+
+  .numero {
+    font-size: 22px;
+  }
+
+  .reloj-numeros {
+    gap: 7px;
+  }
+
+  .unidad {
+    min-width: 48px;
+  }
+
+  .unidad strong {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="encabezado">
+  <p class="etiqueta">✦ NUESTRA NAVIDAD ✦</p>
+
+  <h1>Nuestro primer año</h1>
+
+  <p class="subtitulo">
+    24 días, 24 recuerdos y una historia juntos
+  </p>
+
+  <div class="separador"></div>
+</header>
+
+<!-- CONTADOR -->
+
+<div id="reloj"></div>
+
+<!-- CALENDARIO -->
+
+<div class="calendario" id="calendario"></div>
+
+<p class="pie">
+  HECHO CON TODO MI CARIÑO · PARA NOSOTROS ♥
+</p>
+
+<!-- VENTANA DE APERTURA -->
+
+<div id="modal">
+  <div class="contenido-modal">
+
+    <button class="cerrar" onclick="cerrarModal()">×</button>
+
+    <div class="escena">
+      <div class="casita" id="casitaAnimada">
+
+        <div class="techo"></div>
+
+        <div class="cuerpo-casa">
+          <div class="ventana izquierda"></div>
+          <div class="ventana derecha"></div>
+          <div class="puerta"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="sorpresa"></div>
+
+  </div>
+</div>
+
+<script>
+
+// =====================================
+// CONFIGURACIÓN GENERAL
+// =====================================
+
+const ANIO = 2026;
+const ZONA = "Europe/Madrid";
+const HORA_DESBLOQUEO = 9;
+
+const calendario = document.getElementById("calendario");
+const reloj = document.getElementById("reloj");
+const modal = document.getElementById("modal");
+
+let ultimoDesbloqueado = -1;
+let temporizadorModal = [];
+
+// =====================================
+// FECHA Y HORA DE ESPAÑA
+// =====================================
+
+function fechaEspana() {
+
+  const partes = new Intl.DateTimeFormat("en-GB", {
+    timeZone: ZONA,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric"
+  }).formatToParts(new Date());
+
+  const obtener = tipo =>
+    Number(partes.find(p => p.type === tipo).value);
+
+  return {
+    anio: obtener("year"),
+    mes: obtener("month"),
+    dia: obtener("day")
+  };
+}
+
+// =====================================
+// CONVERSIÓN DE HORA ESPAÑOLA A UTC
+// =====================================
+
+function convertirHoraEspanaAUTC(anio, mes, dia) {
+
+  let estimacion = Date.UTC(
+    anio, mes - 1, dia, HORA_DESBLOQUEO, 0, 0
+  );
+
+  for (let i = 0; i < 3; i++) {
+
+    const partes = new Intl.DateTimeFormat("en-GB", {
+      timeZone: ZONA,
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+      second: "numeric",
+      hourCycle: "h23"
+    }).formatToParts(new Date(estimacion));
+
+    const p = {};
+
+    partes.forEach(x => {
+      p[x.type] = Number(x.value);
+    });
+
+    const representado = Date.UTC(
+      p.year,
+      p.month - 1,
+      p.day,
+      p.hour,
+      p.minute,
+      p.second
+    );
+
+    const objetivo = Date.UTC(
+      anio, mes - 1, dia,
+      HORA_DESBLOQUEO, 0, 0
+    );
+
+    estimacion += objetivo - representado;
+  }
+
+  return estimacion;
+}
+
+// =====================================
+// DÍAS DESBLOQUEADOS
+// =====================================
+
+function diasDesbloqueados() {
+
+  const hoy = fechaEspana();
+
+  if (hoy.anio < ANIO) return 0;
+  if (hoy.anio > ANIO) return 24;
+
+  if (hoy.mes < 12) return 0;
+  if (hoy.mes > 12) return 24;
+
+  const momentoDesbloqueo = convertirHoraEspanaAUTC(
+    hoy.anio, 12, hoy.dia
+  );
+
+  if (Date.now() < momentoDesbloqueo) {
+    return hoy.dia - 1;
+  }
+
+  return Math.min(hoy.dia, 24);
+}
+
+// =====================================
+// CONTADOR REGRESIVO
+// =====================================
+
+function actualizarReloj() {
+
+  const hoy = fechaEspana();
+  const desbloqueados = diasDesbloqueados();
+
+  if (desbloqueados >= 24) {
+
+    reloj.innerHTML = `
+      <p class="reloj-titulo">
+        ♥ TODAS LAS SORPRESAS ESTÁN ABIERTAS ♥
+      </p>
+    `;
+
+    return;
+  }
+
+  let objetivo;
+
+  if (
+    hoy.anio < ANIO ||
+    (hoy.anio === ANIO && hoy.mes < 12)
+  ) {
+
+    objetivo = convertirHoraEspanaAUTC(ANIO, 12, 1);
+
+  } else {
+
+    objetivo = convertirHoraEspanaAUTC(
+      hoy.anio, hoy.mes, hoy.dia + 1
+    );
+
+  }
+
+  const restante = Math.max(0, objetivo - Date.now());
+
+  const dias = Math.floor(restante / 86400000);
+  const horas = Math.floor(restante / 3600000) % 24;
+  const minutos = Math.floor(restante / 60000) % 60;
+  const segundos = Math.floor(restante / 1000) % 60;
+
+  const formato = n => String(n).padStart(2, "0");
+
+  reloj.innerHTML = `
+    <div class="reloj-titulo">
+      ♥ PRÓXIMA SORPRESA A LAS 09:00 ♥
+    </div>
+
+    <div class="reloj-numeros">
+
+      <div class="unidad">
+        <strong>${formato(dias)}</strong>
+        <span>DÍAS</span>
+      </div>
+
+      <div class="unidad">
+        <strong>${formato(horas)}</strong>
+        <span>HORAS</span>
+      </div>
+
+      <div class="unidad">
+        <strong>${formato(minutos)}</strong>
+        <span>MIN</span>
+      </div>
+
+      <div class="unidad">
+        <strong>${formato(segundos)}</strong>
+        <span>SEG</span>
+      </div>
+
+    </div>
+
+    <p id="mensajeReloj">
+      La siguiente casita se abrirá muy pronto...
+    </p>
+  `;
+}
+
+// =====================================
+// CREAR LAS 24 CASITAS
+// =====================================
+
+function crearCalendario() {
+
+  calendario.innerHTML = "";
+
+  const desbloqueados = diasDesbloqueados();
+
+  for (let dia = 1; dia <= 24; dia++) {
+
+    const desbloqueado = dia <= desbloqueados;
+
+    const casa = document.createElement("button");
+
+    casa.className = "casa";
+
+    if (!desbloqueado) {
+      casa.classList.add("bloqueada");
+    }
+
+    if (dia === 20) {
+      casa.classList.add("especial");
+    }
+
+    casa.disabled = !desbloqueado;
+
+    casa.innerHTML = `
+      <span class="numero">${dia}</span>
+
+      <span class="icono">
+        ${desbloqueado ? "🏠" : "🔒"}
+      </span>
+
+      <span class="estado">
+        ${desbloqueado ? "ABIERTO" : "BLOQUEADO"}
+      </span>
+    `;
+
+    if (desbloqueado) {
+      casa.addEventListener("click", () => abrirDia(dia));
+    }
+
+    calendario.appendChild(casa);
+  }
+}
+
+// =====================================
+// ABRIR UNA CASITA
+// =====================================
+
+function abrirDia(dia) {
+
+  // Comprobar que realmente está desbloqueado
+  if (dia > diasDesbloqueados()) return;
+
+  // Cancelar animaciones anteriores
+  temporizadorModal.forEach(clearTimeout);
+  temporizadorModal = [];
+
+  const casita = document.getElementById("casitaAnimada");
+  const sorpresa = document.getElementById("sorpresa");
+
+  modal.classList.add("visible");
+
+  casita.classList.remove("abierta");
+  sorpresa.classList.remove("visible");
+
+  sorpresa.innerHTML = "";
+
+  // Reiniciar animación de entrada
+  casita.style.animation = "none";
+  void casita.offsetWidth;
+  casita.style.animation = "";
+
+  // Abrir puerta
+  temporizadorModal.push(setTimeout(() => {
+    casita.classList.add("abierta");
+  }, 400));
+
+  // Mostrar sorpresa
+  temporizadorModal.push(setTimeout(() => {
+
+    let titulo = dia === 20
+      ? "♥ Nuestro aniversario ♥"
+      : `Día ${dia}`;
+
+    let mensaje = dia === 20
+      ? "20 de diciembre. Un día que siempre será nuestro."
+      : "Una sorpresa especial para nosotros.";
+
+    sorpresa.innerHTML = `
+      <h2>${titulo}</h2>
+      <p>${mensaje}</p>
+    `;
+
+    sorpresa.classList.add("visible");
+
+  }, 1600));
+}
+
+// =====================================
+// CERRAR MODAL
+// =====================================
+
+function cerrarModal() {
+
+  temporizadorModal.forEach(clearTimeout);
+  temporizadorModal = [];
+
+  modal.classList.remove("visible");
+
+  document
+    .getElementById("casitaAnimada")
+    .classList.remove("abierta");
+
+  document
+    .getElementById("sorpresa")
+    .classList.remove("visible");
+}
+
+// Cerrar pulsando ESC
+document.addEventListener("keydown", e => {
+
+  if (e.key === "Escape") {
+    cerrarModal();
+  }
+
+});
+
+// Cerrar pulsando fuera
+modal.addEventListener("click", e => {
+
+  if (e.target === modal) {
+    cerrarModal();
+  }
+
+});
+
+// =====================================
+// INICIAR CALENDARIO
+// =====================================
+
+function actualizar() {
+
+  actualizarReloj();
+
+  const desbloqueados = diasDesbloqueados();
+
+  if (desbloqueados !== ultimoDesbloqueado) {
+
+    ultimoDesbloqueado = desbloqueados;
+
+    crearCalendario();
+  }
+
+}
+
+actualizar();
+
+setInterval(actualizar, 1000);
+
+</script>
+
+</body>
+</html>
