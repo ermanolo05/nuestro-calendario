@@ -67,26 +67,10 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 @keyframes gold-glow{to{box-shadow:0 0 32px #f4d18a99,0 8px 18px #0005}}
 .day-number{position:relative;z-index:4;display:block;font-size:23px;color:#ffe8c4;margin-bottom:3px}
 .special .day-number{font-size:30px;color:#ffe2a1}
-.house{width:76px;height:77px;position:relative;margin:8px auto 3px;filter:drop-shadow(0 5px 4px #1a0c08aa)}
-.special .house{transform:scale(1.09)}
-.house-body{
-  position:absolute;left:8px;right:8px;bottom:0;height:49px;border:2px solid #e9cda6;
-  border-radius:5px 5px 8px 8px;background:linear-gradient(135deg,#bd7045,#8a452c);
-}
-.house-roof{
-  position:absolute;z-index:2;left:1px;top:2px;width:74px;height:42px;
-  background:#a95835;clip-path:polygon(50% 0,100% 100%,0 100%);
-  border-bottom:0;
-}
-.house-roof:after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
-  background:var(--icing);clip-path:polygon(0 0,12% 35%,25% 0,39% 40%,53% 0,68% 40%,83% 0,100% 30%,100% 100%,0 100%);
-}
-.house-window{position:absolute;top:13px;width:12px;height:15px;background:#ffd77c;border:2px solid #fff0d6;border-radius:5px 5px 1px 1px;box-shadow:0 0 12px #ffd77c}
-.house-window.left{left:10px}.house-window.right{right:10px}
-.house-door{position:absolute;bottom:0;left:27px;width:17px;height:28px;background:#512719;border:2px solid #f4d8b0;border-radius:9px 9px 0 0}
-.house-door:after{content:"";position:absolute;width:3px;height:3px;background:#f4d18a;border-radius:50%;right:2px;top:14px}
-.icing-line{position:absolute;z-index:3;top:31px;left:10px;width:56px;height:3px;background:#fff2df;border-radius:5px;transform:rotate(0deg)}
+.house{display:block;width:88px;height:82px;margin:5px auto 3px;filter:drop-shadow(0 6px 5px #1a0c08aa);overflow:visible}
+.ginger-house{display:block;width:100%;height:100%;overflow:visible}
+.special .house{transform:scale(1.12)}
+.day:disabled .ginger-house{filter:grayscale(.55) brightness(.72)}
 .day-status{position:relative;z-index:4;font-size:9px;letter-spacing:1px;color:#e5c69e}
 .day:disabled .house{filter:grayscale(.55) brightness(.7)}
 .day:disabled .house-window{background:#78604b;box-shadow:none}
@@ -271,13 +255,26 @@ function createCalendar() {
     button.innerHTML = `
       <span class="day-number">${day === 20 ? "♥ 20 ♥" : day}</span>
       <span class="house" aria-hidden="true">
-        <span class="house-roof"></span>
-        <span class="house-body">
-          <span class="house-window left"></span>
-          <span class="house-window right"></span>
-          <span class="house-door"></span>
-        </span>
-        <span class="icing-line"></span>
+        <svg class="ginger-house" viewBox="0 0 100 92" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="gingerFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c8794c"/>
+              <stop offset="1" stop-color="#854329"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 43 L50 7 L92 43 L86 48 L86 84 Q86 88 82 88 H18 Q14 88 14 84 V48 Z"
+                fill="url(#gingerFill)" stroke="#f8e5c9" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M5 44 L50 5 L95 44 L89 48 L82 41 L75 45 L67 38 L59 43 L51 36 L43 43 L35 38 L27 45 L18 40 L11 48 Z"
+                fill="#fff7e8" stroke="#f3dfc1" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18 48 L50 20 L82 48" fill="none" stroke="#d88b5d" stroke-width="2" opacity=".8"/>
+          <rect x="24" y="54" width="15" height="18" rx="5" fill="#ffd77c" stroke="#fff0d6" stroke-width="3"/>
+          <path d="M31.5 54 V72 M24 63 H39" stroke="#fff0d6" stroke-width="2"/>
+          <rect x="61" y="54" width="15" height="18" rx="5" fill="#ffd77c" stroke="#fff0d6" stroke-width="3"/>
+          <path d="M68.5 54 V72 M61 63 H76" stroke="#fff0d6" stroke-width="2"/>
+          <path d="M42 88 V73 Q42 64 50 64 Q58 64 58 73 V88 Z" fill="#54291d" stroke="#f7e3c5" stroke-width="2"/>
+          <circle cx="55" cy="78" r="1.8" fill="#f3ce80"/>
+          ${day === 20 ? '<path d="M50 24 C44 17 35 23 50 34 C65 23 56 17 50 24Z" fill="#ffe1a0" stroke="#fff4d8" stroke-width="1"/>' : ''}
+        </svg>
       </span>
       <span class="day-status">${isOpen ? "DESCUBRIR" : "BLOQUEADO"}</span>
     `;
