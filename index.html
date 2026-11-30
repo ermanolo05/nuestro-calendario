@@ -95,16 +95,21 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .modal-card{width:min(100%,560px);position:relative;flex:0 0 auto;margin:0 auto;text-align:center;padding:25px 20px 24px;border:1px solid #c69b62;border-radius:22px;background:linear-gradient(160deg,#42251b,#21130f);box-shadow:0 25px 80px #000b}
 .close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#f8e6c9;font-size:30px;cursor:pointer}
 .opening-scene{height:245px;display:grid;place-items:center;perspective:900px;margin:8px auto 0}
-.big-house{width:190px;height:160px;position:relative;margin-top:60px;filter:drop-shadow(0 0 22px #e8b86655);animation:house-arrive .65s cubic-bezier(.2,.8,.2,1) both}
-@keyframes house-arrive{from{transform:translateY(45px) scale(.65);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-.big-roof{position:absolute;z-index:3;top:-62px;left:-12px;width:214px;height:108px;background:#fff4e3;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.big-roof:after{content:"";position:absolute;inset:0;background:#a95835;clip-path:polygon(50% 9%,94% 92%,6% 92%)}
-.big-body{position:absolute;inset:0;border:5px solid #f7e5ca;border-radius:8px;background:linear-gradient(135deg,#b9663c,#824027);overflow:visible}
-.big-window{position:absolute;top:26px;width:31px;height:36px;border:4px solid #fff0d6;background:#ffd77c;box-shadow:0 0 20px #ffc45b}
-.big-window.l{left:18px}.big-window.r{right:18px}
-.big-door{position:absolute;bottom:0;left:63px;width:64px;height:110px;border:4px solid #fff0d6;border-radius:30px 30px 0 0;background:#542b1d;transform-origin:left center;transform:rotateY(0);transition:transform 1.65s cubic-bezier(.2,.8,.2,1);z-index:5;backface-visibility:visible}
-.big-door:after{content:"";position:absolute;right:8px;top:55%;width:7px;height:7px;background:#f3ce80;border-radius:50%}
-.big-house.open .big-door{transform:rotateY(-118deg)}
+.big-house{width:190px;height:175px;position:relative;margin-top:12px;filter:drop-shadow(0 0 22px #e8b86655);animation:house-arrive .65s cubic-bezier(.2,.8,.2,1) both;overflow:visible}
+.big-house-svg{display:block;width:100%;height:100%;overflow:visible}
+/* Puerta con bisagra real en el canto izquierdo: permanece alineada al cerrar y gira sobre su eje al abrirse. */
+.big-door-shape{
+  transform-box:view-box;
+  transform-origin:42px 76px;
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+  will-change:transform;
+  transition:transform 1.45s cubic-bezier(.22,.72,.18,1);
+}
+.big-house.open .big-door-shape{
+  transform:perspective(420px) rotateY(-118deg);
+}
+@keyframes house-arrive{from{translate:0 30px;scale:.75;opacity:0}to{translate:0 0;scale:1;opacity:1}}
 .surprise{opacity:0;transform:translateY(15px);transition:opacity .65s ease,transform .65s ease;border-radius:14px;background:#321d16;border:1px solid #8e633e;padding:20px;margin-top:0}
 .surprise.visible{opacity:1;transform:translateY(0);margin-top:5px}
 .surprise h2{font-size:24px;font-weight:normal;color:#f5d69c;margin:0 0 10px}
@@ -133,6 +138,21 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .photo-note p{color:inherit;line-height:inherit;margin:0 0 13px}
 .photo-heart{color:#b47755;margin-top:12px;font-size:19px}
 .modal-caption{font-size:11px;color:#c9a987;margin:12px 0 0}
+/* Día 3: canción escrita para él, en formato de diario musical */
+.song-memory{max-width:620px;margin:0 auto;padding:clamp(18px,4vw,32px);background:linear-gradient(145deg,#fff8e9,#efe0c7);color:#4a3022;border:1px solid #d5bd94;box-shadow:0 12px 30px #0005;text-align:center;position:relative}
+.song-memory:before{content:"";position:absolute;inset:9px;border:1px solid #d9c5a2;pointer-events:none}
+.song-kicker{position:relative;font:11px Georgia,serif;letter-spacing:3px;color:#a4774d;margin:0 0 12px}
+.song-memory h2{position:relative;font:italic clamp(25px,5vw,34px) Georgia,serif;color:#74472e;margin:0 0 8px}
+.song-subtitle{position:relative;font:italic 14px Georgia,serif;color:#a4774d;margin:0 0 22px}
+.song-intro{position:relative;font:15px/1.8 Georgia,serif;text-align:left;color:#5a3b2b;margin:0 auto 24px;max-width:500px}
+.song-section{position:relative;padding:15px 10px;margin:0 auto 10px;max-width:500px;border-top:1px solid #ddc9a9}
+.song-section h3{font:11px Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#a4774d;margin:0 0 10px}
+.song-section p{font:15px/1.8 Georgia,'Times New Roman',serif;color:#4a3022;margin:0}
+.song-section.chorus{background:#f8edda;border:1px solid #e1cba7;border-radius:8px;padding:17px 12px}
+.song-dedication{position:relative;border-top:1px solid #ddc9a9;margin:22px auto 0;padding-top:20px;max-width:500px;font:italic 16px/1.8 Georgia,serif;color:#815638}
+.song-heart{position:relative;color:#b47755;font-size:20px;margin-top:12px}
+@media(max-width:520px){.song-memory{padding:24px 14px}.song-section p{font-size:14px;line-height:1.75}.song-intro{font-size:14px}}
+
 @media(max-width:520px){
   header{padding-top:27px}
   .calendar{gap:8px}
@@ -174,6 +194,22 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+.song-player{margin:18px auto 24px;padding:18px 20px;max-width:560px;border:1px solid #c9a56d;border-radius:16px;background:linear-gradient(145deg,#fff8e9,#f2e3c9);box-shadow:0 5px 16px #5b351522;text-align:center}
+.song-player-label{font-size:11px;letter-spacing:2px;color:#8b623b;margin:0 0 14px}
+.song-player audio{display:none}
+.waveform{position:relative;width:100%;height:86px;display:flex;align-items:center;justify-content:center;gap:3px;padding:4px 2px 14px;cursor:pointer;touch-action:pan-y;overflow:hidden}
+.waveform-bar{display:block;flex:1;max-width:5px;min-width:2px;border-radius:8px;height:var(--bar-height);background:linear-gradient(to top,#9b744b,#c7a477);opacity:.8;transition:background .12s}
+.waveform-bar.played{background:linear-gradient(to top,#805333,#c39a62);opacity:1}
+.wave-progress{position:absolute;left:0;right:0;bottom:1px;width:100%;height:17px;overflow:visible;pointer-events:none}
+.wave-progress path{fill:none;stroke:#8b623b;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .12s linear}
+.player-controls{display:flex;align-items:center;justify-content:center;gap:13px;margin-top:3px;color:#805b39}
+.player-play{width:42px;height:42px;border:0;border-radius:50%;background:#805333;color:#fff8e9;font-size:17px;cursor:pointer;box-shadow:0 3px 8px #5b351533}
+.player-play:focus-visible,.waveform:focus-visible{outline:2px solid #805333;outline-offset:3px}
+.player-time{font-size:12px;font-variant-numeric:tabular-nums;color:#8a6a4b;min-width:38px}
+.song-player-note{font-size:12px;color:#8a6a4b;margin:12px 0 0}
+@media(max-width:480px){.song-player{padding:15px 12px}.waveform{height:76px;gap:2px}.waveform-bar{max-width:4px}.player-play{width:40px;height:40px}}
+
 </style>
 </head>
 <body>
@@ -235,13 +271,25 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   <div class="modal-card">
     <button class="close" id="close" aria-label="Cerrar">×</button>
     <div class="opening-scene">
-      <div class="big-house" id="big-house">
-        <div class="big-roof"></div>
-        <div class="big-body">
-          <div class="big-window l"></div>
-          <div class="big-window r"></div>
-          <div class="big-door"></div>
-        </div>
+      <div class="big-house" id="big-house" aria-label="Casita de jengibre">
+        <svg class="big-house-svg" viewBox="0 0 100 92" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="bigGingerFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c8794c"/><stop offset="1" stop-color="#854329"/>
+            </linearGradient>
+          </defs>
+          <path d="M8 43 L50 7 L92 43 L86 48 L86 84 Q86 88 82 88 H18 Q14 88 14 84 V48 Z" fill="url(#bigGingerFill)" stroke="#f8e5c9" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M5 44 L50 5 L95 44 L89 48 L82 41 L75 45 L67 38 L59 43 L51 36 L43 43 L35 38 L27 45 L18 40 L11 48 Z" fill="#fff7e8" stroke="#f3dfc1" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M18 48 L50 20 L82 48" fill="none" stroke="#d88b5d" stroke-width="2" opacity=".8"/>
+          <rect x="24" y="54" width="15" height="18" rx="5" fill="#ffd77c" stroke="#fff0d6" stroke-width="3"/>
+          <path d="M31.5 54 V72 M24 63 H39" stroke="#fff0d6" stroke-width="2"/>
+          <rect x="61" y="54" width="15" height="18" rx="5" fill="#ffd77c" stroke="#fff0d6" stroke-width="3"/>
+          <path d="M68.5 54 V72 M61 63 H76" stroke="#fff0d6" stroke-width="2"/>
+          <g class="big-door-shape">
+            <path d="M42 88 V73 Q42 64 50 64 Q58 64 58 73 V88 Z" fill="#54291d" stroke="#f7e3c5" stroke-width="2"/>
+            <circle cx="55" cy="78" r="1.8" fill="#f3ce80"/>
+          </g>
+        </svg>
       </div>
     </div>
     <div class="surprise" id="surprise"></div>
@@ -353,6 +401,79 @@ function getSurprise(day) {
       sign: "Qué bonito fue encontrarte. ♥"
     };
   }
+  if (day === 3) {
+    return {
+      title: "Mi Mayor Casualidad",
+      song: true,
+      verses: [
+        { label: "Verso 1", lines: [
+          "Llegaste sin aviso, entre risas y trabajo,",
+          "con tu forma de mirar que desordena lo que hago.",
+          "Eres más joven, lo sé, nunca fue mi dirección,",
+          "pero contigo entendí que la vida manda el guion.",
+          "Vienes a mi aula, haciendo el tonto otra vez,",
+          "y aunque intente disimular, tu sonrisa me puede.",
+          "En tu cielo encontré calma, ternura y claridad,",
+          "y en tus ganas descubro mi debilidad."
+        ]},
+        { label: "Pre-coro", lines: [
+          "Y aunque llevemos tan poquito,",
+          "siento que el tiempo se detiene contigo."
+        ]},
+        { label: "Coro", chorus: true, lines: [
+          "Porque tú, mi mayor casualidad,",
+          "mi excepción, mi verdad.",
+          "Me abrazas y el mundo se queda en paz,",
+          "qué dulce es tu forma de llegar.",
+          "Nunca pensé encontrar un alma igual,",
+          "tanto en común, tanto que dar.",
+          "Y ahora solo quiero más,",
+          "de ti, de mí, de esta felicidad."
+        ]},
+        { label: "Verso 2", lines: [
+          "Te encanta verlos brillar, igual que a mí me pasa,",
+          "con los niños que nos cambian la vida en cada jornada.",
+          "Y ahí te miro y pienso: “qué bendita coincidencia”,",
+          "tenerte cerca y sentir que encajamos sin carencias.",
+          "Tienes claro lo que quieres, y lo dices sin temblar,",
+          "que te gusto, que te mueres de ganas de verme ya.",
+          "Y en tus brazos todo es simple, suave y tan real,",
+          "que parece que el destino quiso jugar."
+        ]},
+        { label: "Pre-coro", lines: [
+          "Y aunque el mundo siga corriendo,",
+          "a tu lado todo tiene sentido."
+        ]},
+        { label: "Coro", chorus: true, lines: [
+          "Porque tú, mi mayor casualidad,",
+          "mi excepción, mi verdad.",
+          "Me abrazas y el mundo se queda en paz,",
+          "qué dulce es tu forma de llegar.",
+          "Nunca pensé encontrar un alma igual,",
+          "tanto en común, tanto que dar.",
+          "Y ahora solo quiero más,",
+          "de ti, de mí, de esta felicidad."
+        ]},
+        { label: "Puente", lines: [
+          "Y si la vida decide sorprender,",
+          "yo la dejo, porque te eligió también.",
+          "No sé si es pronto, pero lo sé bien:",
+          "lo que contigo siento… me sienta tan bien."
+        ]},
+        { label: "Coro final", chorus: true, lines: [
+          "Porque tú, mi mayor casualidad,",
+          "mi excepción, mi verdad.",
+          "Me haces reír incluso sin hablar,",
+          "solo con verte entrar.",
+          "Nunca pensé que el destino guardara",
+          "algo tan bonito para mí.",
+          "Y ahora sé que quiero estar",
+          "donde estés tú… y donde seamos por fin."
+        ]}
+      ],
+      dedication: "No hay melodía que pueda explicar lo que significó para mí que escribieras esta canción. Gracias por convertir un poquito de nuestra historia en algo que siempre podré volver a leer. Esta será, para mí, una de las casualidades más bonitas de nuestra vida. ♥"
+    };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -427,7 +548,34 @@ function openDay(day) {
   modalTimers.push(setTimeout(() => bigHouse.classList.add("open"), 350));
   modalTimers.push(setTimeout(() => {
     const content = getSurprise(day);
-    if (content.photo) {
+    if (content.song) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="song-memory">
+          <div class="song-kicker">♥ UNA CANCIÓN ESCRITA PARA MÍ ♥</div>
+          <h2 id="surprise-title">${content.title}</h2>
+          <div class="song-subtitle">La letra que me regalaste</div>
+          <div class="song-player">
+            <div class="song-player-label">♥ ESCUCHA TU CANCIÓN ♥</div>
+            <audio id="day3-audio" preload="metadata">
+              <source src="mi-mayor-casualidad.mp3" type="audio/mpeg">
+              Tu navegador no puede reproducir este audio.
+            </audio>
+            <div class="waveform" id="day3-waveform" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+            <div class="player-controls">
+              <span class="player-time" id="audio-current">0:00</span>
+              <button class="player-play" id="audio-play" type="button" aria-label="Reproducir canción">▶</button>
+              <span class="player-time" id="audio-duration">0:00</span>
+            </div>
+            <p class="song-player-note">Un recuerdo para escuchar siempre que quieras.</p>
+          </div>
+          <p class="song-intro">Hay regalos que se quedan contigo de una manera especial. Tú me regalaste una canción, pusiste nuestra historia en palabras y creaste algo que siempre voy a guardar con muchísimo cariño. Esta es tu canción, y quería darle un lugar en nuestro primer año.</p>
+          ${content.verses.map(section => `<section class="song-section ${section.chorus ? "chorus" : ""}"><h3>${section.label}</h3><p>${section.lines.join("<br>")}</p></section>`).join("")}
+          <div class="song-dedication">${content.dedication}</div>
+          <div class="song-heart">♥</div>
+        </article>
+      `;
+    } else if (content.photo) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
         <article class="photo-memory">
@@ -539,6 +687,31 @@ for (let i = 0; i < 42; i++) {
   flake.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
   snow.appendChild(flake);
 }
+
+/* Reproductor visual: barras de volumen y línea de progreso ondulada */
+(() => {
+  const audio = document.getElementById('day3-audio');
+  const wave = document.getElementById('day3-waveform');
+  const play = document.getElementById('audio-play');
+  const current = document.getElementById('audio-current');
+  const duration = document.getElementById('audio-duration');
+  if (!audio || !wave || !play) return;
+  const heights = [22,34,48,29,57,39,68,44,31,53,74,42,60,35,49,78,43,27,56,69,38,51,30,63,45,73,34,55,41,66,28,48,76,37,59,32,70,46,54,25,64,40,72,35,50,61,29,44,68,38,57,31,75,47,59,34,66,42,53,27,71,39,56,33];
+  const bars = heights.map(h => { const b=document.createElement('span'); b.className='waveform-bar'; b.style.setProperty('--bar-height', h+'%'); wave.appendChild(b); return b; });
+  const svgNS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(svgNS,'svg'); svg.setAttribute('class','wave-progress'); svg.setAttribute('viewBox','0 0 1000 18'); svg.setAttribute('preserveAspectRatio','none');
+  const path=document.createElementNS(svgNS,'path'); path.setAttribute('d','M0 9 C40 1 60 17 100 9 S160 1 200 9 S260 17 300 9 S360 1 400 9 S460 17 500 9 S560 1 600 9 S660 17 700 9 S760 1 800 9 S860 17 900 9 S960 1 1000 9'); path.setAttribute('pathLength','1000'); svg.appendChild(path); wave.appendChild(svg);
+  const fmt=t=>{if(!Number.isFinite(t))return '0:00';const m=Math.floor(t/60);return m+':'+String(Math.floor(t%60)).padStart(2,'0')};
+  function render(){const pct=audio.duration?audio.currentTime/audio.duration:0;const n=Math.round(pct*bars.length);bars.forEach((b,i)=>b.classList.toggle('played',i<n));path.style.strokeDashoffset=String(1000-pct*1000);current.textContent=fmt(audio.currentTime);duration.textContent=fmt(audio.duration);wave.setAttribute('aria-valuenow',String(Math.round(pct*100)));}
+  play.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{});}else audio.pause();});
+  audio.addEventListener('play',()=>{play.textContent='Ⅱ';play.setAttribute('aria-label','Pausar canción');});
+  audio.addEventListener('pause',()=>{play.textContent='▶';play.setAttribute('aria-label','Reproducir canción');});
+  audio.addEventListener('timeupdate',render); audio.addEventListener('loadedmetadata',render); audio.addEventListener('durationchange',render); audio.addEventListener('ended',()=>{audio.currentTime=0;render();});
+  function seek(e){const r=wave.getBoundingClientRect();const x=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));if(audio.duration)audio.currentTime=x*audio.duration;}
+  wave.addEventListener('click',seek);wave.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();if(audio.duration)audio.currentTime=Math.max(0,Math.min(audio.duration,audio.currentTime+(e.key==='ArrowRight'?5:-5)));}});
+  render();
+})();
+
 </script>
 </body>
 </html>
