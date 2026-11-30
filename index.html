@@ -89,10 +89,10 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .day.special .house-roof:before{content:"♥";position:absolute;z-index:3;top:8px;left:31px;color:#ffe3a2;font-size:13px}
 .footer{text-align:center;color:#c5a17b;font-size:10px;letter-spacing:2px;padding:38px 0 30px}
 .footer .heart{color:#e9b5a4}
-.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(9,5,4,.91);backdrop-filter:blur(7px);overflow-y:auto}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;padding:16px 14px max(20px,env(safe-area-inset-bottom));background:rgba(9,5,4,.91);backdrop-filter:blur(7px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .modal.show{display:flex;animation:fade-in .35s ease}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
-.modal-card{width:min(100%,500px);position:relative;text-align:center;padding:25px 20px 24px;border:1px solid #c69b62;border-radius:22px;background:linear-gradient(160deg,#42251b,#21130f);box-shadow:0 25px 80px #000b}
+.modal-card{width:min(100%,560px);position:relative;flex:0 0 auto;margin:0 auto;text-align:center;padding:25px 20px 24px;border:1px solid #c69b62;border-radius:22px;background:linear-gradient(160deg,#42251b,#21130f);box-shadow:0 25px 80px #000b}
 .close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#f8e6c9;font-size:30px;cursor:pointer}
 .opening-scene{height:245px;display:grid;place-items:center;perspective:900px;margin:8px auto 0}
 .big-house{width:190px;height:160px;position:relative;margin-top:60px;filter:drop-shadow(0 0 22px #e8b86655);animation:house-arrive .65s cubic-bezier(.2,.8,.2,1) both}
@@ -120,6 +120,18 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .letter-body p{color:inherit;margin:0 0 15px;line-height:inherit}
 .letter-sign{font-family:Georgia,serif;font-style:italic;text-align:right;color:#815638;margin-top:24px!important}
 .letter-heart{text-align:center;color:#b47755;font-size:19px;margin-top:14px}
+
+/* Recuerdo fotográfico del segundo día */
+.photo-memory{max-width:620px;margin:0 auto;padding:clamp(16px,4vw,28px);background:linear-gradient(145deg,#fff8e9,#efe0c7);color:#4a3022;border:1px solid #d5bd94;box-shadow:0 12px 30px #0005;text-align:center}
+.photo-memory .photo-kicker{font:11px Georgia,serif;letter-spacing:3px;color:#a4774d;margin:0 0 16px}
+.photo-frame{display:inline-block;max-width:min(100%,390px);padding:10px 10px 18px;background:#fffdf6;box-shadow:0 8px 22px #50331f35;transform:rotate(-1.3deg);opacity:0;animation:photo-reveal 1.15s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.photo-frame img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain}
+@keyframes photo-reveal{from{opacity:0;transform:translateY(22px) rotate(-4deg) scale(.94);filter:blur(3px)}to{opacity:1;transform:translateY(0) rotate(-1.3deg) scale(1);filter:blur(0)}}
+.photo-date{font:italic 16px Georgia,serif;color:#815638;margin:20px 0 5px}
+.photo-place{font:11px Georgia,serif;letter-spacing:2px;color:#a4774d;margin:0 0 18px}
+.photo-note{font:16px/1.8 Georgia,'Times New Roman',serif;color:#4a3022;text-align:left;max-width:520px;margin:0 auto}
+.photo-note p{color:inherit;line-height:inherit;margin:0 0 13px}
+.photo-heart{color:#b47755;margin-top:12px;font-size:19px}
 .modal-caption{font-size:11px;color:#c9a987;margin:12px 0 0}
 @media(max-width:520px){
   header{padding-top:27px}
@@ -134,7 +146,30 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   .cover{aspect-ratio:4/3;min-height:190px;max-height:330px}
   .cover-content{padding:22px 12px 18px}
   .cover-content span{font-size:12px}
-  .modal-card{padding:20px 14px}
+  .modal{padding:10px 9px max(16px,env(safe-area-inset-bottom))}
+  .modal-card{width:100%;padding:20px 12px 18px;border-radius:16px}
+  .opening-scene{height:218px;margin-top:12px;overflow:visible}
+  .big-house{transform-origin:center center;scale:.88}
+  .surprise{padding:12px}
+  .letter-paper{padding:25px 20px}
+  .letter-body{font-size:15px;line-height:1.75}
+  .photo-memory{padding:14px 10px}
+  .photo-frame{max-width:min(100%,360px);padding:8px 8px 14px}
+  .photo-frame img{max-height:52vh;width:auto;max-width:100%;margin:auto}
+  .photo-note{font-size:15px;line-height:1.7}
+  .close{right:9px;top:6px;z-index:8}
+}
+@media(max-width:360px){
+  .modal-card{padding-left:9px;padding-right:9px}
+  .opening-scene{height:205px}
+  .letter-paper{padding:22px 16px}
+  .letter-body{font-size:14px}
+  .photo-date{font-size:15px}
+}
+@media(max-height:520px) and (orientation:landscape){
+  .modal{padding-top:8px}
+  .opening-scene{height:180px}
+  .big-house{scale:.78}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
@@ -279,12 +314,9 @@ function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
 }
 
 function unlockedDays() {
-  const now = new Date();
-  const p = madridParts(now);
-  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) return 1;
-  if (p.year > YEAR || (p.year === YEAR && p.month > 12)) return 24;
-  const todayRelease = madridToUTC(YEAR, 12, p.day);
-  return Math.max(1, Math.min(24, p.day - (now.getTime() < todayRelease ? 1 : 0)));
+  // Modo de preparación: las 24 casitas están disponibles para probarlas.
+  // Los días aún no personalizados mostrarán su contenido provisional.
+  return 24;
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -303,6 +335,22 @@ function getSurprise(day) {
         "Gracias por formar parte de mi vida y por todos los recuerdos que hemos ido creando. Y si algo tengo claro es que todavía nos quedan muchísimas páginas por escribir."
       ],
       sign: "Bienvenida a nuestro primer año. Te quiero."
+    };
+  }
+  if (day === 2) {
+    return {
+      title: "Nuestra primera foto",
+      photo: true,
+      date: "12 de diciembre de 2025",
+      place: "BAR EL SANCHO",
+      image: "primera-foto.webp",
+      paragraphs: [
+        "Hay fotos que, con el tiempo, acaban significando mucho más de lo que imaginabas cuando las hiciste. Esta es una de ellas.",
+        "Recuerdo el cariño que ya nos teníamos, esa confianza y esa complicidad que parecía que nos conociéramos de toda la vida. Era curioso, porque llevábamos relativamente poco tiempo compartiendo momentos, pero contigo todo se sentía tan natural…",
+        "Mirando esta foto, me doy cuenta de que lo nuestro ya tenía algo especial incluso antes de empezar oficialmente.",
+        "Y aunque aquel día no sabíamos todo lo que vendría después, me alegra muchísimo que tengamos esta foto para recordar dónde empezó a tomar forma nuestra historia."
+      ],
+      sign: "Qué bonito fue encontrarte. ♥"
     };
   }
   if (day === 20) {
@@ -362,7 +410,7 @@ function createCalendar() {
 }
 
 function openDay(day) {
-  if (day > Math.max(1, unlockedDays())) return;
+  if (day < 1 || day > 24) return;
 
   modalTimers.forEach(clearTimeout);
   modalTimers = [];
@@ -379,7 +427,22 @@ function openDay(day) {
   modalTimers.push(setTimeout(() => bigHouse.classList.add("open"), 350));
   modalTimers.push(setTimeout(() => {
     const content = getSurprise(day);
-    if (content.letter) {
+    if (content.photo) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="photo-memory">
+          <div class="photo-kicker">♥ UN RECUERDO NUESTRO ♥</div>
+          <div class="photo-frame"><img src="${content.image}" alt="Nuestra primera foto juntos, tomada en el Bar El Sancho"></div>
+          <div class="photo-date">${content.date}</div>
+          <div class="photo-place">${content.place}</div>
+          <div class="photo-note">
+            ${content.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join("")}
+            <p style="text-align:right;font-style:italic;color:#815638;margin-top:20px">${content.sign}</p>
+          </div>
+          <div class="photo-heart">♥</div>
+        </article>
+      `;
+    } else if (content.letter) {
       surprise.classList.add("romantic-letter");
       surprise.innerHTML = `
         <article class="letter-paper">
