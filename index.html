@@ -21,6 +21,16 @@ body{
     linear-gradient(180deg,#2c1913 0%,#1b100d 68%,#130b09 100%);
 }
 body.modal-open{overflow:hidden}
+body.intro-open{overflow:hidden}
+.intro-screen{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:radial-gradient(ellipse at center,#3b2119 0%,#120907 78%);}
+.intro-screen.show{display:flex}
+.intro-inner{width:min(100%,520px);text-align:center}
+.intro-title{color:#f5d69c;font-size:clamp(23px,5vw,34px);font-weight:normal;margin:0 0 16px}
+.intro-video{display:block;width:100%;max-height:72vh;object-fit:contain;border:1px solid #c69b62;border-radius:16px;background:#000;box-shadow:0 18px 55px #0009}
+.intro-actions{display:flex;justify-content:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.intro-button{border:1px solid #e8c27d;border-radius:30px;padding:12px 25px;background:#8b4b2d;color:#fff0d6;font:16px Georgia,serif;cursor:pointer}
+.intro-skip{border-color:#9b8064;background:transparent;color:#dfc5a5}
+.intro-note{font-size:12px;color:#c9a987;margin:12px 0 0}
 .snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
 .flake{position:absolute;top:-15px;color:#fff8e9;opacity:.72;text-shadow:0 0 8px #fff;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
@@ -122,6 +132,20 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 </style>
 </head>
 <body>
+<div class="intro-screen" id="intro-screen" aria-label="Vídeo de bienvenida">
+  <div class="intro-inner">
+    <h2 class="intro-title">Antes de empezar… ♥</h2>
+    <video class="intro-video" id="intro-video" playsinline preload="auto">
+      <source src="intro.mp4" type="video/mp4">
+      Tu navegador no puede reproducir este vídeo.
+    </video>
+    <div class="intro-actions">
+      <button class="intro-button" id="intro-start" type="button">Comenzar ♥</button>
+      <button class="intro-button intro-skip" id="intro-skip" type="button">Saltar</button>
+    </div>
+    <p class="intro-note">He preparado algo para ti</p>
+  </div>
+</div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 
 <main class="page">
@@ -181,6 +205,39 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 </div>
 
 <script>
+/* Vídeo de bienvenida: solo una vez por navegador/dispositivo */
+const INTRO_KEY = "nuestro-primer-ano-intro-visto";
+const introScreen = document.getElementById("intro-screen");
+const introVideo = document.getElementById("intro-video");
+const introStart = document.getElementById("intro-start");
+const introSkip = document.getElementById("intro-skip");
+function finishIntro() {
+  try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {}
+  introVideo.pause();
+  introScreen.classList.remove("show");
+  document.body.classList.remove("intro-open");
+}
+function showIntroIfNeeded() {
+  let seen = false;
+  try { seen = localStorage.getItem(INTRO_KEY) === "1"; } catch (e) {}
+  if (!seen) {
+    introScreen.classList.add("show");
+    document.body.classList.add("intro-open");
+  }
+}
+introStart.addEventListener("click", async () => {
+  introStart.textContent = "Reproduciendo…";
+  introStart.disabled = true;
+  try { await introVideo.play(); }
+  catch (e) { introStart.textContent = "Toca para reproducir ♥"; introStart.disabled = false; }
+});
+introSkip.addEventListener("click", finishIntro);
+introVideo.addEventListener("ended", finishIntro);
+introVideo.addEventListener("error", () => {
+  introStart.textContent = "No se ha podido cargar el vídeo";
+});
+showIntroIfNeeded();
+
 /* CONFIGURACIÓN: diciembre de 2026, desbloqueo a las 09:00 de Alicante */
 const YEAR = 2026;
 const TIME_ZONE = "Europe/Madrid";
