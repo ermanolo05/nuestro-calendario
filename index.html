@@ -3,825 +3,387 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#21130f">
 <title>Nuestro primer año ♥</title>
-
 <style>
-:root {
-  --fondo: #21140f;
-  --casa: #493023;
-  --marron: #38251b;
-  --dorado: #f4d18a;
-  --crema: #f6e8d0;
-  --burdeos: #762f39;
+:root{
+  --night:#1b100d; --brown:#4a281d; --ginger:#a95732; --ginger2:#743a26;
+  --cream:#fff0d6; --icing:#fff8e9; --gold:#e8c27d; --wine:#713542;
+  --muted:#c9aa87;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; min-height:100vh; overflow-x:hidden; color:var(--cream);
+  font-family:Georgia,"Times New Roman",serif;
   background:
-    radial-gradient(ellipse at top, #493023 0%, #21140f 65%);
-  color: var(--crema);
-  font-family: Georgia, serif;
-  text-align: center;
-  padding: 30px 16px 50px;
-  overflow-x: hidden;
+    radial-gradient(ellipse at 50% 0%,rgba(119,65,39,.45),transparent 55%),
+    linear-gradient(180deg,#2c1913 0%,#1b100d 68%,#130b09 100%);
 }
-
-body::before {
-  content: "✦";
-  position: fixed;
-  top: 10%;
-  left: 8%;
-  color: #d6b77c;
-  opacity: .4;
-  font-size: 20px;
-  pointer-events: none;
+body.modal-open{overflow:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.flake{position:absolute;top:-15px;color:#fff8e9;opacity:.72;text-shadow:0 0 8px #fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+.page{width:min(100% - 28px,980px);margin:auto;position:relative;z-index:1}
+header{text-align:center;padding:38px 0 12px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:4px;text-transform:uppercase}
+h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shadow:0 3px 22px #0008}
+.subtitle{color:#e2c7a6;font-style:italic;margin:0 auto 20px;line-height:1.6}
+.cover{
+  width:min(100%,720px);margin:22px auto 24px;min-height:190px;border:1px solid #b88959;
+  border-radius:20px;overflow:hidden;position:relative;display:grid;place-items:center;
+  background:
+    linear-gradient(0deg,rgba(24,12,8,.78),rgba(24,12,8,.08)),
+    radial-gradient(ellipse at 50% 80%,#a65b35 0%,#603321 35%,#281711 76%);
+  box-shadow:0 16px 45px #0006,inset 0 0 45px #f4d18a12;
 }
-
-body::after {
-  content: "✧";
-  position: fixed;
-  bottom: 12%;
-  right: 9%;
-  color: #d6b77c;
-  opacity: .4;
-  font-size: 30px;
-  pointer-events: none;
+.cover-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.68}
+.cover-content{position:relative;padding:28px 18px;text-shadow:0 2px 8px #000}
+.cover-content strong{display:block;color:#ffe4ae;font-size:clamp(19px,4vw,27px);font-weight:normal}
+.cover-content span{display:block;margin-top:8px;color:#fff0d6;font-size:14px}
+.cover-hint{display:block!important;font-size:10px!important;opacity:.75;margin-top:12px!important;letter-spacing:1px}
+.countdown{margin:18px auto 28px;text-align:center}
+.countdown-label{font-size:11px;letter-spacing:2px;color:var(--gold)}
+.timer{display:flex;justify-content:center;gap:clamp(8px,3vw,20px);margin:13px 0 7px}
+.unit{min-width:55px}
+.unit strong{display:block;color:#ffe0a0;font-size:clamp(24px,5vw,34px);font-weight:normal;font-variant-numeric:tabular-nums}
+.unit small{font-size:9px;letter-spacing:1px;color:#d4b895}
+#countdown-note{font-size:12px;color:#d7b993}
+.calendar-heading{text-align:center;margin:34px 0 17px}
+.calendar-heading h2{font-weight:normal;color:#f7dfb8;font-size:22px;margin:0 0 7px}
+.calendar-heading p{color:#c7a785;font-size:13px;margin:0}
+.calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(9px,2vw,17px);max-width:780px;margin:0 auto}
+.day{
+  position:relative;min-height:145px;border:1px solid #9a6d4c;border-radius:13px;
+  background:linear-gradient(145deg,#70412b,#48271c 70%);color:var(--cream);
+  cursor:pointer;padding:12px 6px 10px;overflow:hidden;isolation:isolate;
+  box-shadow:0 7px 15px #0003;transition:transform .25s,box-shadow .25s,border-color .25s;
 }
-
-.encabezado {
-  max-width: 700px;
-  margin: 0 auto;
+.day:hover:not(:disabled){transform:translateY(-5px);box-shadow:0 12px 25px #0007,0 0 18px #dca95a44}
+.day:focus-visible{outline:3px solid #ffe0a0;outline-offset:3px}
+.day:disabled{cursor:not-allowed;filter:saturate(.55);opacity:.65}
+.day.special{min-height:158px;border:2px solid #f0d08e;background:linear-gradient(145deg,#86502e,#512b20);box-shadow:0 0 22px #e6bd7055,0 8px 18px #0005}
+.day.special:not(:disabled){animation:gold-glow 2.8s ease-in-out infinite alternate}
+@keyframes gold-glow{to{box-shadow:0 0 32px #f4d18a99,0 8px 18px #0005}}
+.day-number{position:relative;z-index:4;display:block;font-size:23px;color:#ffe8c4;margin-bottom:3px}
+.special .day-number{font-size:30px;color:#ffe2a1}
+.house{width:76px;height:77px;position:relative;margin:8px auto 3px;filter:drop-shadow(0 5px 4px #1a0c08aa)}
+.special .house{transform:scale(1.09)}
+.house-body{
+  position:absolute;left:8px;right:8px;bottom:0;height:49px;border:2px solid #e9cda6;
+  border-radius:5px 5px 8px 8px;background:linear-gradient(135deg,#bd7045,#8a452c);
 }
-
-.etiqueta {
-  color: var(--dorado);
-  letter-spacing: 4px;
-  font-size: 11px;
+.house-roof{
+  position:absolute;z-index:2;left:1px;top:2px;width:74px;height:42px;
+  background:#a95835;clip-path:polygon(50% 0,100% 100%,0 100%);
+  border-bottom:0;
 }
-
-h1 {
-  color: var(--crema);
-  font-size: clamp(30px, 6vw, 46px);
-  font-weight: normal;
-  margin: 12px 0;
+.house-roof:after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:9px;
+  background:var(--icing);clip-path:polygon(0 0,12% 35%,25% 0,39% 40%,53% 0,68% 40%,83% 0,100% 30%,100% 100%,0 100%);
 }
-
-.subtitulo {
-  color: #d8b98b;
-  font-style: italic;
-  font-size: 15px;
+.house-window{position:absolute;top:13px;width:12px;height:15px;background:#ffd77c;border:2px solid #fff0d6;border-radius:5px 5px 1px 1px;box-shadow:0 0 12px #ffd77c}
+.house-window.left{left:10px}.house-window.right{right:10px}
+.house-door{position:absolute;bottom:0;left:27px;width:17px;height:28px;background:#512719;border:2px solid #f4d8b0;border-radius:9px 9px 0 0}
+.house-door:after{content:"";position:absolute;width:3px;height:3px;background:#f4d18a;border-radius:50%;right:2px;top:14px}
+.icing-line{position:absolute;z-index:3;top:31px;left:10px;width:56px;height:3px;background:#fff2df;border-radius:5px;transform:rotate(0deg)}
+.day-status{position:relative;z-index:4;font-size:9px;letter-spacing:1px;color:#e5c69e}
+.day:disabled .house{filter:grayscale(.55) brightness(.7)}
+.day:disabled .house-window{background:#78604b;box-shadow:none}
+.day.special .house-roof:before{content:"♥";position:absolute;z-index:3;top:8px;left:31px;color:#ffe3a2;font-size:13px}
+.footer{text-align:center;color:#c5a17b;font-size:10px;letter-spacing:2px;padding:38px 0 30px}
+.footer .heart{color:#e9b5a4}
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(9,5,4,.91);backdrop-filter:blur(7px);overflow-y:auto}
+.modal.show{display:flex;animation:fade-in .35s ease}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.modal-card{width:min(100%,500px);position:relative;text-align:center;padding:25px 20px 24px;border:1px solid #c69b62;border-radius:22px;background:linear-gradient(160deg,#42251b,#21130f);box-shadow:0 25px 80px #000b}
+.close{position:absolute;right:13px;top:10px;border:0;background:transparent;color:#f8e6c9;font-size:30px;cursor:pointer}
+.opening-scene{height:245px;display:grid;place-items:center;perspective:900px;margin:8px auto 0}
+.big-house{width:190px;height:160px;position:relative;margin-top:60px;filter:drop-shadow(0 0 22px #e8b86655);animation:house-arrive .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes house-arrive{from{transform:translateY(45px) scale(.65);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.big-roof{position:absolute;z-index:3;top:-62px;left:-12px;width:214px;height:108px;background:#a95835;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.big-roof:after{content:"";position:absolute;inset:0;background:#fff4e3;clip-path:polygon(50% 0,54% 17%,61% 8%,67% 35%,76% 25%,83% 58%,100% 88%,100% 100%,0 100%,0 90%,16% 77%,23% 51%,34% 61%,40% 31%)}
+.big-body{position:absolute;inset:0;border:5px solid #f7e5ca;border-radius:8px;background:linear-gradient(135deg,#b9663c,#824027);overflow:visible}
+.big-window{position:absolute;top:26px;width:31px;height:36px;border:4px solid #fff0d6;background:#ffd77c;box-shadow:0 0 20px #ffc45b}
+.big-window.l{left:18px}.big-window.r{right:18px}
+.big-door{position:absolute;bottom:0;left:63px;width:64px;height:110px;border:4px solid #fff0d6;border-radius:30px 30px 0 0;background:#542b1d;transform-origin:left center;transform:rotateY(0);transition:transform 1.25s cubic-bezier(.2,.8,.2,1);z-index:5;backface-visibility:visible}
+.big-door:after{content:"";position:absolute;right:8px;top:55%;width:7px;height:7px;background:#f3ce80;border-radius:50%}
+.big-house.open .big-door{transform:rotateY(-118deg)}
+.surprise{opacity:0;transform:translateY(15px);transition:opacity .65s ease,transform .65s ease;border-radius:14px;background:#321d16;border:1px solid #8e633e;padding:20px;margin-top:0}
+.surprise.visible{opacity:1;transform:translateY(0);margin-top:5px}
+.surprise h2{font-size:24px;font-weight:normal;color:#f5d69c;margin:0 0 10px}
+.surprise p{line-height:1.65;color:#f1dfc8;margin:0}
+.surprise .special-note{color:#f2cf89}
+.modal-caption{font-size:11px;color:#c9a987;margin:12px 0 0}
+@media(max-width:520px){
+  header{padding-top:27px}
+  .calendar{gap:8px}
+  .day{min-height:118px;padding:9px 3px}
+  .day.special{min-height:130px}
+  .house{transform:scale(.88);margin-top:2px;margin-bottom:-2px}
+  .special .house{transform:scale(.98)}
+  .day-number{font-size:20px}
+  .special .day-number{font-size:25px}
+  .day-status{font-size:8px}
+  .cover{min-height:160px}
+  .modal-card{padding:20px 14px}
 }
-
-.separador {
-  width: 100px;
-  height: 1px;
-  background: var(--dorado);
-  margin: 25px auto;
-}
-
-#reloj {
-  margin: 25px auto;
-  color: var(--dorado);
-}
-
-.reloj-titulo {
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-.reloj-numeros {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 15px auto 8px;
-}
-
-.unidad {
-  min-width: 55px;
-}
-
-.unidad strong {
-  display: block;
-  font-size: 29px;
-  font-weight: normal;
-}
-
-.unidad span {
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #d5bd9c;
-}
-
-#mensajeReloj {
-  color: #d8b98b;
-  font-size: 13px;
-}
-
-/* CALENDARIO */
-
-.calendario {
-  max-width: 700px;
-  margin: 35px auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 13px;
-}
-
-.casa {
-  position: relative;
-  min-height: 120px;
-  background: linear-gradient(145deg, #65402c, #382319);
-  color: var(--crema);
-  border: 1px solid #a17b51;
-  border-radius: 12px;
-  cursor: pointer;
-  font-family: Georgia, serif;
-  padding: 12px 5px;
-  overflow: hidden;
-  transition: transform .3s, box-shadow .3s;
-}
-
-.casa:hover:not(:disabled) {
-  transform: translateY(-5px);
-  box-shadow: 0 0 20px #c99b4b;
-}
-
-.numero {
-  display: block;
-  font-size: 25px;
-  margin-bottom: 5px;
-}
-
-.icono {
-  display: block;
-  font-size: 31px;
-}
-
-.estado {
-  display: block;
-  margin-top: 5px;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #e8c994;
-}
-
-.casa.bloqueada {
-  opacity: .48;
-  cursor: not-allowed;
-  filter: grayscale(.6);
-}
-
-.casa:disabled {
-  pointer-events: none;
-}
-
-.casa.especial {
-  background: linear-gradient(145deg, #91632e, #53361d);
-  border: 2px solid var(--dorado);
-  box-shadow: 0 0 20px #c99b4b;
-  min-height: 135px;
-  animation: brillo 3s infinite alternate;
-}
-
-.casa.especial .numero {
-  font-size: 31px;
-  color: #ffe6a6;
-}
-
-@keyframes brillo {
-  from { box-shadow: 0 0 10px #a77a3e; }
-  to { box-shadow: 0 0 28px #f4d18a; }
-}
-
-/* MODAL */
-
-#modal {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(12, 7, 5, .94);
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  overflow-y: auto;
-}
-
-#modal.visible {
-  display: flex;
-  animation: aparecer .5s ease;
-}
-
-@keyframes aparecer {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.contenido-modal {
-  width: 100%;
-  max-width: 430px;
-  position: relative;
-}
-
-.cerrar {
-  position: absolute;
-  right: 0;
-  top: -38px;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 32px;
-  cursor: pointer;
-}
-
-/* CASITA ANIMADA */
-
-.escena {
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 900px;
-  margin-bottom: 5px;
-}
-
-.casita {
-  position: relative;
-  width: 190px;
-  height: 180px;
-  margin-top: 65px;
-  animation: entrada .7s ease;
-}
-
-@keyframes entrada {
-  from {
-    transform: scale(.5) translateY(60px);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-  }
-}
-
-.techo {
-  position: absolute;
-  top: -65px;
-  left: -12px;
-  width: 214px;
-  height: 105px;
-  background: #a65c36;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  border-bottom: 7px solid #f5e8d2;
-  z-index: 3;
-}
-
-.cuerpo-casa {
-  position: absolute;
-  inset: 0;
-  background: #a65c36;
-  border: 5px solid #f5e8d2;
-  border-radius: 8px;
-  overflow: visible;
-  box-shadow: 0 0 35px #a76b3d;
-}
-
-.ventana {
-  position: absolute;
-  top: 28px;
-  width: 30px;
-  height: 35px;
-  background: #ffd98c;
-  box-shadow: 0 0 20px #ffbd52;
-  border: 3px solid #f5e8d2;
-}
-
-.ventana.izquierda { left: 18px; }
-.ventana.derecha { right: 18px; }
-
-.puerta {
-  position: absolute;
-  bottom: 0;
-  left: 63px;
-  width: 64px;
-  height: 112px;
-  background: #54301f;
-  border: 4px solid #f5e8d2;
-  border-radius: 30px 30px 0 0;
-  transform-origin: left center;
-  transform: rotateY(0deg);
-  transition: transform 1.3s cubic-bezier(.2,.8,.2,1);
-  z-index: 5;
-  backface-visibility: visible;
-}
-
-.puerta::after {
-  content: "●";
-  position: absolute;
-  right: 7px;
-  top: 52%;
-  color: var(--dorado);
-  font-size: 12px;
-}
-
-.casita.abierta .puerta {
-  transform: rotateY(-115deg);
-}
-
-/* SORPRESA */
-
-#sorpresa {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: all .8s ease;
-  background: var(--marron);
-  border: 1px solid #bd9254;
-  border-radius: 15px;
-  padding: 23px;
-  margin-top: 10px;
-  color: var(--crema);
-}
-
-#sorpresa.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-#sorpresa h2 {
-  color: var(--dorado);
-  font-weight: normal;
-}
-
-.especial-texto {
-  color: var(--dorado);
-}
-
-.pie {
-  color: #c9a66c;
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-top: 45px;
-}
-
-/* MÓVILES */
-
-@media(max-width: 450px) {
-  body {
-    padding: 25px 12px;
-  }
-
-  .calendario {
-    gap: 8px;
-  }
-
-  .casa {
-    min-height: 95px;
-  }
-
-  .casa.especial {
-    min-height: 110px;
-  }
-
-  .icono {
-    font-size: 26px;
-  }
-
-  .numero {
-    font-size: 22px;
-  }
-
-  .reloj-numeros {
-    gap: 7px;
-  }
-
-  .unidad {
-    min-width: 48px;
-  }
-
-  .unidad strong {
-    font-size: 25px;
-  }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
-
 <body>
+<div class="snow" id="snow" aria-hidden="true"></div>
 
-<header class="encabezado">
-  <p class="etiqueta">✦ NUESTRA NAVIDAD ✦</p>
+<main class="page">
+  <header>
+    <div class="kicker">✦ Nuestra Navidad ✦</div>
+    <h1>Nuestro primer año</h1>
+    <p class="subtitle">24 días, 24 recuerdos y una historia juntos</p>
 
-  <h1>Nuestro primer año</h1>
+    <section class="cover" aria-label="Portada del calendario">
+      <!-- Cuando tengas una foto, súbela al repositorio como portada.jpg.
+           Entonces quita el comentario de la etiqueta img de abajo. -->
+      <!-- <img class="cover-photo" src="portada.jpg" alt="Una foto nuestra"> -->
+      <div class="cover-content">
+        <strong>Un diciembre para recordar</strong>
+        <span>Cada casita guarda un pedacito de nuestra historia</span>
+        <span class="cover-hint">♥ 24 SORPRESAS · UN DÍA A LA VEZ ♥</span>
+      </div>
+    </section>
+  </header>
 
-  <p class="subtitulo">
-    24 días, 24 recuerdos y una historia juntos
-  </p>
+  <section class="countdown" aria-live="polite">
+    <div class="countdown-label">♥ PRÓXIMA SORPRESA · 09:00 ♥</div>
+    <div class="timer">
+      <div class="unit"><strong id="days">00</strong><small>DÍAS</small></div>
+      <div class="unit"><strong id="hours">00</strong><small>HORAS</small></div>
+      <div class="unit"><strong id="minutes">00</strong><small>MIN</small></div>
+      <div class="unit"><strong id="seconds">00</strong><small>SEG</small></div>
+    </div>
+    <div id="countdown-note">La próxima sorpresa está esperando...</div>
+  </section>
 
-  <div class="separador"></div>
-</header>
+  <section>
+    <div class="calendar-heading">
+      <h2>Nuestro calendario de Adviento</h2>
+      <p>Abre una casita cada día y descubre lo que esconde</p>
+    </div>
+    <div class="calendar" id="calendar"></div>
+  </section>
 
-<!-- CONTADOR -->
+  <footer class="footer">HECHO CON TODO MI CARIÑO <span class="heart">♥</span> PARA NOSOTROS</footer>
+</main>
 
-<div id="reloj"></div>
-
-<!-- CALENDARIO -->
-
-<div class="calendario" id="calendario"></div>
-
-<p class="pie">
-  HECHO CON TODO MI CARIÑO · PARA NOSOTROS ♥
-</p>
-
-<!-- VENTANA DE APERTURA -->
-
-<div id="modal">
-  <div class="contenido-modal">
-
-    <button class="cerrar" onclick="cerrarModal()">×</button>
-
-    <div class="escena">
-      <div class="casita" id="casitaAnimada">
-
-        <div class="techo"></div>
-
-        <div class="cuerpo-casa">
-          <div class="ventana izquierda"></div>
-          <div class="ventana derecha"></div>
-          <div class="puerta"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
+  <div class="modal-card">
+    <button class="close" id="close" aria-label="Cerrar">×</button>
+    <div class="opening-scene">
+      <div class="big-house" id="big-house">
+        <div class="big-roof"></div>
+        <div class="big-body">
+          <div class="big-window l"></div>
+          <div class="big-window r"></div>
+          <div class="big-door"></div>
         </div>
-
       </div>
     </div>
-
-    <div id="sorpresa"></div>
-
+    <div class="surprise" id="surprise"></div>
+    <p class="modal-caption">Una pequeña sorpresa hecha para nosotros ♥</p>
   </div>
 </div>
 
 <script>
+/* CONFIGURACIÓN: diciembre de 2026, desbloqueo a las 09:00 de Alicante */
+const YEAR = 2026;
+const TIME_ZONE = "Europe/Madrid";
+const RELEASE_HOUR = 9;
 
-// =====================================
-// CONFIGURACIÓN GENERAL
-// =====================================
-
-const ANIO = 2026;
-const ZONA = "Europe/Madrid";
-const HORA_DESBLOQUEO = 9;
-
-const calendario = document.getElementById("calendario");
-const reloj = document.getElementById("reloj");
+const calendar = document.getElementById("calendar");
 const modal = document.getElementById("modal");
+const bigHouse = document.getElementById("big-house");
+const surprise = document.getElementById("surprise");
+let modalTimers = [];
 
-let ultimoDesbloqueado = -1;
-let temporizadorModal = [];
+/* Fecha actual en la zona horaria española */
+function madridParts(date = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: TIME_ZONE, year: "numeric", month: "numeric",
+    day: "numeric", hour: "numeric", minute: "numeric",
+    second: "numeric", hourCycle: "h23"
+  }).formatToParts(date);
+  const result = {};
+  parts.forEach(p => result[p.type] = Number(p.value));
+  return result;
+}
 
-// =====================================
-// FECHA Y HORA DE ESPAÑA
-// =====================================
+/* Convierte una fecha/hora local de Madrid a un instante UTC.
+   El cálculo se adapta automáticamente al horario de verano/invierno. */
+function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
+  let guess = Date.UTC(year, month - 1, day, hour, 0, 0);
+  for (let i = 0; i < 4; i++) {
+    const p = madridParts(new Date(guess));
+    const represented = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+    const wanted = Date.UTC(year, month - 1, day, hour, 0, 0);
+    guess += wanted - represented;
+  }
+  return guess;
+}
 
-function fechaEspana() {
+function unlockedDays() {
+  const now = new Date();
+  const p = madridParts(now);
+  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) return 0;
+  if (p.year > YEAR || (p.year === YEAR && p.month > 12)) return 24;
+  const todayRelease = madridToUTC(YEAR, 12, p.day);
+  return Math.min(24, p.day - (now.getTime() < todayRelease ? 1 : 0));
+}
 
-  const partes = new Intl.DateTimeFormat("en-GB", {
-    timeZone: ZONA,
-    year: "numeric",
-    month: "numeric",
-    day: "numeric"
-  }).formatToParts(new Date());
-
-  const obtener = tipo =>
-    Number(partes.find(p => p.type === tipo).value);
-
+/* Los contenidos son ejemplos provisionales. Después podremos personalizar
+   cada día con vuestras fotos, vídeos, audios y mensajes. */
+function getSurprise(day) {
+  if (day === 20) {
+    return {
+      title: "♥ 20 de diciembre · Nuestro día ♥",
+      text: "Hoy no es una sorpresa cualquiera. Hoy celebramos nuestra historia, todo lo que hemos vivido y todos los recuerdos que todavía nos quedan por crear.",
+      special: true
+    };
+  }
   return {
-    anio: obtener("year"),
-    mes: obtener("month"),
-    dia: obtener("day")
+    title: `Día ${day} · Una sorpresa para ti`,
+    text: "Aquí guardaremos un recuerdo nuestro: una foto, un vídeo, una carta o una pequeña sorpresa. Este espacio lo personalizaremos juntos."
   };
 }
 
-// =====================================
-// CONVERSIÓN DE HORA ESPAÑOLA A UTC
-// =====================================
+function createCalendar() {
+  calendar.innerHTML = "";
+  const available = unlockedDays();
 
-function convertirHoraEspanaAUTC(anio, mes, dia) {
+  for (let day = 1; day <= 24; day++) {
+    const isOpen = day <= available;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "day" + (day === 20 ? " special" : "");
+    button.disabled = !isOpen;
+    button.setAttribute("aria-label", isOpen ? `Abrir día ${day}` : `Día ${day}, bloqueado`);
 
-  let estimacion = Date.UTC(
-    anio, mes - 1, dia, HORA_DESBLOQUEO, 0, 0
-  );
-
-  for (let i = 0; i < 3; i++) {
-
-    const partes = new Intl.DateTimeFormat("en-GB", {
-      timeZone: ZONA,
-      year: "numeric",
-      month: "numeric",
-      day: "numeric",
-      hour: "numeric",
-      minute: "numeric",
-      second: "numeric",
-      hourCycle: "h23"
-    }).formatToParts(new Date(estimacion));
-
-    const p = {};
-
-    partes.forEach(x => {
-      p[x.type] = Number(x.value);
-    });
-
-    const representado = Date.UTC(
-      p.year,
-      p.month - 1,
-      p.day,
-      p.hour,
-      p.minute,
-      p.second
-    );
-
-    const objetivo = Date.UTC(
-      anio, mes - 1, dia,
-      HORA_DESBLOQUEO, 0, 0
-    );
-
-    estimacion += objetivo - representado;
-  }
-
-  return estimacion;
-}
-
-// =====================================
-// DÍAS DESBLOQUEADOS
-// =====================================
-
-function diasDesbloqueados() {
-
-  const hoy = fechaEspana();
-
-  if (hoy.anio < ANIO) return 0;
-  if (hoy.anio > ANIO) return 24;
-
-  if (hoy.mes < 12) return 0;
-  if (hoy.mes > 12) return 24;
-
-  const momentoDesbloqueo = convertirHoraEspanaAUTC(
-    hoy.anio, 12, hoy.dia
-  );
-
-  if (Date.now() < momentoDesbloqueo) {
-    return hoy.dia - 1;
-  }
-
-  return Math.min(hoy.dia, 24);
-}
-
-// =====================================
-// CONTADOR REGRESIVO
-// =====================================
-
-function actualizarReloj() {
-
-  const hoy = fechaEspana();
-  const desbloqueados = diasDesbloqueados();
-
-  if (desbloqueados >= 24) {
-
-    reloj.innerHTML = `
-      <p class="reloj-titulo">
-        ♥ TODAS LAS SORPRESAS ESTÁN ABIERTAS ♥
-      </p>
+    button.innerHTML = `
+      <span class="day-number">${day === 20 ? "♥ 20 ♥" : day}</span>
+      <span class="house" aria-hidden="true">
+        <span class="house-roof"></span>
+        <span class="house-body">
+          <span class="house-window left"></span>
+          <span class="house-window right"></span>
+          <span class="house-door"></span>
+        </span>
+        <span class="icing-line"></span>
+      </span>
+      <span class="day-status">${isOpen ? "DESCUBRIR" : "BLOQUEADO"}</span>
     `;
+    if (isOpen) button.addEventListener("click", () => openDay(day));
+    calendar.appendChild(button);
+  }
+}
 
+function openDay(day) {
+  if (day > unlockedDays()) return;
+
+  modalTimers.forEach(clearTimeout);
+  modalTimers = [];
+  bigHouse.classList.remove("open");
+  surprise.classList.remove("visible");
+  surprise.innerHTML = "";
+  bigHouse.style.animation = "none";
+  void bigHouse.offsetWidth;
+  bigHouse.style.animation = "";
+
+  modal.classList.add("show");
+  document.body.classList.add("modal-open");
+
+  modalTimers.push(setTimeout(() => bigHouse.classList.add("open"), 350));
+  modalTimers.push(setTimeout(() => {
+    const content = getSurprise(day);
+    surprise.innerHTML = `
+      <h2 id="surprise-title" class="${content.special ? "special-note" : ""}">${content.title}</h2>
+      <p>${content.text}</p>
+    `;
+    surprise.classList.add("visible");
+  }, 1450));
+}
+
+function closeModal() {
+  modalTimers.forEach(clearTimeout);
+  modalTimers = [];
+  modal.classList.remove("show");
+  document.body.classList.remove("modal-open");
+  bigHouse.classList.remove("open");
+}
+document.getElementById("close").addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
+
+function updateCountdown() {
+  const p = madridParts();
+  const available = unlockedDays();
+  if (available >= 24) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    document.getElementById("countdown-note").textContent = "♥ ¡Todas las sorpresas están desbloqueadas! ♥";
     return;
   }
 
-  let objetivo;
-
-  if (
-    hoy.anio < ANIO ||
-    (hoy.anio === ANIO && hoy.mes < 12)
-  ) {
-
-    objetivo = convertirHoraEspanaAUTC(ANIO, 12, 1);
-
+  let target;
+  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) {
+    target = madridToUTC(YEAR, 12, 1);
   } else {
-
-    objetivo = convertirHoraEspanaAUTC(
-      hoy.anio, hoy.mes, hoy.dia + 1
-    );
-
+    target = madridToUTC(p.year, p.month, p.day + 1);
   }
 
-  const restante = Math.max(0, objetivo - Date.now());
+  const remaining = Math.max(0, target - Date.now());
+  const d = Math.floor(remaining / 86400000);
+  const h = Math.floor(remaining / 3600000) % 24;
+  const m = Math.floor(remaining / 60000) % 60;
+  const s = Math.floor(remaining / 1000) % 60;
+  const pad = n => String(n).padStart(2, "0");
 
-  const dias = Math.floor(restante / 86400000);
-  const horas = Math.floor(restante / 3600000) % 24;
-  const minutos = Math.floor(restante / 60000) % 60;
-  const segundos = Math.floor(restante / 1000) % 60;
-
-  const formato = n => String(n).padStart(2, "0");
-
-  reloj.innerHTML = `
-    <div class="reloj-titulo">
-      ♥ PRÓXIMA SORPRESA A LAS 09:00 ♥
-    </div>
-
-    <div class="reloj-numeros">
-
-      <div class="unidad">
-        <strong>${formato(dias)}</strong>
-        <span>DÍAS</span>
-      </div>
-
-      <div class="unidad">
-        <strong>${formato(horas)}</strong>
-        <span>HORAS</span>
-      </div>
-
-      <div class="unidad">
-        <strong>${formato(minutos)}</strong>
-        <span>MIN</span>
-      </div>
-
-      <div class="unidad">
-        <strong>${formato(segundos)}</strong>
-        <span>SEG</span>
-      </div>
-
-    </div>
-
-    <p id="mensajeReloj">
-      La siguiente casita se abrirá muy pronto...
-    </p>
-  `;
+  document.getElementById("days").textContent = pad(d);
+  document.getElementById("hours").textContent = pad(h);
+  document.getElementById("minutes").textContent = pad(m);
+  document.getElementById("seconds").textContent = pad(s);
+  document.getElementById("countdown-note").textContent =
+    available === 0 ? "La primera casita se abrirá el 1 de diciembre a las 09:00."
+    : `La casita del día ${Math.min(24, p.day + 1)} se abrirá a las 09:00.`;
 }
 
-// =====================================
-// CREAR LAS 24 CASITAS
-// =====================================
-
-function crearCalendario() {
-
-  calendario.innerHTML = "";
-
-  const desbloqueados = diasDesbloqueados();
-
-  for (let dia = 1; dia <= 24; dia++) {
-
-    const desbloqueado = dia <= desbloqueados;
-
-    const casa = document.createElement("button");
-
-    casa.className = "casa";
-
-    if (!desbloqueado) {
-      casa.classList.add("bloqueada");
-    }
-
-    if (dia === 20) {
-      casa.classList.add("especial");
-    }
-
-    casa.disabled = !desbloqueado;
-
-    casa.innerHTML = `
-      <span class="numero">${dia}</span>
-
-      <span class="icono">
-        ${desbloqueado ? "🏠" : "🔒"}
-      </span>
-
-      <span class="estado">
-        ${desbloqueado ? "ABIERTO" : "BLOQUEADO"}
-      </span>
-    `;
-
-    if (desbloqueado) {
-      casa.addEventListener("click", () => abrirDia(dia));
-    }
-
-    calendario.appendChild(casa);
+function update() {
+  updateCountdown();
+  const available = unlockedDays();
+  if (update.lastAvailable !== available) {
+    update.lastAvailable = available;
+    createCalendar();
   }
 }
+createCalendar();
+update.lastAvailable = unlockedDays();
+update();
+setInterval(update, 1000);
 
-// =====================================
-// ABRIR UNA CASITA
-// =====================================
-
-function abrirDia(dia) {
-
-  // Comprobar que realmente está desbloqueado
-  if (dia > diasDesbloqueados()) return;
-
-  // Cancelar animaciones anteriores
-  temporizadorModal.forEach(clearTimeout);
-  temporizadorModal = [];
-
-  const casita = document.getElementById("casitaAnimada");
-  const sorpresa = document.getElementById("sorpresa");
-
-  modal.classList.add("visible");
-
-  casita.classList.remove("abierta");
-  sorpresa.classList.remove("visible");
-
-  sorpresa.innerHTML = "";
-
-  // Reiniciar animación de entrada
-  casita.style.animation = "none";
-  void casita.offsetWidth;
-  casita.style.animation = "";
-
-  // Abrir puerta
-  temporizadorModal.push(setTimeout(() => {
-    casita.classList.add("abierta");
-  }, 400));
-
-  // Mostrar sorpresa
-  temporizadorModal.push(setTimeout(() => {
-
-    let titulo = dia === 20
-      ? "♥ Nuestro aniversario ♥"
-      : `Día ${dia}`;
-
-    let mensaje = dia === 20
-      ? "20 de diciembre. Un día que siempre será nuestro."
-      : "Una sorpresa especial para nosotros.";
-
-    sorpresa.innerHTML = `
-      <h2>${titulo}</h2>
-      <p>${mensaje}</p>
-    `;
-
-    sorpresa.classList.add("visible");
-
-  }, 1600));
+/* Nieve decorativa generada sin imágenes externas */
+const snow = document.getElementById("snow");
+for (let i = 0; i < 42; i++) {
+  const flake = document.createElement("span");
+  flake.className = "flake";
+  flake.textContent = Math.random() > .5 ? "•" : "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (6 + Math.random() * 10) + "px";
+  flake.style.animationDuration = (9 + Math.random() * 14) + "s";
+  flake.style.animationDelay = (-Math.random() * 20) + "s";
+  flake.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
+  snow.appendChild(flake);
 }
-
-// =====================================
-// CERRAR MODAL
-// =====================================
-
-function cerrarModal() {
-
-  temporizadorModal.forEach(clearTimeout);
-  temporizadorModal = [];
-
-  modal.classList.remove("visible");
-
-  document
-    .getElementById("casitaAnimada")
-    .classList.remove("abierta");
-
-  document
-    .getElementById("sorpresa")
-    .classList.remove("visible");
-}
-
-// Cerrar pulsando ESC
-document.addEventListener("keydown", e => {
-
-  if (e.key === "Escape") {
-    cerrarModal();
-  }
-
-});
-
-// Cerrar pulsando fuera
-modal.addEventListener("click", e => {
-
-  if (e.target === modal) {
-    cerrarModal();
-  }
-
-});
-
-// =====================================
-// INICIAR CALENDARIO
-// =====================================
-
-function actualizar() {
-
-  actualizarReloj();
-
-  const desbloqueados = diasDesbloqueados();
-
-  if (desbloqueados !== ultimoDesbloqueado) {
-
-    ultimoDesbloqueado = desbloqueados;
-
-    crearCalendario();
-  }
-
-}
-
-actualizar();
-
-setInterval(actualizar, 1000);
-
 </script>
-
 </body>
 </html>
