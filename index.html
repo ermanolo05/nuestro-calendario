@@ -252,6 +252,34 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .madrid-end{font-family:Georgia,serif;text-align:center;font-size:14px;line-height:1.8;color:#70452f;background:#f4ead8;padding:15px 13px;border:1px solid #e3cfb0;border-radius:6px;margin-top:20px}
 @media(max-width:480px){.madrid-memory{padding:15px 11px 20px}.madrid-photo-grid{gap:7px}.madrid-photo-grid img{height:150px}.madrid-photo-grid .wide{height:auto;max-height:250px}.madrid-intro,.madrid-closing{font-size:13px}.madrid-video{max-height:260px}}
 
+
+/* Día 4 como libro con paso de página */
+.madrid-book{position:relative;perspective:1600px;margin:12px auto 4px;max-width:100%}
+.madrid-book-stage{position:relative;min-height:540px;background:linear-gradient(90deg,#ead9bc 0%,#fff8e9 5%,#fff8e9 96%,#e7d4b5 100%);border:1px solid #d8bd96;border-radius:5px;box-shadow:0 8px 22px #29170f35;overflow:hidden}
+.madrid-book-page{display:none;min-height:540px;max-height: min(72vh,720px);overflow-y:auto;padding:20px 18px 24px;box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#c5a77e transparent;backface-visibility:hidden;transform-origin:left center}
+.madrid-book-page.active{display:block;animation:pageArrive .48s ease both}
+.madrid-book-page.leaving-next{display:block;position:absolute;inset:0;width:100%;animation:pageTurnOut .48s ease both;pointer-events:none}
+.madrid-book-page.leaving-prev{display:block;position:absolute;inset:0;width:100%;transform-origin:right center;animation:pageTurnBack .48s ease both;pointer-events:none}
+@keyframes pageArrive{from{opacity:.55;transform:rotateY(-9deg)}to{opacity:1;transform:rotateY(0)}}
+@keyframes pageTurnOut{0%{transform:rotateY(0);opacity:1}100%{transform:rotateY(-92deg);opacity:.2}}
+@keyframes pageTurnBack{0%{transform:rotateY(0);opacity:1}100%{transform:rotateY(92deg);opacity:.2}}
+.madrid-book-page .madrid-section{margin:5px 0 15px;padding-top:10px}
+.madrid-book-page .madrid-photo-grid img{height:clamp(125px,25vh,210px)}
+.madrid-book-page .madrid-photo-grid .wide{height:auto;max-height:260px}
+.madrid-book-page .madrid-video{max-height:250px}
+.madrid-book-cover{display:flex;flex-direction:column;justify-content:center;min-height:500px;text-align:center}
+.madrid-book-cover .cover-ornament{font-size:35px;color:#b38b58;margin:22px}
+.madrid-book-cover .madrid-kicker{margin-bottom:20px}
+.madrid-book-cover h2{font-size:clamp(27px,6vw,38px)}
+.madrid-book-cover .madrid-intro{margin:25px 3px;text-align:center}
+.madrid-book-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 4px 2px;color:#d9bd91}
+.madrid-book-controls button{border:1px solid #b88d5a;background:linear-gradient(145deg,#573321,#382017);color:#f9e8c9;border-radius:24px;padding:10px 16px;font:inherit;font-size:12px;letter-spacing:.5px;cursor:pointer}
+.madrid-book-controls button:disabled{opacity:.35;cursor:default}
+.madrid-book-counter{font-size:11px;letter-spacing:1.5px;color:#d9bd91;white-space:nowrap}
+.madrid-book-hint{text-align:center;color:#c9ad84;font:italic 11px Georgia,serif;margin:5px 0 0}
+@media(max-width:480px){.madrid-book-stage{min-height:480px}.madrid-book-page{min-height:480px;max-height:66vh;padding:17px 13px 22px}.madrid-book-cover{min-height:440px}.madrid-book-page .madrid-photo-grid img{height:135px}.madrid-book-page .madrid-video{max-height:210px}.madrid-book-controls button{padding:9px 12px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.madrid-book-page.active,.madrid-book-page.leaving-next,.madrid-book-page.leaving-prev{animation:none}}
+
 </style>
 </head>
 <body>
@@ -665,6 +693,7 @@ function openDay(day) {
           <div class="song-heart">♥</div>
         </article>
       `;
+      initMadridBook();
     } else if (content.song) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
@@ -731,6 +760,68 @@ function openDay(day) {
     }
     surprise.classList.add("visible");
   }, 1850));
+}
+
+
+function initMadridBook() {
+  const article = surprise.querySelector('.madrid-memory');
+  if (!article || article.dataset.bookReady === 'true') return;
+  article.dataset.bookReady = 'true';
+
+  const children = Array.from(article.children);
+  const kicker = children.find(el => el.classList.contains('madrid-kicker'));
+  const title = children.find(el => el.tagName === 'H2');
+  const subtitle = children.find(el => el.classList.contains('madrid-subtitle'));
+  const intro = children.find(el => el.classList.contains('madrid-intro'));
+  const sections = children.filter(el => el.classList.contains('madrid-section'));
+  const ending = children.find(el => el.classList.contains('madrid-end'));
+  const heart = children.find(el => el.classList.contains('song-heart'));
+
+  const groups = [
+    [kicker,title,subtitle,intro],
+    [sections[0]],
+    [sections[1]],
+    [sections[2]],
+    [sections[3]],
+    [sections[4]],
+    [sections[5],ending,heart]
+  ];
+  const book = document.createElement('div');
+  book.className = 'madrid-book';
+  const stage = document.createElement('div');
+  stage.className = 'madrid-book-stage';
+  groups.forEach((group,i) => {
+    const page = document.createElement('section');
+    page.className = 'madrid-book-page' + (i===0?' active':'');
+    if(i===0) page.classList.add('madrid-book-cover');
+    group.filter(Boolean).forEach(node => page.appendChild(node));
+    const pageNo = document.createElement('div');
+    pageNo.style.cssText='text-align:center;color:#ad906b;font:italic 10px Georgia,serif;margin-top:16px;letter-spacing:2px';
+    pageNo.textContent = `— ${i+1} —`;
+    page.appendChild(pageNo);
+    stage.appendChild(page);
+  });
+  const controls = document.createElement('div');
+  controls.className='madrid-book-controls';
+  controls.innerHTML='<button type="button" class="book-prev">‹ Página anterior</button><span class="madrid-book-counter">1 / 7</span><button type="button" class="book-next">Siguiente página ›</button>';
+  const hint=document.createElement('div');hint.className='madrid-book-hint';hint.textContent='Pasa las páginas para descubrir vuestro viaje ♥';
+  book.append(stage,controls,hint);
+  article.replaceChildren(book);
+  const pages=Array.from(stage.children),prev=controls.querySelector('.book-prev'),next=controls.querySelector('.book-next'),counter=controls.querySelector('.madrid-book-counter');
+  let current=0,busy=false;
+  function show(to){
+    if(busy||to<0||to>=pages.length||to===current)return;
+    busy=true;
+    const old=pages[current],incoming=pages[to];
+    old.classList.remove('active');old.classList.add(to>current?'leaving-next':'leaving-prev');
+    incoming.classList.add('active');
+    current=to;counter.textContent=`${current+1} / ${pages.length}`;
+    prev.disabled=current===0;next.disabled=current===pages.length-1;
+    setTimeout(()=>{old.classList.remove('leaving-next','leaving-prev');busy=false;},500);
+  }
+  prev.addEventListener('click',()=>show(current-1));
+  next.addEventListener('click',()=>show(current+1));
+  prev.disabled=true;
 }
 
 function closeModal() {
