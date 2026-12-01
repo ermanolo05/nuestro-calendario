@@ -346,6 +346,84 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
  .madrid-book-controls button{padding:8px 16px!important}
 }
 
+
+/* Libro real con StPageFlip: doble página y hojas físicas */
+.modal:has(.madrid-real-book) .surprise{padding:clamp(8px,1.5vw,20px)!important}
+.madrid-real-book{height:100%;width:100%;display:flex;flex-direction:column;min-height:0;gap:8px}
+.madrid-real-book .madrid-book-stage{
+  flex:1;min-height:0;height:100%;display:flex;align-items:center;justify-content:center;
+  overflow:hidden!important;border:1px solid #b68b58!important;border-radius:8px!important;
+  background:radial-gradient(ellipse at center,#67432b 0%,#2b170f 78%)!important;
+  box-shadow:0 18px 55px #0009,inset 0 0 35px #120906!important;padding:clamp(5px,1vw,14px)!important
+}
+.madrid-flipbook{width:100%;height:100%;margin:auto}
+.madrid-flipbook .madrid-book-page,
+.madrid-flipbook .page{
+  position:relative!important;inset:auto!important;width:100%;height:100%;min-height:0!important;max-height:none!important;
+  overflow:hidden!important;box-sizing:border-box!important;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(20px,3vw,42px)!important;color:#493021!important;
+  background:linear-gradient(105deg,#f0e2c8 0%,#fff9ed 7%,#fff9ed 93%,#ead8b9 100%)!important;
+  border:0!important;backface-visibility:hidden
+}
+.madrid-flipbook .page:before{content:"";position:absolute;inset:10px;border:1px solid #b9946540;pointer-events:none}
+.madrid-flipbook .madrid-page-number{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ad906b;font:italic 10px Georgia,serif;letter-spacing:2px}
+.madrid-flipbook .madrid-section{
+  width:100%;height:100%;min-height:0;display:grid!important;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;
+  grid-template-rows:auto 1fr;align-content:center;align-items:center;gap:12px clamp(14px,2vw,28px);
+  margin:0!important;padding:0 0 22px!important;border:0!important;text-align:left!important
+}
+.madrid-flipbook .madrid-section h3{grid-column:1;grid-row:1;text-align:left!important;font-size:clamp(17px,1.7vw,23px)!important;line-height:1.25!important;color:#68432b!important;margin:0!important}
+.madrid-flipbook .madrid-section p{grid-column:1;grid-row:2;align-self:start;text-align:left!important;font:clamp(14px,1.25vw,18px)/1.7 Georgia,serif!important;color:#493021!important;margin:0!important}
+.madrid-flipbook .madrid-photo-grid{
+  grid-column:2;grid-row:1/3;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;align-content:center;align-items:center;min-height:0!important;margin:0!important
+}
+.madrid-flipbook .madrid-photo-grid img{
+  width:100%!important;height:clamp(180px,34vh,330px)!important;max-height:100%!important;
+  object-fit:cover!important;display:block;padding:6px!important;background:#fffdf6!important;
+  border:1px solid #d6c3a5!important;border-radius:2px!important;box-shadow:0 7px 18px #51331f38!important
+}
+.madrid-flipbook .madrid-photo-grid img.wide{grid-column:1/-1!important;height:clamp(230px,48vh,420px)!important;object-fit:contain!important;background:#f4ead7!important}
+.madrid-flipbook .madrid-section>img.wide{
+  grid-column:2;grid-row:1/3;width:100%!important;height:clamp(230px,48vh,420px)!important;
+  max-height:100%!important;object-fit:contain!important;padding:7px!important;background:#fffdf6!important;
+  border:1px solid #d6c3a5!important;box-shadow:0 7px 18px #51331f38!important
+}
+.madrid-flipbook .madrid-video{
+  grid-column:2;grid-row:1/3;align-self:center;width:100%!important;height:clamp(230px,48vh,420px)!important;
+  max-height:100%!important;object-fit:contain!important;background:#17110e!important;padding:6px!important;
+  border:1px solid #d6c3a5!important;box-shadow:0 7px 18px #51331f38!important
+}
+.madrid-flipbook .madrid-video-caption{grid-column:2;grid-row:2;align-self:end;text-align:center;color:#68472f;font:italic 12px Georgia,serif}
+.madrid-flipbook .madrid-book-cover{align-items:center;text-align:center;padding:clamp(28px,5vw,70px)!important}
+.madrid-flipbook .madrid-book-cover .madrid-kicker{font-size:11px!important;letter-spacing:3px!important;color:#76502f!important}
+.madrid-flipbook .madrid-book-cover h2{font:clamp(32px,4.2vw,58px)/1.12 Georgia,serif!important;color:#563522!important;text-align:center!important}
+.madrid-flipbook .madrid-book-cover .madrid-subtitle{font:italic 17px Georgia,serif!important;color:#795638!important}
+.madrid-flipbook .madrid-book-cover .madrid-intro{max-width:740px;text-align:center!important;font:clamp(16px,1.45vw,20px)/1.8 Georgia,serif!important;color:#493021!important}
+.madrid-flipbook .madrid-end{align-self:center;max-width:100%;margin:auto!important;padding:12px!important;background:transparent!important;border:0!important;color:#493021!important;text-align:center!important;font:clamp(15px,1.3vw,19px)/1.8 Georgia,serif!important}
+.madrid-real-book .madrid-book-controls{justify-content:center;gap:clamp(10px,3vw,38px);padding:4px 0!important;min-height:48px}
+.madrid-real-book .madrid-book-controls button{border:1px solid #c69b62;background:linear-gradient(145deg,#573321,#382017);color:#f9e8c9;border-radius:24px;padding:10px 20px;font:13px Georgia,serif;cursor:pointer}
+.madrid-real-book .madrid-book-controls button:disabled{opacity:.35;cursor:default}
+.madrid-real-book .madrid-book-counter{font:12px Georgia,serif;color:#f5dfb9;letter-spacing:1px}
+.madrid-real-book .madrid-book-hint{text-align:center;color:#e5c99e;font:italic 11px Georgia,serif;margin:0!important}
+.madrid-real-book .stf__parent{margin:auto!important;max-width:100%;max-height:100%}
+.madrid-real-book .stf__block{box-shadow:0 10px 30px #0006}
+@media(max-width:700px){
+ .madrid-real-book .madrid-book-stage{padding:3px!important}
+ .madrid-flipbook .madrid-book-page,.madrid-flipbook .page{padding:22px 18px 30px!important}
+ .madrid-flipbook .madrid-section{grid-template-columns:1fr!important;grid-template-rows:auto auto 1fr!important;gap:10px!important;overflow-y:auto!important}
+ .madrid-flipbook .madrid-section h3{grid-column:1!important;grid-row:1!important;font-size:clamp(17px,4.5vw,22px)!important}
+ .madrid-flipbook .madrid-section p{grid-column:1!important;grid-row:2!important;font-size:clamp(13px,3.3vw,16px)!important;line-height:1.55!important}
+ .madrid-flipbook .madrid-photo-grid{grid-column:1!important;grid-row:3!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .madrid-flipbook .madrid-photo-grid img{height:clamp(120px,22vh,190px)!important;padding:4px!important}
+ .madrid-flipbook .madrid-photo-grid img.wide{height:clamp(150px,30vh,250px)!important}
+ .madrid-flipbook .madrid-section>img.wide,.madrid-flipbook .madrid-video{grid-column:1!important;grid-row:3!important;height:clamp(160px,32vh,270px)!important}
+ .madrid-flipbook .madrid-book-cover h2{font-size:clamp(28px,7vw,40px)!important}
+ .madrid-flipbook .madrid-book-cover .madrid-intro{font-size:clamp(14px,3.6vw,17px)!important;line-height:1.6!important}
+ .madrid-real-book .madrid-book-controls button{padding:9px 13px;font-size:11px}
+}
+
 </style>
 </head>
 <body>
@@ -433,6 +511,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
 <script>
 /* Vídeo de bienvenida: solo una vez por navegador/dispositivo */
 const introScreen = document.getElementById("intro-screen");
@@ -498,15 +577,10 @@ function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
 }
 
 function unlockedDays() {
-  // Desbloqueo diario: del 1 al 24 de diciembre de 2026, a las 09:00
-  // en la zona horaria Europe/Madrid. Los días anteriores permanecen abiertos.
-  const p = madridParts();
-  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) return 0;
-  if (p.year > YEAR || (p.year === YEAR && p.month > 12)) return 24;
-  if (p.day < 1) return 0;
-  if (p.day > 24) return 24;
-  const releaseToday = madridToUTC(YEAR, 12, p.day, RELEASE_HOUR);
-  return Math.max(4, Date.now() >= releaseToday ? p.day : p.day - 1);
+  // MODO BASE: solo el día 1 está desbloqueado.
+  // Los días 2 al 24 permanecen bloqueados hasta que se active
+  // de nuevo el desbloqueo automático diario a las 09:00.
+  return 1;
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -852,72 +926,100 @@ function initMadridBook() {
     [sections[4]],
     [sections[5],ending,heart]
   ];
+
   const book = document.createElement('div');
-  book.className = 'madrid-book';
+  book.className = 'madrid-book madrid-real-book';
   const stage = document.createElement('div');
   stage.className = 'madrid-book-stage';
+  const flipbook = document.createElement('div');
+  flipbook.className = 'madrid-flipbook';
+
   groups.forEach((group,i) => {
-    const page = document.createElement('section');
-    page.className = 'madrid-book-page' + (i===0?' active':'');
-    if(i===0) page.classList.add('madrid-book-cover');
+    const page = document.createElement('div');
+    page.className = 'madrid-book-page page' + (i===0?' madrid-book-cover':'');
+    page.dataset.density = i===0 ? 'hard' : 'soft';
     group.filter(Boolean).forEach(node => page.appendChild(node));
     const pageNo = document.createElement('div');
-    pageNo.style.cssText='text-align:center;color:#ad906b;font:italic 10px Georgia,serif;margin-top:16px;letter-spacing:2px';
+    pageNo.className = 'madrid-page-number';
     pageNo.textContent = `— ${i+1} —`;
     page.appendChild(pageNo);
-    stage.appendChild(page);
+    flipbook.appendChild(page);
   });
+
+  stage.appendChild(flipbook);
   const controls = document.createElement('div');
   controls.className='madrid-book-controls';
-  controls.innerHTML='<button type="button" class="book-prev">‹ Página anterior</button><span class="madrid-book-counter">1 / 7</span><button type="button" class="book-next">Siguiente página ›</button>';
-  const hint=document.createElement('div');hint.className='madrid-book-hint';hint.textContent='Pasa las páginas para descubrir vuestro viaje ♥';
+  controls.innerHTML='<button type="button" class="book-prev" aria-label="Página anterior">‹ Anterior</button><span class="madrid-book-counter">1 / 7</span><button type="button" class="book-next" aria-label="Página siguiente">Siguiente ›</button>';
+  const hint=document.createElement('div');
+  hint.className='madrid-book-hint';
+  hint.textContent='Pasa las hojas tocando los bordes o deslizando el dedo ♥';
   book.append(stage,controls,hint);
   article.replaceChildren(book);
-  const pages=Array.from(stage.children),prev=controls.querySelector('.book-prev'),next=controls.querySelector('.book-next'),counter=controls.querySelector('.madrid-book-counter');
-  let current=0;
-  // Navegación estable: solo una página queda visible al terminar cada giro.
-  pages.forEach((page,index)=>{
-    page.classList.remove('leaving-next','leaving-prev');
-    page.classList.toggle('active',index===0);
-    page.style.display=index===0?'flex':'none';
-    page.style.zIndex=index===0?'2':'0';
-  });
-  function show(to){
-    if(to<0||to>=pages.length||to===current)return;
-    const from=current;
-    const old=pages[from],incoming=pages[to];
-    current=to;
-    counter.textContent=`${current+1} / ${pages.length}`;
-    prev.disabled=current===0;
-    next.disabled=current===pages.length-1;
 
-    // Despejar estados anteriores evita que una hoja animada tape la nueva.
-    pages.forEach((page,index)=>{
-      page.classList.remove('active','leaving-next','leaving-prev');
-      page.style.display='none';
-      page.style.zIndex='0';
-    });
-    old.style.display='flex';
-    old.style.zIndex='1';
-    old.classList.add(to>from?'leaving-next':'leaving-prev');
-    incoming.style.display='flex';
-    incoming.style.zIndex='2';
-    incoming.classList.add('active');
+  const prev=controls.querySelector('.book-prev');
+  const next=controls.querySelector('.book-next');
+  const counter=controls.querySelector('.madrid-book-counter');
+  const pages=Array.from(flipbook.children);
+  let pageFlip;
 
-    window.setTimeout(()=>{
-      old.classList.remove('leaving-next','leaving-prev');
-      old.style.display='none';
-      old.style.zIndex='0';
-      incoming.style.display='flex';
-      incoming.style.zIndex='2';
-      incoming.classList.add('active');
-    },700);
+  function updateControls(index) {
+    const current = Math.max(0, Math.min(pages.length - 1, Number(index) || 0));
+    counter.textContent = `${current+1} / ${pages.length}`;
+    prev.disabled = current === 0;
+    next.disabled = current === pages.length - 1;
   }
-  prev.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();show(current-1);});
-  next.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();show(current+1);});
-  prev.disabled=true;
-}
 
+  function buildFlipbook() {
+    if (!window.St || !window.St.PageFlip) {
+      flipbook.classList.add('madrid-flipbook-fallback');
+      pages.forEach((page,i)=>{page.style.display=i===0?'block':'none';});
+      updateControls(0);
+      prev.addEventListener('click',()=>showFallback(-1));
+      next.addEventListener('click',()=>showFallback(1));
+      return;
+    }
+    const portrait = window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
+    const pageWidth = portrait ? Math.max(320, Math.min(520, window.innerWidth - 28)) : 560;
+    const pageHeight = portrait ? Math.max(430, Math.min(680, window.innerHeight - 190)) : Math.max(430, Math.min(690, window.innerHeight - 190));
+    pageFlip = new St.PageFlip(flipbook, {
+      width: pageWidth,
+      height: pageHeight,
+      size: 'stretch',
+      minWidth: 280,
+      maxWidth: 900,
+      minHeight: 360,
+      maxHeight: 900,
+      drawShadow: true,
+      flippingTime: 850,
+      usePortrait: true,
+      startPage: 0,
+      autoSize: true,
+      maxShadowOpacity: 0.42,
+      showCover: true,
+      mobileScrollSupport: false,
+      swipeDistance: 24,
+      clickEventForward: true,
+      useMouseEvents: true,
+      showPageCorners: true
+    });
+    pageFlip.loadFromHTML(pages);
+    pageFlip.on('flip', event => updateControls(event.data));
+    pageFlip.on('changeState', event => {
+      book.classList.toggle('is-flipping', event.data === 'flipping');
+    });
+    updateControls(0);
+    prev.addEventListener('click',()=>pageFlip.flipPrev());
+    next.addEventListener('click',()=>pageFlip.flipNext());
+  }
+
+  let fallbackIndex=0;
+  function showFallback(direction) {
+    fallbackIndex=Math.max(0,Math.min(pages.length-1,fallbackIndex+direction));
+    pages.forEach((page,i)=>page.style.display=i===fallbackIndex?'block':'none');
+    updateControls(fallbackIndex);
+  }
+  buildFlipbook();
+}
 function closeModal() {
   modalTimers.forEach(clearTimeout);
   modalTimers = [];
@@ -930,32 +1032,12 @@ modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
 
 function updateCountdown() {
-  const available = unlockedDays();
-  if (available >= 24) {
-    document.getElementById("days").textContent = "00";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
-    document.getElementById("countdown-note").textContent = "♥ ¡Todas las sorpresas están desbloqueadas! ♥";
-    return;
-  }
-
-  // El siguiente desbloqueo es siempre el día siguiente al último disponible.
-  const nextDay = available + 1;
-  const target = madridToUTC(YEAR, 12, nextDay, RELEASE_HOUR);
-  const remaining = Math.max(0, target - Date.now());
-  const d = Math.floor(remaining / 86400000);
-  const h = Math.floor(remaining / 3600000) % 24;
-  const m = Math.floor(remaining / 60000) % 60;
-  const s = Math.floor(remaining / 1000) % 60;
-  const pad = n => String(n).padStart(2, "0");
-
-  document.getElementById("days").textContent = pad(d);
-  document.getElementById("hours").textContent = pad(h);
-  document.getElementById("minutes").textContent = pad(m);
-  document.getElementById("seconds").textContent = pad(s);
+  document.getElementById("days").textContent = "—";
+  document.getElementById("hours").textContent = "—";
+  document.getElementById("minutes").textContent = "—";
+  document.getElementById("seconds").textContent = "—";
   document.getElementById("countdown-note").textContent =
-    `La casita del día ${nextDay} se abrirá el ${nextDay} de diciembre a las 09:00.`;
+    "♥ La primera sorpresa ya está abierta. Las demás se desbloquearán próximamente. ♥";
 }
 function update() {
   updateCountdown();
