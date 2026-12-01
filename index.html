@@ -280,6 +280,72 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 @media(max-width:480px){.madrid-book-stage{min-height:480px}.madrid-book-page{min-height:480px;max-height:66vh;padding:17px 13px 22px}.madrid-book-cover{min-height:440px}.madrid-book-page .madrid-photo-grid img{height:135px}.madrid-book-page .madrid-video{max-height:210px}.madrid-book-controls button{padding:9px 12px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.madrid-book-page.active,.madrid-book-page.leaving-next,.madrid-book-page.leaving-prev{animation:none}}
 
+
+/* Día 4: libro de cuentos apaisado, a pantalla completa y con texto legible */
+.modal:has(.madrid-book){padding:0!important;align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important;background:rgba(8,4,3,.97)!important}
+.modal-card:has(.madrid-book){width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:linear-gradient(145deg,#392016,#1d100c)!important;display:flex;flex-direction:column;overflow:hidden!important}
+.modal-card:has(.madrid-book)>.close{z-index:100;right:18px;top:12px;width:42px;height:42px;border-radius:50%;background:#3b241b;color:#fff1d7;border:1px solid #c69b62;font-size:28px;line-height:1}
+.modal-card:has(.madrid-book) .opening-scene{display:none!important}
+.modal-card:has(.madrid-book) .surprise{display:flex;flex:1;min-height:0;opacity:1!important;transform:none!important;margin:0!important;padding:clamp(8px,2vw,24px)!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:hidden}
+.modal-card:has(.madrid-book) .surprise.visible{margin:0!important}
+.madrid-memory{width:100%;height:100%;max-width:none!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;display:flex;flex-direction:column;min-height:0}
+.madrid-book{width:100%;height:100%;max-width:none!important;margin:0!important;display:flex;flex-direction:column;min-height:0;perspective:2200px}
+.madrid-book-stage{flex:1;min-height:0!important;height:100%;max-height:none!important;overflow:hidden;border:1px solid #c9a979;border-radius:8px;background:linear-gradient(90deg,#d9c39e 0%,#fff8e9 2%,#fff8e9 98%,#d9c39e 100%);box-shadow:0 12px 40px #0008;position:relative}
+.madrid-book-page{width:100%;height:100%;min-height:0!important;max-height:none!important;overflow:hidden!important;padding:clamp(20px,4vw,54px) clamp(22px,5vw,72px)!important;color:#493021!important;background:linear-gradient(110deg,#f0e2c8 0%,#fff9ed 5%,#fff9ed 95%,#ead8b9 100%);}
+.madrid-book-page:after{content:"";position:absolute;pointer-events:none;inset:12px;border:1px solid rgba(164,125,76,.28)}
+.madrid-book-page.active{display:flex;flex-direction:column;justify-content:center;animation:pageArrive .65s ease both}
+.madrid-book-page.leaving-next,.madrid-book-page.leaving-prev{display:flex;flex-direction:column;justify-content:center}
+.madrid-book-page .madrid-section{position:relative;z-index:1;flex:1;min-height:0;margin:0!important;padding:0!important;border:0!important;display:grid;grid-template-columns:minmax(220px, .72fr) minmax(0,1.35fr);grid-template-rows:auto 1fr;column-gap:clamp(20px,4vw,60px);align-items:center;text-align:left}
+.madrid-book-page .madrid-section h3{grid-column:1;grid-row:1;text-align:left!important;font-size:clamp(15px,2vw,23px)!important;letter-spacing:1.5px!important;line-height:1.35;color:#71452d!important;margin:0 0 15px!important}
+.madrid-book-page .madrid-section p{grid-column:1;grid-row:2;text-align:left!important;font-size:clamp(15px,1.55vw,19px)!important;line-height:1.85!important;color:#493021!important;margin:0!important;align-self:start}
+.madrid-book-page .madrid-photo-grid{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;margin:0!important;max-height:100%;min-height:0;align-items:center}
+.madrid-book-page .madrid-photo-grid img{height:clamp(150px,34vh,330px)!important;max-height:100%!important;object-fit:contain!important;background:#e8ddca;border:7px solid #fffdf6;box-shadow:0 5px 16px #51331f30;border-radius:3px!important}
+.madrid-book-page .madrid-photo-grid .wide{grid-column:1/-1;height:clamp(170px,43vh,410px)!important;max-height:100%!important;width:100%;object-fit:contain!important}
+.madrid-book-page .madrid-video{grid-column:2;grid-row:1/3;width:100%;height:100%;max-height:65vh!important;object-fit:contain;background:#160f0c;border:7px solid #fffdf6;border-radius:3px!important;box-shadow:0 5px 16px #51331f30;margin:0!important;align-self:center}
+.madrid-book-page .madrid-video-caption{grid-column:2;grid-row:2;align-self:end;text-align:center;color:#68472f;font-size:13px;margin:0 0 -25px;z-index:2}
+.madrid-book-page .madrid-section:has(>img.wide){grid-template-columns:minmax(220px,.72fr) minmax(0,1.35fr)}
+.madrid-book-page .madrid-section>img.wide{grid-column:2;grid-row:1/3;width:100%;height:clamp(200px,55vh,480px)!important;max-height:100%!important;object-fit:contain!important;background:#e8ddca;border:7px solid #fffdf6;box-shadow:0 5px 16px #51331f30}
+.madrid-book-page .madrid-kicker{font-size:clamp(11px,1.2vw,14px)!important;letter-spacing:3px!important;color:#76502f!important;margin:0 0 22px!important}
+.madrid-book-page h2{font-size:clamp(32px,5vw,62px)!important;color:#563522!important;line-height:1.12!important;margin:0 0 14px!important}
+.madrid-book-page .madrid-subtitle{font-size:clamp(16px,1.7vw,21px)!important;color:#795638!important;margin:0 0 24px!important}
+.madrid-book-page .madrid-intro{max-width:850px;margin:0 auto!important;text-align:center!important;font-size:clamp(17px,1.7vw,22px)!important;line-height:1.9!important;color:#493021!important}
+.madrid-book-cover{align-items:center!important;text-align:center!important}
+.madrid-book-cover:before{content:"✦";color:#b18a55;font-size:42px;margin-bottom:20px}
+.madrid-book-page .madrid-end{position:relative;z-index:1;align-self:center;max-width:900px;margin:0 auto!important;padding:clamp(20px,4vw,45px)!important;background:#f4ead8!important;color:#493021!important;font-size:clamp(17px,1.8vw,22px)!important;line-height:1.9!important}
+.madrid-book-controls{flex:0 0 auto;min-height:62px;padding:10px 4px 2px!important;justify-content:center!important;gap:clamp(16px,4vw,50px)!important}
+.madrid-book-controls button{font-size:clamp(12px,1.2vw,15px)!important;padding:12px 22px!important;min-width:150px}
+.madrid-book-counter{font-size:13px!important;color:#f5dfb9!important}
+.madrid-book-hint{flex:0 0 auto;margin:2px 0 0!important;color:#e5c99e!important;font-size:12px!important}
+@media(max-width:700px){
+ .modal-card:has(.madrid-book) .surprise{padding:7px!important}
+ .madrid-book-stage{border-radius:5px}
+ .madrid-book-page{padding:22px 20px!important}
+ .madrid-book-page .madrid-section{grid-template-columns:minmax(115px,.72fr) minmax(0,1.35fr);column-gap:14px}
+ .madrid-book-page .madrid-section h3{font-size:clamp(13px,3vw,17px)!important;letter-spacing:.7px!important;margin-bottom:9px!important}
+ .madrid-book-page .madrid-section p{font-size:clamp(12px,2.7vw,15px)!important;line-height:1.55!important}
+ .madrid-book-page .madrid-photo-grid{gap:6px}
+ .madrid-book-page .madrid-photo-grid img{height:clamp(100px,28vh,220px)!important;border-width:4px}
+ .madrid-book-page .madrid-photo-grid .wide{height:clamp(130px,38vh,300px)!important}
+ .madrid-book-page .madrid-video{max-height:55vh!important;border-width:4px}
+ .madrid-book-page .madrid-section>img.wide{height:clamp(150px,42vh,330px)!important;border-width:4px}
+ .madrid-book-controls{min-height:55px;gap:8px!important}
+ .madrid-book-controls button{min-width:0;padding:10px 12px!important;font-size:11px!important}
+ .madrid-book-counter{font-size:11px!important}
+}
+@media(max-width:420px){
+ .madrid-book-page{padding:17px 14px!important}
+ .madrid-book-page .madrid-section{grid-template-columns:minmax(105px,.7fr) minmax(0,1.3fr);column-gap:10px}
+ .madrid-book-page .madrid-section h3{font-size:12px!important}
+ .madrid-book-page .madrid-section p{font-size:11px!important;line-height:1.48!important}
+ .madrid-book-controls button{padding:9px 9px!important;font-size:10px!important}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .madrid-book-page{padding:12px 28px!important}
+ .madrid-book-page .madrid-section p{line-height:1.45!important}
+ .madrid-book-controls{min-height:45px;padding:5px 0 0!important}
+ .madrid-book-controls button{padding:8px 16px!important}
+}
+
 </style>
 </head>
 <body>
