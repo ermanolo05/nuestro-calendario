@@ -577,10 +577,9 @@ function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
 }
 
 function unlockedDays() {
-  // MODO BASE: solo el día 1 está desbloqueado.
-  // Los días 2 al 24 permanecen bloqueados hasta que se active
-  // de nuevo el desbloqueo automático diario a las 09:00.
-  return 1;
+  // MODO DE PRUEBA: todos los días están desbloqueados
+  // para poder revisar y comprobar sus contenidos.
+  return 24;
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -1037,7 +1036,7 @@ function updateCountdown() {
   document.getElementById("minutes").textContent = "—";
   document.getElementById("seconds").textContent = "—";
   document.getElementById("countdown-note").textContent =
-    "♥ La primera sorpresa ya está abierta. Las demás se desbloquearán próximamente. ♥";
+    "♥ Todos los días están abiertos para que puedas revisar las sorpresas. ♥";
 }
 function update() {
   updateCountdown();
