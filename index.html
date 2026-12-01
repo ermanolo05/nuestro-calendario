@@ -453,6 +453,40 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   background-color:#fff9ed!important;
 }
 
+
+/* Presentación de diapositivas: una escena completa por pantalla */
+.madrid-real-book.madrid-slideshow{gap:10px!important}
+.madrid-slideshow .madrid-book-stage{
+  position:relative!important;
+  min-height:420px!important;
+  height:min(68vh,720px)!important;
+  overflow:hidden!important;
+  background:radial-gradient(ellipse at center,#67432b 0%,#2b170f 78%)!important;
+  border-radius:12px!important;
+}
+.madrid-slideshow .madrid-flipbook{
+  position:relative!important;
+  width:100%!important;height:100%!important;
+}
+.madrid-slideshow .madrid-book-page{
+  position:absolute!important;inset:0!important;
+  width:100%!important;height:100%!important;
+  display:none;overflow:auto!important;
+  border-radius:8px!important;
+  box-shadow:0 12px 35px #0005!important;
+}
+.madrid-slideshow .madrid-book-page.is-active{display:flex!important}
+.madrid-slideshow .madrid-book-page.slide-in-next{animation:slideFromRight .38s cubic-bezier(.2,.75,.25,1) both}
+.madrid-slideshow .madrid-book-page.slide-in-prev{animation:slideFromLeft .38s cubic-bezier(.2,.75,.25,1) both}
+@keyframes slideFromRight{from{opacity:.35;transform:translateX(5%) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes slideFromLeft{from{opacity:.35;transform:translateX(-5%) scale(.985)}to{opacity:1;transform:translateX(0) scale(1)}}
+.madrid-slideshow .madrid-book-cover{justify-content:center!important}
+.madrid-slideshow .madrid-book-controls{min-height:48px!important}
+@media(max-width:700px){
+ .madrid-slideshow .madrid-book-stage{height:min(66vh,680px)!important;min-height:390px!important}
+ .madrid-slideshow .madrid-book-page{padding:22px 18px 30px!important}
+}
+
 </style>
 </head>
 <body>
@@ -539,8 +573,6 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
     <p class="modal-caption">Una pequeña sorpresa hecha para nosotros ♥</p>
   </div>
 </div>
-
-<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
 <script>
 /* Vídeo de bienvenida: solo una vez por navegador/dispositivo */
 const introScreen = document.getElementById("intro-screen");
@@ -988,65 +1020,54 @@ function initMadridBook() {
   const next=controls.querySelector('.book-next');
   const counter=controls.querySelector('.madrid-book-counter');
   const pages=Array.from(flipbook.children);
-  let pageFlip;
+  let current=0;
+  let touchStartX=null;
 
-  function updateControls(index) {
-    const current = Math.max(0, Math.min(pages.length - 1, Number(index) || 0));
-    counter.textContent = `${current+1} / ${pages.length}`;
-    prev.disabled = current === 0;
-    next.disabled = current === pages.length - 1;
-  }
+  book.classList.remove('madrid-real-book');
+  book.classList.add('madrid-slideshow');
+  hint.textContent='Una historia en imágenes. Avanza o retrocede para descubrir cada recuerdo ♥';
 
-  function buildFlipbook() {
-    if (!window.St || !window.St.PageFlip) {
-      flipbook.classList.add('madrid-flipbook-fallback');
-      pages.forEach((page,i)=>{page.style.display=i===0?'block':'none';});
-      updateControls(0);
-      prev.addEventListener('click',()=>showFallback(-1));
-      next.addEventListener('click',()=>showFallback(1));
-      return;
-    }
-    const portrait = window.matchMedia('(max-width: 700px) and (orientation: portrait)').matches;
-    const pageWidth = portrait ? Math.max(320, Math.min(520, window.innerWidth - 28)) : 560;
-    const pageHeight = portrait ? Math.max(430, Math.min(680, window.innerHeight - 190)) : Math.max(430, Math.min(690, window.innerHeight - 190));
-    pageFlip = new St.PageFlip(flipbook, {
-      width: pageWidth,
-      height: pageHeight,
-      size: 'stretch',
-      minWidth: 280,
-      maxWidth: 900,
-      minHeight: 360,
-      maxHeight: 900,
-      drawShadow: true,
-      flippingTime: 1050,
-      usePortrait: portrait,
-      startPage: 0,
-      autoSize: true,
-      maxShadowOpacity: 0.42,
-      showCover: true,
-      mobileScrollSupport: false,
-      swipeDistance: 24,
-      clickEventForward: true,
-      useMouseEvents: true,
-      showPageCorners: true
+  function showSlide(index, direction=1) {
+    const nextIndex=Math.max(0,Math.min(pages.length-1,index));
+    if(nextIndex===current && pages[current].classList.contains('is-active')) return;
+    pages.forEach((page,i)=>{
+      page.classList.remove('is-active','slide-in-next','slide-in-prev');
+      page.setAttribute('aria-hidden',i===nextIndex?'false':'true');
+      page.style.display=i===nextIndex?'flex':'none';
     });
-    pageFlip.loadFromHTML(pages);
-    pageFlip.on('flip', event => updateControls(event.data));
-    pageFlip.on('changeState', event => {
-      book.classList.toggle('is-flipping', event.data === 'flipping');
-    });
-    updateControls(0);
-    prev.addEventListener('click',()=>pageFlip.flipPrev());
-    next.addEventListener('click',()=>pageFlip.flipNext());
+    current=nextIndex;
+    pages[current].classList.add('is-active',direction>=0?'slide-in-next':'slide-in-prev');
+    counter.textContent=`${current+1} / ${pages.length}`;
+    prev.disabled=current===0;
+    next.disabled=current===pages.length-1;
   }
+  pages.forEach((page,i)=>{
+    page.style.display='none';
+    page.setAttribute('aria-hidden','true');
+  });
+  pages[0].style.display='flex';
+  pages[0].classList.add('is-active','slide-in-next');
+  pages[0].setAttribute('aria-hidden','false');
+  prev.disabled=true;
+  next.disabled=pages.length<=1;
+  counter.textContent=`1 / ${pages.length}`;
 
-  let fallbackIndex=0;
-  function showFallback(direction) {
-    fallbackIndex=Math.max(0,Math.min(pages.length-1,fallbackIndex+direction));
-    pages.forEach((page,i)=>page.style.display=i===fallbackIndex?'block':'none');
-    updateControls(fallbackIndex);
-  }
-  buildFlipbook();
+  prev.addEventListener('click',()=>showSlide(current-1,-1));
+  next.addEventListener('click',()=>showSlide(current+1,1));
+  stage.addEventListener('touchstart',e=>{
+    touchStartX=e.changedTouches[0].clientX;
+  },{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(touchStartX===null) return;
+    const dx=e.changedTouches[0].clientX-touchStartX;
+    if(Math.abs(dx)>45) showSlide(current+(dx<0?1:-1),dx<0?1:-1);
+    touchStartX=null;
+  },{passive:true});
+  stage.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight') showSlide(current+1,1);
+    if(e.key==='ArrowLeft') showSlide(current-1,-1);
+  });
+
 }
 function closeModal() {
   modalTimers.forEach(clearTimeout);
