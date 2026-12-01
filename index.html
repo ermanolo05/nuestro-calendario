@@ -424,6 +424,29 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
  .madrid-real-book .madrid-book-controls button{padding:9px 13px;font-size:11px}
 }
 
+
+/* Ajuste de profundidad: la hoja siguiente permanece visible bajo la hoja que gira */
+.madrid-real-book .stf__parent,
+.madrid-real-book .stf__wrapper,
+.madrid-real-book .stf__block{
+  transform-style:preserve-3d!important;
+}
+.madrid-real-book .stf__item{
+  background:#fff9ed!important;
+  transform-style:preserve-3d!important;
+}
+.madrid-real-book .stf__item .madrid-book-page,
+.madrid-real-book .stf__item .page{
+  background:linear-gradient(105deg,#f0e2c8 0%,#fff9ed 7%,#fff9ed 93%,#ead8b9 100%)!important;
+  background-color:#fff9ed!important;
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+}
+.madrid-real-book .stf__item.--left,
+.madrid-real-book .stf__item.--right{
+  background-color:#fff9ed!important;
+}
+
 </style>
 </head>
 <body>
@@ -989,7 +1012,7 @@ function initMadridBook() {
       minHeight: 360,
       maxHeight: 900,
       drawShadow: true,
-      flippingTime: 850,
+      flippingTime: 1050,
       usePortrait: true,
       startPage: 0,
       autoSize: true,
