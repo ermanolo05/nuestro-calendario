@@ -407,7 +407,13 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .madrid-real-book .madrid-book-controls button:disabled{opacity:.35;cursor:default}
 .madrid-real-book .madrid-book-counter{font:12px Georgia,serif;color:#f5dfb9;letter-spacing:1px}
 .madrid-real-book .madrid-book-hint{text-align:center;color:#e5c99e;font:italic 11px Georgia,serif;margin:0!important}
+
 .madrid-real-book .stf__parent{margin:auto!important;max-width:100%;max-height:100%}
+@media(min-width:701px){
+  .madrid-real-book .stf__parent{max-width:100%!important}
+  .madrid-real-book .stf__block{max-width:100%!important}
+}
+
 .madrid-real-book .stf__block{box-shadow:0 10px 30px #0006}
 @media(max-width:700px){
  .madrid-real-book .madrid-book-stage{padding:3px!important}
@@ -1013,7 +1019,7 @@ function initMadridBook() {
       maxHeight: 900,
       drawShadow: true,
       flippingTime: 1050,
-      usePortrait: true,
+      usePortrait: portrait,
       startPage: 0,
       autoSize: true,
       maxShadowOpacity: 0.42,
