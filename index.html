@@ -234,6 +234,24 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .song-player-note{display:block!important;position:static!important;visibility:visible!important;opacity:1!important;font-size:12px!important;line-height:1.5!important;font-weight:500;color:#765536!important;margin:13px 0 0!important;text-align:center;text-shadow:none!important}
 @media(max-width:480px){.song-player{padding:15px 12px}.waveform{height:76px;gap:2px}.waveform-bar{max-width:4px}.player-play{width:40px;height:40px}}
 
+
+/* Día 4: diario de nuestro primer viaje a Madrid */
+.madrid-memory{background:#fff8e9;color:#573a2b;padding:18px 16px 24px;border-radius:4px;box-shadow:0 3px 14px #3a211522;font-family:Georgia,serif}
+.madrid-kicker{text-align:center;letter-spacing:2px;font-size:10px;color:#98724d;margin:4px 0 9px}
+.madrid-memory h2{text-align:center;color:#70452f;font-family:Georgia,serif;font-size:clamp(23px,5vw,31px);line-height:1.15;margin:0 0 7px}
+.madrid-subtitle{text-align:center;color:#9a7958;font-size:12px;font-style:italic;margin-bottom:16px}
+.madrid-intro,.madrid-closing{font-size:14px;line-height:1.75;color:#5a4032;text-align:left;margin:12px 2px 18px}
+.madrid-section{margin:22px 0;padding-top:15px;border-top:1px solid #e4d3b9}
+.madrid-section h3{text-align:center;color:#875b3d;font-size:12px;letter-spacing:2px;text-transform:uppercase;margin:0 0 7px}
+.madrid-section p{font-size:13px;line-height:1.65;text-align:center;color:#684c3b;margin:8px 4px 13px}
+.madrid-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.madrid-photo-grid img{display:block;width:100%;height:190px;object-fit:cover;border-radius:5px;box-shadow:0 2px 8px #50352222}
+.madrid-photo-grid .wide{grid-column:1/-1;height:auto;max-height:300px;object-fit:cover}
+.madrid-video{width:100%;display:block;border-radius:7px;background:#1d1714;margin:12px 0;max-height:360px}
+.madrid-video-caption{text-align:center;font-size:11px;color:#98724d;margin-top:-4px}
+.madrid-end{font-family:Georgia,serif;text-align:center;font-size:14px;line-height:1.8;color:#70452f;background:#f4ead8;padding:15px 13px;border:1px solid #e3cfb0;border-radius:6px;margin-top:20px}
+@media(max-width:480px){.madrid-memory{padding:15px 11px 20px}.madrid-photo-grid{gap:7px}.madrid-photo-grid img{height:150px}.madrid-photo-grid .wide{height:auto;max-height:250px}.madrid-intro,.madrid-closing{font-size:13px}.madrid-video{max-height:260px}}
+
 </style>
 </head>
 <body>
@@ -394,7 +412,7 @@ function unlockedDays() {
   if (p.day < 1) return 0;
   if (p.day > 24) return 24;
   const releaseToday = madridToUTC(YEAR, 12, p.day, RELEASE_HOUR);
-  return Date.now() >= releaseToday ? p.day : p.day - 1;
+  return Math.max(4, Date.now() >= releaseToday ? p.day : p.day - 1);
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -504,6 +522,14 @@ function getSurprise(day) {
       dedication: "No hay melodía que pueda explicar lo que significó para mí que escribieras esta canción. Gracias por convertir un poquito de nuestra historia en algo que siempre podré volver a leer. Esta será, para mí, una de las casualidades más bonitas de nuestra vida. ♥"
     };
   }
+  if (day === 4) {
+    return {
+      title: "Madrid, nuestra primera aventura",
+      madrid: true,
+      intro: "Hay viajes que se convierten en recuerdos incluso antes de terminar. Y este fue uno de ellos. Enero de 2026. Nuestra primera escapada juntos. Nuestra primera aventura lejos de casa, descubriendo una ciudad nueva y compartiendo días llenos de planes, risas y momentos que hoy recuerdo con muchísimo cariño. Nuestro destino fue Madrid, pero lo verdaderamente especial no era la ciudad, sino tenerte a mi lado para descubrirla.",
+      closing: "Madrid siempre será especial para mí porque fue nuestra primera escapada juntos. Fue el primer viaje de muchos, la primera vez que compartimos tantos planes lejos de casa y una pequeña muestra de todas las aventuras que todavía nos quedan por vivir. Me encanta mirar estas fotografías y recordar cada momento, pero sobre todo me encanta saber que todos esos recuerdos tienen algo en común: estabas tú. Ojalá dentro de muchos años podamos volver a mirar estas fotos, sonreír y pensar en lo bonito que fue empezar a descubrir el mundo juntos. Y que Madrid solo fuera el principio de todos los lugares que todavía nos quedan por conocer. Te quiero. ♥"
+    };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -578,7 +604,68 @@ function openDay(day) {
   modalTimers.push(setTimeout(() => bigHouse.classList.add("open"), 350));
   modalTimers.push(setTimeout(() => {
     const content = getSurprise(day);
-    if (content.song) {
+    if (content.madrid) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="madrid-memory">
+          <div class="madrid-kicker">♥ ENERO DE 2026 · NUESTRO PRIMER VIAJE ♥</div>
+          <h2 id="surprise-title">${content.title}</h2>
+          <div class="madrid-subtitle">Un viaje, dos personas y un montón de recuerdos</div>
+          <p class="madrid-intro">${content.intro}</p>
+
+          <section class="madrid-section">
+            <h3>Un día entre animales · Zoo de Madrid</h3>
+            <p>Empezamos nuestra aventura visitando el Zoo de Madrid. Entre animales, paseos y fotografías, fuimos llenando el viaje de pequeños recuerdos.</p>
+            <div class="madrid-photo-grid">
+              <img src="madrid-oso-zoo.webp" alt="Oso en el Zoo de Madrid" loading="lazy">
+              <img src="madrid-pinguinos-zoo.webp" alt="Pingüinos en el Zoo de Madrid" loading="lazy">
+              <img class="wide" src="madrid-beso-zoo.webp" alt="Un beso durante la visita al Zoo de Madrid" loading="lazy">
+            </div>
+            <video class="madrid-video" controls playsinline preload="metadata"><source src="madrid-zoo-video.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+            <div class="madrid-video-caption">Un recuerdo en movimiento de nuestra visita al Zoo</div>
+          </section>
+
+          <section class="madrid-section">
+            <h3>La magia de la Navidad · Puerta del Sol</h3>
+            <p>No podía faltar una visita a la Puerta del Sol y a su enorme árbol de Navidad. Y, por supuesto, tampoco podía faltar una foto de nosotros dos delante de él.</p>
+            <div class="madrid-photo-grid">
+              <img src="madrid-arbol-sol.webp" alt="Árbol de Navidad de la Puerta del Sol" loading="lazy">
+              <img src="madrid-beso-sol.webp" alt="Un beso delante del árbol de Navidad" loading="lazy">
+            </div>
+          </section>
+
+          <section class="madrid-section">
+            <h3>Un poquito de magia · Harry Potter</h3>
+            <p>También tuvimos nuestro momento mágico, adentrándonos en el universo de Harry Potter. Una experiencia diferente que formó parte de nuestra primera aventura juntos.</p>
+            <div class="madrid-photo-grid">
+              <img class="wide" src="madrid-harry-potter.webp" alt="Exposición de Harry Potter">
+              <img class="wide" src="madrid-cafe-reno.webp" alt="Café con un reno dibujado en la espuma">
+            </div>
+          </section>
+
+          <section class="madrid-section">
+            <h3>Aventuras sobre hielo</h3>
+            <p>Y llegó el momento de ponerse los patines y lanzarse al hielo. Otro de esos planes que hacen que un viaje sea diferente y que siempre merece la pena recordar.</p>
+            <video class="madrid-video" controls playsinline preload="metadata"><source src="madrid-patinaje.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+          </section>
+
+          <section class="madrid-section">
+            <h3>El Retiro y nuestras barquitas</h3>
+            <p>También encontramos tiempo para pasear tranquilamente por El Retiro y disfrutar de un paseo en barquita. Sin prisas, simplemente disfrutando de estar juntos.</p>
+            <img class="wide" style="display:block;width:100%;max-height:290px;object-fit:cover;border-radius:5px" src="madrid-retiro.webp" alt="Paseo juntos por El Retiro">
+            <video class="madrid-video" controls playsinline preload="metadata"><source src="madrid-barquitas.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+          </section>
+
+          <section class="madrid-section">
+            <h3>Y al terminar el día…</h3>
+            <p>Porque no todo iban a ser visitas y turismo, también hubo momentos de descanso, tonterías y risas en el hotel. Como nuestra noche de mascarillas, que demuestra que contigo hasta los momentos más absurdos se convierten en recuerdos especiales.</p>
+            <img class="wide" style="display:block;width:100%;max-height:300px;object-fit:cover;border-radius:5px" src="madrid-mascarillas-hotel.webp" alt="Noche de mascarillas en el hotel">
+          </section>
+          <div class="madrid-end">${content.closing}</div>
+          <div class="song-heart">♥</div>
+        </article>
+      `;
+    } else if (content.song) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
         <article class="song-memory">
