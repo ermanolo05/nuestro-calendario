@@ -498,10 +498,15 @@ function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
 }
 
 function unlockedDays() {
-  // MODO BASE: solo el día 1 está desbloqueado.
-  // Los días 2 al 24 permanecen bloqueados hasta que se active
-  // de nuevo el desbloqueo automático diario a las 09:00.
-  return 1;
+  // Desbloqueo diario: del 1 al 24 de diciembre de 2026, a las 09:00
+  // en la zona horaria Europe/Madrid. Los días anteriores permanecen abiertos.
+  const p = madridParts();
+  if (p.year < YEAR || (p.year === YEAR && p.month < 12)) return 0;
+  if (p.year > YEAR || (p.year === YEAR && p.month > 12)) return 24;
+  if (p.day < 1) return 0;
+  if (p.day > 24) return 24;
+  const releaseToday = madridToUTC(YEAR, 12, p.day, RELEASE_HOUR);
+  return Math.max(4, Date.now() >= releaseToday ? p.day : p.day - 1);
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -925,12 +930,32 @@ modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
 
 function updateCountdown() {
-  document.getElementById("days").textContent = "—";
-  document.getElementById("hours").textContent = "—";
-  document.getElementById("minutes").textContent = "—";
-  document.getElementById("seconds").textContent = "—";
+  const available = unlockedDays();
+  if (available >= 24) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    document.getElementById("countdown-note").textContent = "♥ ¡Todas las sorpresas están desbloqueadas! ♥";
+    return;
+  }
+
+  // El siguiente desbloqueo es siempre el día siguiente al último disponible.
+  const nextDay = available + 1;
+  const target = madridToUTC(YEAR, 12, nextDay, RELEASE_HOUR);
+  const remaining = Math.max(0, target - Date.now());
+  const d = Math.floor(remaining / 86400000);
+  const h = Math.floor(remaining / 3600000) % 24;
+  const m = Math.floor(remaining / 60000) % 60;
+  const s = Math.floor(remaining / 1000) % 60;
+  const pad = n => String(n).padStart(2, "0");
+
+  document.getElementById("days").textContent = pad(d);
+  document.getElementById("hours").textContent = pad(h);
+  document.getElementById("minutes").textContent = pad(m);
+  document.getElementById("seconds").textContent = pad(s);
   document.getElementById("countdown-note").textContent =
-    "♥ La primera sorpresa ya está abierta. Las demás se desbloquearán próximamente. ♥";
+    `La casita del día ${nextDay} se abrirá el ${nextDay} de diciembre a las 09:00.`;
 }
 function update() {
   updateCountdown();
