@@ -774,10 +774,14 @@ function madridToUTC(year, month, day, hour = RELEASE_HOUR) {
   return guess;
 }
 
-function unlockedDays() {
-  // MODO DE PRUEBA: todos los días están desbloqueados
-  // para poder revisar y comprobar sus contenidos.
-  return 24;
+function unlockedDays(now = new Date()) {
+  const local = madridParts(now);
+  if (local.year < YEAR || (local.year === YEAR && local.month < 12)) return 0;
+  if (local.year > YEAR || (local.year === YEAR && local.month > 12)) return 24;
+  if (local.day < 1) return 0;
+  if (local.day > 24) return 24;
+  // Cada día se abre a las 09:00, hora peninsular española.
+  return Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -1243,12 +1247,26 @@ modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
 
 function updateCountdown() {
-  document.getElementById("days").textContent = "—";
-  document.getElementById("hours").textContent = "—";
-  document.getElementById("minutes").textContent = "—";
-  document.getElementById("seconds").textContent = "—";
-  document.getElementById("countdown-note").textContent =
-    "♥ Todos los días están abiertos para que puedas revisar las sorpresas. ♥";
+  const now = new Date();
+  const local = madridParts(now);
+  const available = unlockedDays(now);
+  const targetDay = Math.min(24, Math.max(1, available + 1));
+  let targetYear = YEAR, targetMonth = 12;
+  const target = madridToUTC(targetYear, targetMonth, targetDay, RELEASE_HOUR);
+  const remaining = Math.max(0, target - now.getTime());
+  const totalSeconds = Math.floor(remaining / 1000);
+  document.getElementById("days").textContent = String(Math.floor(totalSeconds / 86400)).padStart(2,"0");
+  document.getElementById("hours").textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(totalSeconds % 60).padStart(2,"0");
+  const note = document.getElementById("countdown-note");
+  if (available >= 24) {
+    note.textContent = "♥ ¡Ya están abiertas las 24 sorpresas! ♥";
+  } else if (available === 0) {
+    note.textContent = "♥ La primera sorpresa se abrirá el 1 de diciembre a las 09:00. ♥";
+  } else {
+    note.textContent = `♥ ${available} ${available === 1 ? "sorpresa está" : "sorpresas están"} abierta${available === 1 ? "" : "s"} · La siguiente se desbloquea a las 09:00. ♥`;
+  }
 }
 function update() {
   updateCountdown();
