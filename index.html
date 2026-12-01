@@ -577,6 +577,53 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
  }
 }
 
+
+/* Zoo en dos diapositivas: fotos grandes, sin vídeo */
+.madrid-slideshow .madrid-zoo-second .madrid-photo-grid{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:100%!important;
+}
+.madrid-slideshow .madrid-zoo-second .madrid-photo-grid img.wide{
+  width:min(100%,1050px)!important;height:100%!important;max-height:100%!important;
+  object-fit:contain!important;
+}
+.madrid-slideshow .madrid-section:first-child .madrid-photo-grid{
+  flex:1 1 auto!important;min-height:0!important;
+}
+.madrid-slideshow .madrid-section:first-child .madrid-photo-grid img{
+  height:100%!important;min-height:300px!important;object-fit:contain!important;
+}
+
+
+/* Segunda diapositiva del Zoo: foto de pareja y vídeo del panda con el mismo protagonismo */
+.madrid-slideshow .madrid-zoo-second .madrid-photo-grid{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  align-items:center!important;justify-items:stretch!important;
+  width:100%!important;height:100%!important;min-height:0!important;
+  gap:clamp(12px,2vw,26px)!important;
+}
+.madrid-slideshow .madrid-zoo-second .madrid-photo-grid img.wide{
+  grid-column:auto!important;
+  width:100%!important;height:100%!important;max-height:100%!important;
+  min-height:0!important;object-fit:contain!important;
+}
+.madrid-slideshow .madrid-zoo-second .madrid-video{
+  grid-column:auto!important;grid-row:auto!important;
+  width:100%!important;height:100%!important;max-height:100%!important;
+  min-height:0!important;object-fit:contain!important;
+  margin:0!important;background:#100d0b!important;
+}
+@media(max-width:700px){
+ .madrid-slideshow .madrid-zoo-second .madrid-photo-grid{
+   grid-template-columns:1fr!important;grid-template-rows:1fr 1fr!important;
+ }
+ .madrid-slideshow .madrid-zoo-second .madrid-photo-grid img.wide,
+ .madrid-slideshow .madrid-zoo-second .madrid-video{
+   height:100%!important;min-height:190px!important;
+ }
+}
+
 </style>
 </head>
 <body>
@@ -939,8 +986,6 @@ function openDay(day) {
               <img src="madrid-pinguinos-zoo.webp" alt="Pingüinos en el Zoo de Madrid" loading="lazy">
               <img class="wide" src="madrid-beso-zoo.webp" alt="Un beso durante la visita al Zoo de Madrid" loading="lazy">
             </div>
-            <video class="madrid-video" controls playsinline preload="metadata"><source src="madrid-zoo-video.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
-            <div class="madrid-video-caption">Un recuerdo en movimiento de nuestra visita al Zoo</div>
           </section>
 
           <section class="madrid-section">
@@ -1063,7 +1108,34 @@ function initMadridBook() {
   const title = children.find(el => el.tagName === 'H2');
   const subtitle = children.find(el => el.classList.contains('madrid-subtitle'));
   const intro = children.find(el => el.classList.contains('madrid-intro'));
-  const sections = children.filter(el => el.classList.contains('madrid-section'));
+  /* Dividir el Zoo en dos diapositivas y dar protagonismo a las fotos */
+  const zooSection = children.find(el => el.classList.contains('madrid-section'));
+  if (zooSection && !zooSection.dataset.splitZoo) {
+    zooSection.dataset.splitZoo = 'true';
+    const zooGrid = zooSection.querySelector('.madrid-photo-grid');
+    const couplePhoto = zooGrid && zooGrid.querySelector('img.wide');
+    if (couplePhoto) {
+      couplePhoto.remove();
+      const secondZoo = document.createElement('section');
+      secondZoo.className = 'madrid-section madrid-zoo-second';
+      secondZoo.innerHTML = `
+        <h3>Y lo mejor era compartirlo contigo</h3>
+        <p>Entre tantos animales y rincones por descubrir, también nos llevamos nuestro propio recuerdo de aquel día.</p>
+        <div class="madrid-photo-grid"></div>
+      `;
+      const secondGrid = secondZoo.querySelector('.madrid-photo-grid');
+      secondGrid.appendChild(couplePhoto);
+      const pandaVideo = document.createElement('video');
+      pandaVideo.className = 'madrid-video';
+      pandaVideo.controls = true;
+      pandaVideo.playsInline = true;
+      pandaVideo.preload = 'metadata';
+      pandaVideo.innerHTML = '<source src="madrid-zoo-video.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.';
+      secondGrid.appendChild(pandaVideo);
+      zooSection.after(secondZoo);
+    }
+  }
+  const sections = Array.from(article.querySelectorAll(':scope > .madrid-section'));
   const ending = children.find(el => el.classList.contains('madrid-end'));
   const heart = children.find(el => el.classList.contains('song-heart'));
 
