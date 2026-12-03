@@ -624,6 +624,33 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
  }
 }
 
+
+
+/* Día 5 · Invitación a The Jury Experience */
+.jury-memory{max-width:760px;margin:0 auto;padding:24px 16px 30px;color:#4b3027;text-align:center}
+.jury-kicker{font-size:.72rem;letter-spacing:.2em;color:#9a704e;font-weight:800;margin:4px 0 15px}
+.jury-memory h2{font-family:Georgia,serif;font-size:clamp(1.8rem,5vw,2.8rem);line-height:1.12;margin:0 0 9px;color:#593629}
+.jury-subtitle{font-family:Georgia,serif;font-style:italic;color:#9a704e;margin-bottom:24px}
+.jury-ticket{position:relative;overflow:hidden;max-width:620px;margin:0 auto 22px;padding:27px 24px 25px;border:1px solid #c9a477;border-radius:17px;background:linear-gradient(135deg,#fffaf0 0%,#f2e4cf 100%);box-shadow:0 14px 34px #4c2b201f}
+.jury-ticket:before,.jury-ticket:after{content:"";position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:#3d241c;transform:translateY(-50%)}
+.jury-ticket:before{left:-13px}.jury-ticket:after{right:-13px}
+.jury-ticket-top{font-size:.65rem;letter-spacing:.23em;font-weight:800;color:#9a704e}
+.jury-ticket-title{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3.35rem);font-weight:700;letter-spacing:.035em;color:#492b24;margin:13px 0 4px}
+.jury-ticket-tag{display:inline-block;border:1px solid #b68b5d;color:#805b3d;padding:6px 12px;border-radius:3px;font-size:.67rem;letter-spacing:.16em;font-weight:800;margin:10px 0 17px}
+.jury-ticket-desc{max-width:430px;margin:0 auto;color:#62483a;line-height:1.65;font-family:Georgia,serif}
+.jury-ticket-footer{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed #bda17e;margin-top:22px;padding-top:13px;color:#8a6a4e;font-size:.65rem;letter-spacing:.1em;font-weight:800}
+.jury-seal{width:64px;height:64px;border:1px solid #b68b5d;border-radius:50%;display:grid;place-items:center;margin:20px auto 0;color:#9b744c;font-family:Georgia,serif;font-size:1.7rem}
+.jury-reveal-button{border:0;border-radius:999px;background:#704735;color:#fff8ed;padding:13px 24px;font:700 .88rem inherit;letter-spacing:.03em;cursor:pointer;box-shadow:0 5px 15px #40271e2b;transition:transform .2s,background .2s}
+.jury-reveal-button:hover{transform:translateY(-2px);background:#563326}
+.jury-details{max-width:590px;margin:20px auto 0;padding:20px 20px 18px;border:1px solid #ddc6a5;border-radius:13px;background:#fffaf2;text-align:left;animation:juryAppear .55s ease both}
+.jury-details[hidden]{display:none}
+.jury-details h3{text-align:center;font-family:Georgia,serif;color:#704735;font-size:1.45rem;margin:0 0 12px}
+.jury-details p{line-height:1.7;color:#5d4638;margin:0 0 12px}
+.jury-details .jury-last{text-align:center;font-family:Georgia,serif;font-style:italic;color:#8b6344;margin:16px 0 0}
+.jury-memory .jury-note{font-size:.78rem;color:#92765d;margin:15px auto 0;max-width:500px;line-height:1.5}
+@keyframes juryAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.jury-memory{padding:18px 9px 24px}.jury-ticket{padding:23px 17px 20px}.jury-ticket-footer{font-size:.58rem}.jury-details{padding:17px 15px}}
+
 </style>
 </head>
 <body>
@@ -899,6 +926,12 @@ function getSurprise(day) {
       closing: "Madrid siempre será especial para mí porque fue nuestra primera escapada juntos. Fue el primer viaje de muchos, la primera vez que compartimos tantos planes lejos de casa y una pequeña muestra de todas las aventuras que todavía nos quedan por vivir. Me encanta mirar estas fotografías y recordar cada momento, pero sobre todo me encanta saber que todos esos recuerdos tienen algo en común: estabas tú. Ojalá dentro de muchos años podamos volver a mirar estas fotos, sonreír y pensar en lo bonito que fue empezar a descubrir el mundo juntos. Y que Madrid solo fuera el principio de todos los lugares que todavía nos quedan por conocer. Te quiero. ♥"
     };
   }
+  if (day === 5) {
+    return {
+      title: "Una nueva experiencia nos espera",
+      jury: true
+    };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -973,7 +1006,41 @@ function openDay(day) {
   modalTimers.push(setTimeout(() => bigHouse.classList.add("open"), 350));
   modalTimers.push(setTimeout(() => {
     const content = getSurprise(day);
-    if (content.madrid) {
+    if (content.jury) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="jury-memory">
+          <div class="jury-kicker">♥ UNA INVITACIÓN MUY ESPECIAL ♥</div>
+          <h2 id="surprise-title">${content.title}</h2>
+          <div class="jury-subtitle">Una experiencia nueva para compartir</div>
+          <div class="jury-ticket">
+            <div class="jury-ticket-top">INVITACIÓN ESPECIAL · PARA DOS</div>
+            <div class="jury-ticket-title">THE JURY<br>EXPERIENCE</div>
+            <div class="jury-ticket-tag">EL CASO ESTÁ EN TUS MANOS</div>
+            <p class="jury-ticket-desc">Una experiencia inmersiva en la que no solo veremos cómo se desarrolla una historia… también tendremos que escuchar las pruebas, tomar decisiones y formar parte del juicio.</p>
+            <div class="jury-seal">⚖</div>
+            <div class="jury-ticket-footer"><span>UNA CITA DIFERENTE</span><span>UNA EXPERIENCIA JUNTOS</span></div>
+          </div>
+          <button class="jury-reveal-button" id="jury-reveal" type="button" aria-expanded="false">Descubrir nuestra próxima aventura ♥</button>
+          <section class="jury-details" id="jury-details" hidden>
+            <h3>Tenemos un caso que resolver…</h3>
+            <p>Esta vez quiero proponerte algo diferente. Vamos a vivir juntos <strong>The Jury Experience</strong>, una experiencia en la que nos convertiremos en parte del jurado y tendremos que valorar lo que ocurre para llegar a nuestro propio veredicto.</p>
+            <p>No tenemos todavía fecha ni entradas, pero sí tenemos lo más importante: las ganas de compartir un plan nuevo y crear otro recuerdo juntos.</p>
+            <p class="jury-last">«No sé cuál será nuestro veredicto, pero sí tengo claro que no se me ocurre mejor compañera para este plan que tú». ♥</p>
+          </section>
+          <p class="jury-note">Esto no es un cupón para canjear: es una invitación a vivir una experiencia juntos. La fecha la elegiremos cuando tengamos las entradas.</p>
+          <div class="song-heart">♥</div>
+        </article>
+      `;
+      const revealButton = document.getElementById("jury-reveal");
+      const details = document.getElementById("jury-details");
+      revealButton.addEventListener("click", () => {
+        const opening = details.hidden;
+        details.hidden = !opening;
+        revealButton.setAttribute("aria-expanded", String(opening));
+        revealButton.textContent = opening ? "Cerrar la sorpresa" : "Descubrir nuestra próxima aventura ♥";
+      });
+    } else if (content.madrid) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
         <article class="madrid-memory">
