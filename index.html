@@ -663,6 +663,37 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 @keyframes juryAppear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.jury-memory{padding:18px 9px 24px}.jury-envelope{height:235px}.jury-letter{height:180px}.jury-envelope.opened .jury-letter{bottom:67px}.jury-ticket{padding:22px 15px}.jury-ticket-footer{font-size:.58rem}.jury-details{padding:17px 15px}}
 
+
+
+/* Día 6 · álbum de viaje por Ámsterdam y Keukenhof */
+.amsterdam-memory{max-width:760px;margin:0 auto;background:#f8f0df;color:#493b2d;border:1px solid #d6c39f;border-radius:8px;overflow:hidden;text-align:left;font-family:Georgia,serif;box-shadow:0 12px 32px #0003}
+.ams-cover{padding:24px 20px 28px;text-align:center;background:radial-gradient(circle at 50% 20%,#fff9ec,#e9dfc9 80%);position:relative}
+.ams-stamp{display:inline-block;border:1px solid #a87d4d;color:#8c6744;border-radius:30px;padding:7px 14px;font:10px Georgia,serif;letter-spacing:2px}
+.ams-cover-art{margin:18px auto 10px;max-width:480px;min-height:105px;border-top:1px solid #bca27b;border-bottom:1px solid #bca27b;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#8d5538;letter-spacing:5px}
+.ams-cover-art span{font-size:clamp(28px,6vw,45px);font-weight:bold}
+.ams-cover-art small{font-size:10px;letter-spacing:3px;margin-top:6px}
+.ams-cover h2{color:#5d4431;font:normal clamp(23px,5vw,34px)/1.2 Georgia,serif;margin:16px 0 8px}
+.ams-cover>p{font-size:14px;color:#806b53;margin:0 0 18px;font-style:italic}
+.ams-cover-photo{max-width:560px;margin:0 auto;transform:rotate(-1deg);padding:9px 9px 25px;background:#fffdf6;box-shadow:0 6px 16px #392a1b2b}
+.ams-cover-photo img{width:100%;height:clamp(190px,42vw,340px);object-fit:cover;display:block}
+.ams-chapter{padding:24px 20px;border-top:1px dashed #c9b48f;position:relative}
+.ams-chapter-label{font:10px Arial,sans-serif;letter-spacing:2px;color:#a06f45;text-align:center;margin-bottom:8px}
+.ams-chapter h3{text-align:center;font:normal clamp(21px,4vw,27px) Georgia,serif;color:#69462f;margin:0 0 10px}
+.ams-chapter>p{font:14px/1.75 Georgia,serif;text-align:center;color:#65513e;max-width:620px;margin:0 auto 17px}
+.ams-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:15px 0}
+.ams-photo-pair figure,.ams-video-frame{margin:0;padding:8px 8px 22px;background:#fffdf7;box-shadow:0 4px 12px #392a1b20;transform:rotate(-.7deg)}
+.ams-photo-pair figure:nth-child(even){transform:rotate(1deg)}
+.ams-photo-pair img{display:block;width:100%;height:clamp(180px,34vw,300px);object-fit:cover}
+.ams-photo-pair figcaption,.ams-video-frame figcaption{font:italic 12px Georgia,serif;text-align:center;color:#8a7256;padding:9px 3px 0}
+.ams-wide-photo{display:block;width:100%;max-height:520px;object-fit:cover;margin:17px auto;padding:8px 8px 24px;background:#fffdf7;box-shadow:0 4px 13px #392a1b24;transform:rotate(.4deg)}
+.ams-video-frame{display:block;margin:20px auto;max-width:650px;transform:rotate(-.3deg)}
+.ams-video{display:block;width:100%;max-height:390px;background:#201b17;border-radius:2px}
+.ams-ending{padding:27px 24px 32px;text-align:center;background:linear-gradient(180deg,#eee4d0,#e5d7bd);border-top:1px solid #cbb58e}
+.ams-ending-heart{font-size:27px;color:#a66a50;margin-bottom:10px}
+.ams-ending p{font:14px/1.8 Georgia,serif;color:#5f4b39;margin:0 auto 12px;max-width:610px}
+.ams-ending strong{display:block;color:#80533b;font:italic 17px Georgia,serif;margin-top:16px}
+@media(max-width:520px){.amsterdam-memory{border-radius:5px}.ams-cover{padding:18px 12px 22px}.ams-chapter{padding:20px 12px}.ams-photo-pair{gap:8px}.ams-photo-pair figure,.ams-video-frame{padding:6px 6px 17px}.ams-photo-pair img{height:clamp(145px,55vw,230px)}.ams-wide-photo{padding:6px 6px 18px}.ams-chapter>p,.ams-ending p{font-size:13px}.ams-video{max-height:280px}}
+
 </style>
 </head>
 <body>
@@ -822,7 +853,7 @@ function unlockedDays(now = new Date()) {
   // Cada día se abre a las 09:00, hora peninsular española.
   const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
   // Vista previa temporal: permite abrir los días 1 a 5 antes de su fecha real.
-  return Math.max(scheduled, 5);
+  return Math.max(scheduled, 6);
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -944,6 +975,12 @@ function getSurprise(day) {
     return {
       title: "Una nueva experiencia nos espera",
       jury: true
+    };
+  }
+  if (day === 6) {
+    return {
+      title: "Ámsterdam, qué bonito fue vivirlo contigo",
+      amsterdam: true
     };
   }
   if (day === 20) {
@@ -1074,6 +1111,75 @@ function openDay(day) {
       envelope.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openEnvelope(); }
       });
+    } else if (content.amsterdam) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="amsterdam-memory">
+          <header class="ams-cover">
+            <div class="ams-stamp">♥ RECUERDOS DE VIAJE ♥</div>
+            <div class="ams-cover-art"><span>AMSTERDAM</span><small>Y UN POQUITO MÁS…</small></div>
+            <h2 id="surprise-title">${content.title}</h2>
+            <p>Un viaje de esos que apetece volver a mirar una y otra vez.</p>
+            <div class="ams-cover-photo"><img src="dia6-amsterdam-assets/amsterdam-avion.webp" alt="Una foto juntos durante el viaje" loading="lazy"></div>
+          </header>
+
+          <section class="ams-chapter">
+            <div class="ams-chapter-label">01 · EMPIEZA LA AVENTURA</div>
+            <h3>Rumbo a unos días diferentes</h3>
+            <p>Desde el viaje hasta llegar a Ámsterdam, ya teníamos por delante unos días para descubrir sitios nuevos y, sobre todo, disfrutarlos juntos.</p>
+            <div class="ams-photo-pair">
+              <figure><img src="dia6-amsterdam-assets/amsterdam-sloterdijk.webp" alt="Estación Amsterdam Sloterdijk" loading="lazy"><figcaption>Ya estábamos allí ♥</figcaption></figure>
+              <figure><img src="dia6-amsterdam-assets/amsterdam-dam.webp" alt="Foto juntos en la plaza Dam" loading="lazy"><figcaption>Primera parada: descubrir la ciudad</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="ams-chapter ams-city">
+            <div class="ams-chapter-label">02 · CALLES Y CANALES</div>
+            <h3>Perdernos un poquito por Ámsterdam</h3>
+            <p>Sus calles, los canales y esas paradas para hacernos fotos. De esos paseos en los que no hace falta mucho más que estar juntos y disfrutar de lo que vamos encontrando.</p>
+            <img class="ams-wide-photo" src="dia6-amsterdam-assets/amsterdam-canales-selfie.webp" alt="Los dos junto a uno de los canales de Ámsterdam" loading="lazy">
+          </section>
+
+          <section class="ams-chapter ams-flowers">
+            <div class="ams-chapter-label">03 · UN MAR DE FLORES</div>
+            <h3>Keukenhof</h3>
+            <p>Uno de los recuerdos más bonitos del viaje. Flores por todas partes, rincones preciosos y unas cuantas fotos que no podían faltar.</p>
+            <img class="ams-wide-photo" src="dia6-amsterdam-assets/keukenhof-entrada.webp" alt="En la entrada de Keukenhof" loading="lazy">
+            <div class="ams-photo-pair">
+              <figure><img src="dia6-amsterdam-assets/keukenhof-pareja-jardin.webp" alt="Los dos en los jardines de Keukenhof" loading="lazy"><figcaption>Un recuerdo juntos</figcaption></figure>
+              <figure><img src="dia6-amsterdam-assets/keukenhof-flores-ella.webp" alt="Entre las flores de Keukenhof" loading="lazy"><figcaption>Y este rincón tan bonito</figcaption></figure>
+            </div>
+            <div class="ams-photo-pair ams-clogs">
+              <figure><img src="dia6-amsterdam-assets/keukenhof-zuecos-ella.webp" alt="Probando los zuecos gigantes" loading="lazy"><figcaption>Había que probarlos</figcaption></figure>
+              <figure><img src="dia6-amsterdam-assets/keukenhof-zuecos-el.webp" alt="Los zuecos gigantes en Keukenhof" loading="lazy"><figcaption>Y dejar constancia 😂</figcaption></figure>
+            </div>
+            <img class="ams-wide-photo" src="dia6-amsterdam-assets/keukenhof-recuerdo-holandes.webp" alt="Los dos en el recuerdo de los trajes tradicionales" loading="lazy">
+            <div class="ams-photo-pair">
+              <figure><img src="dia6-amsterdam-assets/keukenhof-fuente.webp" alt="La fuente de Keukenhof" loading="lazy"><figcaption>Un ratito junto a la fuente</figcaption></figure>
+              <figure><img src="dia6-amsterdam-assets/keukenhof-puente-azul.webp" alt="Puente azul entre los jardines" loading="lazy"><figcaption>Otro rincón para recordar</figcaption></figure>
+            </div>
+            <figure class="ams-video-frame">
+              <video class="ams-video" controls playsinline preload="metadata" poster="dia6-amsterdam-assets/keukenhof-estanque-pareja.webp"><source src="dia6-amsterdam-assets/amsterdam-keukenhof.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+              <figcaption>Un poquito de aquel día, en movimiento ♥</figcaption>
+            </figure>
+            <img class="ams-wide-photo" src="dia6-amsterdam-assets/keukenhof-estanque-pareja.webp" alt="Selfie juntos junto al agua en Keukenhof" loading="lazy">
+          </section>
+
+          <section class="ams-chapter ams-windmills">
+            <div class="ams-chapter-label">04 · POSTAL DE HOLANDA</div>
+            <h3>Molinos y una última foto</h3>
+            <p>Y también nos llevamos esta foto con los molinos al fondo. Una de esas imágenes que parecen una postal y que ahora forma parte de nuestro viaje.</p>
+            <img class="ams-wide-photo" src="dia6-amsterdam-assets/zaanse-schans-pareja.webp" alt="Los dos junto al agua con molinos al fondo" loading="lazy">
+          </section>
+
+          <footer class="ams-ending">
+            <div class="ams-ending-heart">♥</div>
+            <p>Me encanta tener todas estas fotos para volver a esos días. Me acuerdo de los sitios que vimos, de las cosas que hicimos y de lo bien que lo pasamos.</p>
+            <p>Pero, si me preguntas qué es lo que más me llevo de aquel viaje, lo tengo claro: haberlo vivido contigo. Y ojalá nos queden muchísimos más viajes, fotos y recuerdos como estos.</p>
+            <strong>Te quiero. ♥</strong>
+          </footer>
+        </article>
+      `;
     } else if (content.madrid) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
