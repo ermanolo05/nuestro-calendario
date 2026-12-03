@@ -694,6 +694,31 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .ams-ending strong{display:block;color:#80533b;font:italic 17px Georgia,serif;margin-top:16px}
 @media(max-width:520px){.amsterdam-memory{border-radius:5px}.ams-cover{padding:18px 12px 22px}.ams-chapter{padding:20px 12px}.ams-photo-pair{gap:8px}.ams-photo-pair figure,.ams-video-frame{padding:6px 6px 17px}.ams-photo-pair img{height:clamp(145px,55vw,230px)}.ams-wide-photo{padding:6px 6px 18px}.ams-chapter>p,.ams-ending p{font-size:13px}.ams-video{max-height:280px}}
 
+
+/* Día 6: misma presentación de diapositivas que el día 4 */
+.amsterdam-slideshow .madrid-book-page { overflow-y:auto!important; justify-content:flex-start!important; }
+.amsterdam-slideshow .ams-cover { flex:1; min-height:0; width:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:clamp(12px,3vh,30px) 2px; }
+.amsterdam-slideshow .ams-cover-art { width:min(100%,520px); }
+.amsterdam-slideshow .ams-cover-photo img { max-height:clamp(110px,28vh,250px); width:auto; max-width:100%; object-fit:contain; }
+.amsterdam-slideshow .ams-chapter { width:100%; box-sizing:border-box; flex:1; min-height:0; margin:0!important; padding:clamp(4px,1vh,12px) 0 18px!important; display:flex; flex-direction:column; justify-content:center; overflow-y:auto; }
+.amsterdam-slideshow .ams-chapter h3 { font-size:clamp(18px,2.4vw,27px)!important; color:#71452d!important; margin:7px 0 10px!important; }
+.amsterdam-slideshow .ams-chapter>p { font-size:clamp(13px,1.35vw,17px)!important; line-height:1.55!important; margin:0 auto 12px!important; max-width:900px; }
+.amsterdam-slideshow .ams-photo-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.5vw,16px); width:100%; margin:8px auto!important; }
+.amsterdam-slideshow .ams-photo-pair figure,.amsterdam-slideshow .ams-wide-photo,.amsterdam-slideshow .ams-video-frame { min-width:0; }
+.amsterdam-slideshow .ams-photo-pair img { width:100%; height:clamp(110px,27vh,245px)!important; object-fit:contain!important; background:#e8ddca; }
+.amsterdam-slideshow .ams-wide-photo { display:block; width:auto!important; max-width:100%; height:clamp(130px,38vh,330px)!important; object-fit:contain!important; margin:8px auto!important; }
+.amsterdam-slideshow .ams-video-frame { margin:8px auto!important; width:min(100%,760px); }
+.amsterdam-slideshow .ams-video { width:100%; max-height:clamp(150px,40vh,350px)!important; object-fit:contain; }
+.amsterdam-slideshow .ams-ending { width:100%; box-sizing:border-box; flex:1; display:flex; flex-direction:column; justify-content:center; padding:clamp(15px,4vw,50px)!important; }
+.amsterdam-slideshow .madrid-page-number { position:sticky; bottom:0; align-self:center; margin-top:auto; padding-top:8px; }
+@media(max-width:700px){
+ .amsterdam-slideshow .madrid-book-page { padding:17px 14px 20px!important; }
+ .amsterdam-slideshow .ams-chapter { justify-content:flex-start; }
+ .amsterdam-slideshow .ams-photo-pair img { height:clamp(105px,23vh,190px)!important; }
+ .amsterdam-slideshow .ams-wide-photo { height:clamp(125px,32vh,240px)!important; }
+ .amsterdam-slideshow .ams-chapter>p { font-size:13px!important; }
+ .amsterdam-slideshow .madrid-book-controls button { min-width:0; padding:10px 14px!important; }
+}
 </style>
 </head>
 <body>
@@ -1180,6 +1205,7 @@ function openDay(day) {
           </footer>
         </article>
       `;
+      initAmsterdamSlideshow();
     } else if (content.madrid) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
@@ -1308,6 +1334,78 @@ function openDay(day) {
   }, 1850));
 }
 
+
+function initAmsterdamSlideshow() {
+  const article = surprise.querySelector('.amsterdam-memory');
+  if (!article || article.dataset.slideshowReady === 'true') return;
+  article.dataset.slideshowReady = 'true';
+  const cover = article.querySelector('.ams-cover');
+  const chapters = Array.from(article.querySelectorAll(':scope > .ams-chapter'));
+  const ending = article.querySelector('.ams-ending');
+  const groups = [[cover], ...chapters.map(chapter => [chapter]), [ending]];
+
+  const book = document.createElement('div');
+  book.className = 'madrid-book madrid-slideshow amsterdam-slideshow';
+  const stage = document.createElement('div');
+  stage.className = 'madrid-book-stage';
+  const flipbook = document.createElement('div');
+  flipbook.className = 'madrid-flipbook';
+  groups.forEach((group, i) => {
+    const page = document.createElement('div');
+    page.className = 'madrid-book-page page' + (i === 0 ? ' madrid-book-cover' : '');
+    group.filter(Boolean).forEach(node => page.appendChild(node));
+    const pageNo = document.createElement('div');
+    pageNo.className = 'madrid-page-number';
+    pageNo.textContent = `— ${i + 1} —`;
+    page.appendChild(pageNo);
+    flipbook.appendChild(page);
+  });
+  stage.appendChild(flipbook);
+  const controls = document.createElement('div');
+  controls.className = 'madrid-book-controls';
+  controls.innerHTML = '<button type="button" class="book-prev" aria-label="Página anterior">‹ Anterior</button><span class="madrid-book-counter">1 / ' + groups.length + '</span><button type="button" class="book-next" aria-label="Página siguiente">Siguiente ›</button>';
+  const hint = document.createElement('div');
+  hint.className = 'madrid-book-hint';
+  hint.textContent = 'Avanza o retrocede para volver a recorrer nuestro viaje ♥';
+  book.append(stage, controls, hint);
+  article.replaceChildren(book);
+
+  const pages = Array.from(flipbook.children);
+  const prev = controls.querySelector('.book-prev');
+  const next = controls.querySelector('.book-next');
+  const counter = controls.querySelector('.madrid-book-counter');
+  let current = 0;
+  let touchStartX = null;
+  function showSlide(index, direction = 1) {
+    const nextIndex = Math.max(0, Math.min(pages.length - 1, index));
+    if (nextIndex === current && pages[current].classList.contains('is-active')) return;
+    pages.forEach((page, i) => {
+      page.classList.remove('is-active', 'slide-in-next', 'slide-in-prev');
+      page.setAttribute('aria-hidden', i === nextIndex ? 'false' : 'true');
+      page.style.display = i === nextIndex ? 'flex' : 'none';
+    });
+    current = nextIndex;
+    pages[current].classList.add('is-active', direction >= 0 ? 'slide-in-next' : 'slide-in-prev');
+    counter.textContent = `${current + 1} / ${pages.length}`;
+    prev.disabled = current === 0;
+    next.disabled = current === pages.length - 1;
+  }
+  pages.forEach(page => { page.style.display = 'none'; page.setAttribute('aria-hidden', 'true'); });
+  pages[0].style.display = 'flex';
+  pages[0].classList.add('is-active', 'slide-in-next');
+  pages[0].setAttribute('aria-hidden', 'false');
+  prev.disabled = true;
+  next.disabled = pages.length <= 1;
+  prev.addEventListener('click', () => showSlide(current - 1, -1));
+  next.addEventListener('click', () => showSlide(current + 1, 1));
+  stage.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 45) showSlide(current + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+    touchStartX = null;
+  }, { passive: true });
+}
 
 function initMadridBook() {
   const article = surprise.querySelector('.madrid-memory');
