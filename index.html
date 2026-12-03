@@ -760,6 +760,53 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
  .amsterdam-slideshow .ams-video{max-height:32vh!important}
 }
 
+
+/* Correcciones Día 6: los recursos están en la raíz del repositorio */
+.amsterdam-memory,
+.amsterdam-slideshow,
+.amsterdam-slideshow .madrid-flipbook,
+.amsterdam-slideshow .madrid-book-page {
+  width:100%!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+}
+.modal-card:has(.amsterdam-slideshow) {
+  width:min(96vw,1500px)!important;
+  max-width:1500px!important;
+  height:min(92dvh,950px)!important;
+  margin:auto!important;
+  padding:clamp(10px,1.5vw,22px)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+.modal:has(.amsterdam-slideshow) {
+  align-items:center!important;
+  justify-content:center!important;
+  padding:2vh 2vw!important;
+  overflow:auto!important;
+}
+.modal-card:has(.amsterdam-slideshow) .surprise {
+  width:100%!important;
+  min-width:0!important;
+  flex:1!important;
+  overflow:hidden!important;
+  padding:0!important;
+}
+.amsterdam-slideshow .madrid-book-stage {
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+}
+.amsterdam-slideshow .madrid-book-page {
+  left:0!important;
+  right:0!important;
+}
+@media(max-width:700px){
+  .modal-card:has(.amsterdam-slideshow){width:100vw!important;height:100dvh!important;max-width:none!important;border-radius:0!important;padding:8px!important}
+  .modal:has(.amsterdam-slideshow){padding:0!important}
+}
+
 </style>
 </head>
 <body>
@@ -1186,7 +1233,7 @@ function openDay(day) {
             <div class="ams-cover-art"><span>AMSTERDAM</span><small>Y UN POQUITO MÁS…</small></div>
             <h2 id="surprise-title">${content.title}</h2>
             <p>Un viaje de esos que apetece volver a mirar una y otra vez.</p>
-            <div class="ams-cover-photo"><img src="dia6-amsterdam-assets/amsterdam-avion.webp" alt="Una foto juntos durante el viaje" loading="lazy"></div>
+            <div class="ams-cover-photo"><img src="amsterdam-avion.webp" alt="Una foto juntos durante el viaje" loading="lazy"></div>
           </header>
 
           <section class="ams-chapter">
@@ -1194,8 +1241,8 @@ function openDay(day) {
             <h3>Rumbo a unos días diferentes</h3>
             <p>Desde el viaje hasta llegar a Ámsterdam, ya teníamos por delante unos días para descubrir sitios nuevos y, sobre todo, disfrutarlos juntos.</p>
             <div class="ams-photo-pair">
-              <figure><img src="dia6-amsterdam-assets/amsterdam-sloterdijk.webp" alt="Estación Amsterdam Sloterdijk" loading="lazy"><figcaption>Ya estábamos allí ♥</figcaption></figure>
-              <figure><img src="dia6-amsterdam-assets/amsterdam-dam.webp" alt="Foto juntos en la plaza Dam" loading="lazy"><figcaption>Primera parada: descubrir la ciudad</figcaption></figure>
+              <figure><img src="amsterdam-sloterdijk.webp" alt="Estación Amsterdam Sloterdijk" loading="lazy"><figcaption>Ya estábamos allí ♥</figcaption></figure>
+              <figure><img src="amsterdam-dam.webp" alt="Foto juntos en la plaza Dam" loading="lazy"><figcaption>Primera parada: descubrir la ciudad</figcaption></figure>
             </div>
           </section>
 
@@ -1203,39 +1250,39 @@ function openDay(day) {
             <div class="ams-chapter-label">02 · CALLES Y CANALES</div>
             <h3>Perdernos un poquito por Ámsterdam</h3>
             <p>Sus calles, los canales y esas paradas para hacernos fotos. De esos paseos en los que no hace falta mucho más que estar juntos y disfrutar de lo que vamos encontrando.</p>
-            <img class="ams-wide-photo" src="dia6-amsterdam-assets/amsterdam-canales-selfie.webp" alt="Los dos junto a uno de los canales de Ámsterdam" loading="lazy">
+            <img class="ams-wide-photo" src="amsterdam-canales-selfie.webp" alt="Los dos junto a uno de los canales de Ámsterdam" loading="lazy">
           </section>
 
           <section class="ams-chapter ams-flowers">
             <div class="ams-chapter-label">03 · UN MAR DE FLORES</div>
             <h3>Keukenhof</h3>
             <p>Uno de los recuerdos más bonitos del viaje. Flores por todas partes, rincones preciosos y unas cuantas fotos que no podían faltar.</p>
-            <img class="ams-wide-photo" src="dia6-amsterdam-assets/keukenhof-entrada.webp" alt="En la entrada de Keukenhof" loading="lazy">
+            <img class="ams-wide-photo" src="keukenhof-entrada.webp" alt="En la entrada de Keukenhof" loading="lazy">
             <div class="ams-photo-pair">
-              <figure><img src="dia6-amsterdam-assets/keukenhof-pareja-jardin.webp" alt="Los dos en los jardines de Keukenhof" loading="lazy"><figcaption>Un recuerdo juntos</figcaption></figure>
-              <figure><img src="dia6-amsterdam-assets/keukenhof-flores-ella.webp" alt="Entre las flores de Keukenhof" loading="lazy"><figcaption>Y este rincón tan bonito</figcaption></figure>
+              <figure><img src="keukenhof-pareja-jardin.webp" alt="Los dos en los jardines de Keukenhof" loading="lazy"><figcaption>Un recuerdo juntos</figcaption></figure>
+              <figure><img src="keukenhof-flores-ella.webp" alt="Entre las flores de Keukenhof" loading="lazy"><figcaption>Y este rincón tan bonito</figcaption></figure>
             </div>
             <div class="ams-photo-pair ams-clogs">
-              <figure><img src="dia6-amsterdam-assets/keukenhof-zuecos-ella.webp" alt="Probando los zuecos gigantes" loading="lazy"><figcaption>Había que probarlos</figcaption></figure>
-              <figure><img src="dia6-amsterdam-assets/keukenhof-zuecos-el.webp" alt="Los zuecos gigantes en Keukenhof" loading="lazy"><figcaption>Y dejar constancia 😂</figcaption></figure>
+              <figure><img src="keukenhof-zuecos-ella.webp" alt="Probando los zuecos gigantes" loading="lazy"><figcaption>Había que probarlos</figcaption></figure>
+              <figure><img src="keukenhof-zuecos-el.webp" alt="Los zuecos gigantes en Keukenhof" loading="lazy"><figcaption>Y dejar constancia 😂</figcaption></figure>
             </div>
-            <img class="ams-wide-photo" src="dia6-amsterdam-assets/keukenhof-recuerdo-holandes.webp" alt="Los dos en el recuerdo de los trajes tradicionales" loading="lazy">
+            <img class="ams-wide-photo" src="keukenhof-recuerdo-holandes.webp" alt="Los dos en el recuerdo de los trajes tradicionales" loading="lazy">
             <div class="ams-photo-pair">
-              <figure><img src="dia6-amsterdam-assets/keukenhof-fuente.webp" alt="La fuente de Keukenhof" loading="lazy"><figcaption>Un ratito junto a la fuente</figcaption></figure>
-              <figure><img src="dia6-amsterdam-assets/keukenhof-puente-azul.webp" alt="Puente azul entre los jardines" loading="lazy"><figcaption>Otro rincón para recordar</figcaption></figure>
+              <figure><img src="keukenhof-fuente.webp" alt="La fuente de Keukenhof" loading="lazy"><figcaption>Un ratito junto a la fuente</figcaption></figure>
+              <figure><img src="keukenhof-puente-azul.webp" alt="Puente azul entre los jardines" loading="lazy"><figcaption>Otro rincón para recordar</figcaption></figure>
             </div>
             <figure class="ams-video-frame">
-              <video class="ams-video" controls playsinline preload="metadata" poster="dia6-amsterdam-assets/keukenhof-estanque-pareja.webp"><source src="dia6-amsterdam-assets/amsterdam-keukenhof.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
+              <video class="ams-video" controls playsinline preload="metadata" poster="keukenhof-estanque-pareja.webp"><source src="amsterdam-keukenhof.mp4" type="video/mp4">Tu navegador no puede reproducir este vídeo.</video>
               <figcaption>Un poquito de aquel día, en movimiento ♥</figcaption>
             </figure>
-            <img class="ams-wide-photo" src="dia6-amsterdam-assets/keukenhof-estanque-pareja.webp" alt="Selfie juntos junto al agua en Keukenhof" loading="lazy">
+            <img class="ams-wide-photo" src="keukenhof-estanque-pareja.webp" alt="Selfie juntos junto al agua en Keukenhof" loading="lazy">
           </section>
 
           <section class="ams-chapter ams-windmills">
             <div class="ams-chapter-label">04 · POSTAL DE HOLANDA</div>
             <h3>Molinos y una última foto</h3>
             <p>Y también nos llevamos esta foto con los molinos al fondo. Una de esas imágenes que parecen una postal y que ahora forma parte de nuestro viaje.</p>
-            <img class="ams-wide-photo" src="dia6-amsterdam-assets/zaanse-schans-pareja.webp" alt="Los dos junto al agua con molinos al fondo" loading="lazy">
+            <img class="ams-wide-photo" src="zaanse-schans-pareja.webp" alt="Los dos junto al agua con molinos al fondo" loading="lazy">
           </section>
 
           <footer class="ams-ending">
