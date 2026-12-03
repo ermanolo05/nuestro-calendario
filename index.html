@@ -808,7 +808,9 @@ function unlockedDays(now = new Date()) {
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
   // Cada día se abre a las 09:00, hora peninsular española.
-  return Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
+  const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
+  // Vista previa temporal: permite abrir los días 1 a 5 antes de su fecha real.
+  return Math.max(scheduled, 5);
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
