@@ -1271,7 +1271,7 @@ function createCalendar() {
   const available = unlockedDays();
 
   for (let day = 1; day <= 24; day++) {
-    const isOpen = day <= available || day === 7; // Día 7 abierto temporalmente para previsualizar la nueva misión
+    const isOpen = day <= available; // Desbloqueo automático diario a las 09:00 (sin excepciones de vista previa)
     const button = document.createElement("button");
     button.type = "button";
     button.className = "day" + (day === 20 ? " special" : "");
@@ -1310,7 +1310,7 @@ function createCalendar() {
 }
 
 function openDay(day) {
-  if (day < 1 || day > 24) return;
+  if (day < 1 || day > 24 || day > unlockedDays()) return;
 
   modalTimers.forEach(clearTimeout);
   modalTimers = [];
