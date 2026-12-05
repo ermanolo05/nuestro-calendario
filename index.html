@@ -871,6 +871,48 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   background:#e8ddca;
 }
 
+
+/* Día 7 · El expediente secreto: videojuego de Oliver Manuel */
+.oliver-game{width:100%;max-width:980px;margin:0 auto;color:#f8ead2;text-align:left;font-family:Georgia,serif}
+.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.game-brand{font-size:11px;letter-spacing:.18em;color:#d9b77d;font-weight:bold}
+.game-progress{display:flex;gap:5px;align-items:center}
+.game-dot{width:12px;height:12px;border:1px solid #d5ad72;border-radius:3px;background:#2c1a14}
+.game-dot.done{background:#e2b65f;box-shadow:0 0 10px #e2b65f88}
+.game-panel{position:relative;overflow:hidden;border:1px solid #a87b4d;border-radius:18px;background:radial-gradient(ellipse at 75% 0%,#513522 0,#2b1a14 48%,#1b100d 100%);box-shadow:0 18px 48px #0008;padding:clamp(16px,3vw,30px)}
+.game-panel:before{content:"";position:absolute;inset:8px;border:1px solid #c39a633d;border-radius:12px;pointer-events:none}
+.game-headline{text-align:center;color:#e9c78e;text-transform:uppercase;letter-spacing:.16em;font-size:10px;margin-bottom:12px}
+.game-stage{display:grid;grid-template-columns:minmax(130px,.7fr) minmax(0,1.3fr);gap:clamp(12px,3vw,28px);align-items:center;min-height:290px}
+.game-oliver-wrap{display:flex;align-items:center;justify-content:center;min-height:220px;position:relative}
+.game-oliver{width:min(100%,235px);max-height:300px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 10px 12px #0008);animation:oliverBob 3s ease-in-out infinite}
+@keyframes oliverBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.game-dialogue{position:relative;background:#f4e5c9;color:#38251a;border:3px solid #a77a4b;border-radius:14px;padding:19px 18px;box-shadow:0 8px 18px #0005;line-height:1.55;font-family:Arial,sans-serif}
+.game-dialogue:before{content:"";position:absolute;left:-12px;top:40px;width:18px;height:18px;background:#f4e5c9;border-left:3px solid #a77a4b;border-bottom:3px solid #a77a4b;transform:rotate(45deg)}
+.game-speaker{display:inline-block;margin-bottom:8px;padding:5px 12px;border-radius:7px;background:#5a3323;color:#ffe5b6;font:700 12px Arial,sans-serif;letter-spacing:.06em}
+.game-dialogue p{margin:0 0 8px;font-size:15px}.game-dialogue p:last-child{margin-bottom:0}
+.game-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.game-btn{border:1px solid #d6ad70;border-radius:10px;padding:12px 18px;background:linear-gradient(#8d452e,#612b20);color:#fff1d9;font-weight:bold;cursor:pointer;font-size:14px;box-shadow:0 4px 0 #3b1b15;transition:transform .15s,filter .15s}
+.game-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}.game-btn.secondary{background:#39271e;border-color:#96704b;color:#ead4b2;box-shadow:0 4px 0 #1b100c}
+.game-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.game-start-title,.game-challenge-title{text-align:center;color:#ffe1a7;font-size:clamp(23px,4vw,34px);margin:8px 0 10px}
+.game-start-copy,.game-instruction{text-align:center;color:#e6d1b3;line-height:1.6;max-width:680px;margin:0 auto 15px;font-family:Arial,sans-serif;font-size:14px}
+.game-meta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}.game-chip{border:1px solid #8b6949;border-radius:99px;padding:5px 10px;color:#dfc39b;font:11px Arial,sans-serif;letter-spacing:.04em}
+.game-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:700px;margin:18px auto 0}
+.game-option{min-height:58px;text-align:left;border:1px solid #a47b50;border-radius:12px;padding:12px 14px;background:#352219;color:#f7e7cd;font:600 14px Arial,sans-serif;cursor:pointer;transition:.15s}
+.game-option:hover{background:#503222;border-color:#e1bd7c;transform:translateY(-2px)}.game-option.correct{background:#294432;border-color:#83b18a}.game-option.wrong{background:#542b26;border-color:#c77d6b}
+.game-feedback{min-height:46px;max-width:700px;margin:14px auto 0;padding:12px;border-radius:10px;background:#21140f;border:1px dashed #9b754c;color:#f1d7ae;text-align:center;font:13px/1.5 Arial,sans-serif}
+.game-input-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px auto;max-width:520px}.game-input{width:min(100%,280px);border:1px solid #c39b65;border-radius:9px;padding:12px;background:#f7ebd8;color:#352219;font-size:16px;text-align:center;text-transform:uppercase;letter-spacing:.12em}
+.game-inventory{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0}.game-token{border:1px solid #b18b5d;border-radius:7px;background:#332118;color:#e9c58d;padding:7px 10px;font:700 12px Arial,sans-serif}.game-token.empty{opacity:.25}
+.game-final-scene{position:relative;min-height:260px;overflow:hidden;border-radius:15px;border:1px solid #b48b5c;background:linear-gradient(#17233a 0%,#35415a 48%,#172018 100%);display:flex;align-items:center;justify-content:center;margin:15px 0;padding:20px}
+.game-final-scene:before{content:"✦  ·  ❄  ·  ✦  ·  ❄  ·  ✦";position:absolute;top:14px;left:0;right:0;text-align:center;color:#e8e3dc;letter-spacing:16px;opacity:.8}
+.game-cabin{position:relative;width:min(78%,390px);height:170px;margin-top:38px;background:#543522;border:4px solid #d2ae7b;box-shadow:0 0 45px #f4c77955;border-radius:5px}
+.game-cabin:before{content:"";position:absolute;left:-18px;right:-18px;top:-85px;height:100px;background:#38271f;clip-path:polygon(50% 0,100% 100%,0 100%);border-top:5px solid #e6d9c8;filter:drop-shadow(0 0 5px #fff)}
+.game-cabin:after{content:"";position:absolute;bottom:0;left:42%;width:16%;height:72px;background:#2b1a14;border:3px solid #d5ae77;border-bottom:0;border-radius:40px 40px 0 0}
+.game-window{position:absolute;top:30px;width:46px;height:48px;background:#ffd47c;box-shadow:0 0 25px #ffc55a;border:5px solid #6c432b}.game-window.left{left:13%}.game-window.right{right:13%}
+.game-final-copy{text-align:center;line-height:1.65;color:#f6e5ca;font-family:Arial,sans-serif}.game-final-copy h3{font:700 clamp(25px,5vw,38px) Georgia,serif;color:#ffe2a6;margin:8px 0 14px}.game-final-copy p{max-width:650px;margin:10px auto}
+.game-success{color:#f3cd85;font-weight:bold;letter-spacing:.1em;text-align:center;font-size:11px;margin:10px 0}
+@media(max-width:600px){.game-stage{grid-template-columns:1fr;gap:6px;min-height:0}.game-oliver-wrap{min-height:145px}.game-oliver{width:145px;max-height:170px}.game-dialogue{padding:14px}.game-dialogue:before{display:none}.game-dialogue p{font-size:14px}.game-options{grid-template-columns:1fr}.game-panel{padding:14px}.game-final-scene{min-height:210px}.game-cabin{height:130px}.game-window{top:22px;width:34px;height:36px}}
+
 </style>
 </head>
 <body>
@@ -958,7 +1000,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   </div>
 </div>
 <script>
-/* Vídeo de bienvenida: solo una vez por navegador/dispositivo */
+/* Vídeo de bienvenida: se muestra en cada visita */
 const introScreen = document.getElementById("intro-screen");
 const introVideo = document.getElementById("intro-video");
 const introStart = document.getElementById("intro-start");
@@ -1161,6 +1203,9 @@ function getSurprise(day) {
       amsterdam: true
     };
   }
+  if (day === 7) {
+    return { title: "El expediente secreto", oliverGame: true };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -1179,7 +1224,7 @@ function createCalendar() {
   const available = unlockedDays();
 
   for (let day = 1; day <= 24; day++) {
-    const isOpen = day <= available;
+    const isOpen = day <= available || day === 7; // Día 7 abierto temporalmente para previsualizar la nueva misión
     const button = document.createElement("button");
     button.type = "button";
     button.className = "day" + (day === 20 ? " special" : "");
@@ -1235,7 +1280,27 @@ function openDay(day) {
   modalTimers.push(setTimeout(() => bigHouse.classList.add("open"), 350));
   modalTimers.push(setTimeout(() => {
     const content = getSurprise(day);
-    if (content.jury) {
+    if (content.oliverGame) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="oliver-game" id="oliver-game">
+          <div class="game-top"><div class="game-brand">✦ EXPEDIENTE CONFIDENCIAL · OM-007 ✦</div><div class="game-progress" id="game-progress" aria-label="Progreso de las pruebas"></div></div>
+          <section class="game-panel" id="game-panel">
+            <div class="game-headline">Una misión especial te espera</div>
+            <h2 class="game-start-title" id="game-title">El expediente secreto</h2>
+            <p class="game-start-copy" id="game-intro">Alguien ha dejado un expediente lleno de pruebas sobre una historia muy especial. Solo una persona puede resolverlo… y Oliver Manuel necesita tu ayuda.</p>
+            <div class="game-stage">
+              <div class="game-oliver-wrap"><img class="game-oliver" src="oliver-manuel.png" alt="Oliver Manuel, tu compañero de misión"></div>
+              <div class="game-dialogue"><span class="game-speaker">OLIVER MANUEL</span><p id="oliver-line">¡Por fin has llegado! He encontrado algo sospechoso y creo que tiene que ver con nosotros. ¿Me ayudas a investigar?</p></div>
+            </div>
+            <div class="game-actions" id="game-actions"><button class="game-btn" id="game-start">¡Sí, acepto la misión! ♥</button></div>
+          </section>
+          <div class="game-inventory" id="game-inventory"><span class="game-chip">INVENTARIO</span><span class="game-token empty">? ? ?</span><span class="game-token empty">? ? ?</span><span class="game-token empty">? ? ?</span></div>
+          <p class="game-instruction" style="font-size:11px">Consejo de Oliver: puedes tomarte tu tiempo. Si una prueba se resiste, él te echará una mano.</p>
+        </article>`;
+      initOliverGame();
+    } else if (content.jury) {
+
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
         <article class="jury-memory">
@@ -1770,6 +1835,43 @@ for (let i = 0; i < 42; i++) {
   flake.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
   snow.appendChild(flake);
 }
+
+
+/* Juego interactivo Día 7: Oliver Manuel acompaña a la jugadora durante toda la misión. */
+function initOliverGame(){
+ const root=document.getElementById('oliver-game'); if(!root || root.dataset.ready==='1') return; root.dataset.ready='1';
+ const panel=document.getElementById('game-panel'), title=document.getElementById('game-title'), intro=document.getElementById('game-intro'), line=document.getElementById('oliver-line'), actions=document.getElementById('game-actions'), progress=document.getElementById('game-progress'), inventory=document.getElementById('game-inventory');
+ const clues=[]; let current=0; let mistakes=0;
+ const tasks=[
+  {name:'El día que cambió todo',kind:'RECUERDOS · TIPO TEST',prompt:'Oliver ha encontrado una fecha escrita en una pequeña tarjeta. ¿Qué día le pediste que fuera tu novia?',options:['12 de diciembre de 2025','20 de diciembre de 2025','14 de febrero de 2026','20 de enero de 2026'],answer:1,hint:'Oliver recuerda que fue en diciembre, durante vuestra visita a Altea.',success:'¡Correcto! Fue el 20 de diciembre de 2025, en Altea. Oliver guarda esa fecha como una de las más importantes.' ,token:'20·12'},
+  {name:'El lugar de la primera foto',kind:'PISTA · ACERTIJO',prompt:'No es una plaza ni un parque. Es un sitio donde os sentasteis a tomar algo y quedó vuestra primera foto juntos. ¿Qué lugar busca Oliver?',options:['Bar El Sancho','Puerta del Sol','Un café de Ámsterdam','El hotel de Madrid'],answer:0,hint:'La pista está en el nombre de un bar que ya forma parte de vuestra historia.',success:'¡Lo has encontrado! Bar El Sancho, el 12 de diciembre de 2025. Aquella foto guarda un comienzo muy bonito.',token:'SANCHO'},
+  {name:'El mapa de Madrid',kind:'VIAJE · ASOCIACIÓN',prompt:'En vuestra primera escapada juntos a Madrid hubo un paseo muy especial. ¿En qué lugar montasteis en barcas?',options:['En la Puerta del Sol','En el Zoo','En el parque de El Retiro','En la exposición de Harry Potter'],answer:2,hint:'Oliver dice que había un estanque, remos y muchas ganas de disfrutar del paseo.',success:'¡Exacto! El Retiro. Y Oliver asegura que todavía se acuerda de aquel paseo en barca.',token:'RETIRO'},
+  {name:'El mensaje cifrado',kind:'CÓDIGO · DESCIFRAR',prompt:'Un mensaje se ha desplazado una letra hacia delante en el alfabeto. Para leerlo, retrocede una letra: B M U F B. ¿Qué palabra aparece?',input:true,answer:'ALTEA',hint:'B vuelve a A; M vuelve a L. Haz lo mismo con cada letra.',success:'¡Código descifrado! La palabra es ALTEA. Oliver está impresionado con tus dotes de detective.',token:'ALTEA'},
+  {name:'Una postal de Holanda',kind:'RECUERDOS · TIPO TEST',prompt:'En vuestra escapada a Países Bajos visitasteis un famoso jardín lleno de flores. ¿Cómo se llamaba?',options:['Keukenhof','El Retiro','La Mola','Archena'],answer:0,hint:'Oliver recuerda tulipanes, jardines y un montón de fotografías.',success:'¡Keukenhof! Un recuerdo lleno de flores de vuestro viaje a Ámsterdam.',token:'FLORES'},
+  {name:'La combinación de Oliver',kind:'LÓGICA · ORDENAR',prompt:'Oliver necesita ordenar tres recuerdos de más antiguo a más reciente. ¿Cuál es el orden correcto?',options:['Primera foto → Altea → Madrid','Altea → primera foto → Madrid','Madrid → primera foto → Altea','Primera foto → Madrid → Altea'],answer:0,hint:'La primera foto fue el 12 de diciembre de 2025; Altea fue el 20 de diciembre; Madrid llegó en enero de 2026.',success:'¡Orden perfecto! Primera foto, Altea y después Madrid. Oliver te entrega la sexta pista.',token:'ORDEN'},
+  {name:'La última puerta',kind:'ACERTIJO FINAL · RESPUESTA LIBRE',prompt:'No es tu casa, pero puede sentirse como un refugio. Está rodeada de naturaleza, invita a desconectar y puede tener una chimenea cerca. ¿Qué tipo de alojamiento imagina Oliver?',input:true,answer:'CABANA',hint:'Es una pequeña construcción acogedora en plena naturaleza. Se escribe con C y tiene tilde en la Ñ.',success:'¡Has abierto la última puerta! Oliver tiene una noticia que lleva todo el juego esperando para contarte.',token:'JUNTOS'}
+ ];
+ function drawProgress(){progress.innerHTML='';for(let i=0;i<7;i++){const d=document.createElement('span');d.className='game-dot'+(i<current?' done':'');d.title=`Prueba ${i+1}`;progress.appendChild(d)}
+  inventory.innerHTML='<span class="game-chip">PISTAS</span>'+Array.from({length:7},(_,i)=>`<span class="game-token ${clues[i]?'':'empty'}">${clues[i]||'???'}</span>`).join('');}
+ function speak(text){line.textContent=text;}
+ function normalise(v){return (v||'').toString().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');}
+ function start(){current=0;mistakes=0;clues.length=0;drawProgress();renderTask();}
+ function renderTask(){const t=tasks[current];title.textContent=`${current+1}. ${t.name}`;intro.textContent=t.prompt;document.querySelector('.game-headline').textContent=`PRUEBA ${current+1} DE 7 · ${t.kind}`;speak(current===0?'¡Vamos allá! Yo estaré contigo en todas las pruebas. Si te atascas, pulsa mi pista.':'¡Siguiente desafío! Estoy aquí para ayudarte.');actions.innerHTML='';
+  if(t.options){const opts=document.createElement('div');opts.className='game-options';t.options.forEach((v,i)=>{const b=document.createElement('button');b.className='game-option';b.type='button';b.textContent=String.fromCharCode(65+i)+'. '+v;b.addEventListener('click',()=>check(i===t.answer,b,opts,t));opts.appendChild(b)});actions.appendChild(opts);}
+  else{const row=document.createElement('div');row.className='game-input-row';const inp=document.createElement('input');inp.className='game-input';inp.id='game-answer';inp.placeholder=current===3?'Escribe la palabra…':'¿Qué alojamiento es?';inp.autocomplete='off';inp.setAttribute('aria-label','Tu respuesta');const send=document.createElement('button');send.className='game-btn';send.textContent='Comprobar';send.addEventListener('click',()=>check(normalise(inp.value)===t.answer,null,null,t));inp.addEventListener('keydown',e=>{if(e.key==='Enter')send.click()});row.append(inp,send);actions.appendChild(row);setTimeout(()=>inp.focus({preventScroll:true}),80);}
+  const feedback=document.createElement('div');feedback.className='game-feedback';feedback.id='game-feedback';feedback.textContent='Elige una respuesta o escribe la solución. Oliver está pendiente.';panel.appendChild(feedback);
+  const help=document.createElement('div');help.className='game-actions';const hint=document.createElement('button');hint.className='game-btn secondary';hint.textContent='Oliver, dame una pista';hint.addEventListener('click',()=>{speak(t.hint);feedback.textContent='Pista de Oliver: '+t.hint;hint.disabled=true;});help.appendChild(hint);actions.appendChild(help);drawProgress();
+ }
+ function check(ok,button,opts,t){const fb=document.getElementById('game-feedback');if(!fb)return;if(ok){if(opts)Array.from(opts.children).forEach(b=>b.disabled=true);else{const input=document.getElementById('game-answer');if(input)input.disabled=true;}
+   if(button)button.classList.add('correct');clues[current]=t.token;drawProgress();speak(t.success);fb.textContent='✓ PRUEBA SUPERADA · '+t.success;actions.querySelectorAll('button').forEach(b=>b.disabled=true);const next=document.createElement('button');next.className='game-btn';next.textContent=current===6?'Abrir el expediente final ♥':'Siguiente prueba →';next.addEventListener('click',()=>{current++;if(current<7)renderTask();else renderFinal();});actions.appendChild(next);
+  }else{mistakes++;if(button)button.classList.add('wrong');speak(mistakes%2?'¡Casi! No te rindas, piensa un poquito más.':'Tranquila, tenemos tiempo. Usa mi pista si la necesitas.');fb.textContent='No es esa respuesta todavía. '+(mistakes%2?'Vuelve a intentarlo.':'Oliver te recomienda revisar la pista.');if(button)setTimeout(()=>button.classList.remove('wrong'),700);}}
+ function renderFinal(){drawProgress();document.querySelector('.game-headline').textContent='EXPEDIENTE COMPLETADO · MISIÓN SUPERADA';title.textContent='¡Lo has conseguido!';intro.textContent='Las siete pruebas están resueltas. Todas las pistas conducían hasta una última sorpresa…';speak('¡Lo hemos conseguido! Esta vez no hay más acertijos. Ha llegado el momento de abrir el expediente que encontré.');
+  actions.innerHTML=`<div class="game-final-scene"><div class="game-cabin"><span class="game-window left"></span><span class="game-window right"></span></div></div><div class="game-final-copy"><div class="game-success">✦ DOCUMENTO CONFIDENCIAL DESBLOQUEADO ✦</div><h3>Nuestra próxima aventura</h3><p>Después de tantos recuerdos y de todas las aventuras que hemos vivido, quiero proponerte una nueva.</p><p><strong>¿Qué te parece si nos escapamos a unas cabañas rurales?</strong></p><p>Unos días para desconectar de todo, disfrutar de la tranquilidad, despertarnos sin prisas y estar juntos. Todavía tendremos que elegir el lugar, las fechas y la cabaña perfecta, pero hay algo que ya tengo claro: quiero vivir esta pequeña aventura contigo.</p><h3>¿Preparamos las maletas? ♥</h3><p>La misión no termina aquí: ahora nos toca elegir nuestra escapada juntos.</p></div><div class="game-actions"><button class="game-btn" id="game-replay">Volver a jugar</button></div>`;
+  document.getElementById('game-replay').addEventListener('click',start);
+ }
+ document.getElementById('game-start').addEventListener('click',start);drawProgress();
+}
+
 
 /* Reproductor visual: se inicializa cuando el contenido del día 3 ya existe */
 function initDay3Player() {
