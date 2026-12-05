@@ -872,6 +872,12 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 }
 
 
+/* Día 7: el videojuego ocupa el modal sin elementos del calendario detrás */
+.modal-card.game-mode .opening-scene,
+.modal-card.game-mode .modal-caption{display:none!important}
+.modal-card.game-mode{display:flex!important;flex-direction:column!important;justify-content:flex-start!important}
+.modal-card.game-mode .surprise{width:100%!important;max-width:none!important}
+
 /* Día 7 · El expediente secreto: videojuego de Oliver Manuel */
 .oliver-game{width:100%;max-width:980px;margin:0 auto;color:#f8ead2;text-align:left;font-family:Georgia,serif}
 .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -1308,6 +1314,7 @@ function openDay(day) {
   void bigHouse.offsetWidth;
   bigHouse.style.animation = "";
 
+  modal.querySelector(".modal-card").classList.remove("game-mode");
   modal.classList.add("show");
   document.body.classList.add("modal-open");
 
@@ -1315,6 +1322,7 @@ function openDay(day) {
   modalTimers.push(setTimeout(() => {
     const content = getSurprise(day);
     if (content.oliverGame) {
+      modal.querySelector(".modal-card").classList.add("game-mode");
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
         <article class="oliver-game" id="oliver-game">
@@ -1814,6 +1822,7 @@ function closeModal() {
   modalTimers.forEach(clearTimeout);
   modalTimers = [];
   modal.classList.remove("show");
+  modal.querySelector(".modal-card").classList.remove("game-mode");
   document.body.classList.remove("modal-open");
   bigHouse.classList.remove("open");
 }
