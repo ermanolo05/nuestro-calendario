@@ -1323,6 +1323,13 @@ function openDay(day) {
     const content = getSurprise(day);
     if (content.oliverGame) {
       modal.querySelector(".modal-card").classList.add("game-mode");
+      // El videojuego sustituye por completo la escena de la casita del calendario.
+      // Se oculta de forma explícita porque sus SVG pueden seguir ocupando espacio
+      // aunque las reglas generales del modo juego estén activas.
+      const calendarOpeningScene = modal.querySelector(".opening-scene");
+      if (calendarOpeningScene) calendarOpeningScene.style.setProperty("display", "none", "important");
+      const calendarCaption = modal.querySelector(".modal-caption");
+      if (calendarCaption) calendarCaption.style.setProperty("display", "none", "important");
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
         <article class="oliver-game" id="oliver-game">
@@ -1823,6 +1830,10 @@ function closeModal() {
   modalTimers = [];
   modal.classList.remove("show");
   modal.querySelector(".modal-card").classList.remove("game-mode");
+  const calendarOpeningScene = modal.querySelector(".opening-scene");
+  if (calendarOpeningScene) calendarOpeningScene.style.removeProperty("display");
+  const calendarCaption = modal.querySelector(".modal-caption");
+  if (calendarCaption) calendarCaption.style.removeProperty("display");
   document.body.classList.remove("modal-open");
   bigHouse.classList.remove("open");
 }
