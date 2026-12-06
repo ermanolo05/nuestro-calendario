@@ -996,7 +996,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   </header>
 
   <section class="countdown" aria-live="polite">
-    <div class="countdown-label">♥ PRÓXIMA SORPRESA · 09:00 ♥</div>
+    <div class="countdown-label" id="countdown-label">♥ PRÓXIMA SORPRESA · 09:00 ♥</div>
     <div class="timer">
       <div class="unit"><strong id="days">00</strong><small>DÍAS</small></div>
       <div class="unit"><strong id="hours">00</strong><small>HORAS</small></div>
@@ -1116,12 +1116,12 @@ function unlockedDays(now = new Date()) {
   if (local.year > YEAR || (local.year === YEAR && local.month > 12)) return 24;
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
-  // Funcionamiento normal: cada día se abre a las 09:00,
-  // hora peninsular española. Excepción: el día 7 se abre a las 00:00.
+  // Días normales: desbloqueo a las 09:00, hora de Europe/Madrid.
   const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
-  // Desde las 00:00 del día 7, el séptimo día queda disponible.
-  // Los días 8-24 mantienen su horario habitual de las 09:00.
-  return local.day >= 7 ? Math.max(scheduled, 7) : scheduled;
+  // Excepción exacta: el día 7 se desbloquea desde las 00:00
+  // del día 7 (inicio de esa fecha local). Los días 8-24 siguen a las 09:00.
+  if (local.day >= 7) return Math.max(scheduled, 7);
+  return scheduled;
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -1855,8 +1855,12 @@ function updateCountdown() {
   const available = unlockedDays(now);
   const targetDay = Math.min(24, Math.max(1, available + 1));
   let targetYear = YEAR, targetMonth = 12;
-  const target = madridToUTC(targetYear, targetMonth, targetDay, RELEASE_HOUR);
+  // La próxima apertura del día 7 es a medianoche; las demás, a las 09:00.
+  const targetHour = targetDay === 7 ? 0 : RELEASE_HOUR;
+  const target = madridToUTC(targetYear, targetMonth, targetDay, targetHour);
   const remaining = Math.max(0, target - now.getTime());
+  const countdownLabel = document.getElementById("countdown-label");
+  if (countdownLabel) countdownLabel.textContent = `♥ PRÓXIMA SORPRESA · ${String(targetHour).padStart(2, "0")}:00 ♥`;
   const totalSeconds = Math.floor(remaining / 1000);
   document.getElementById("days").textContent = String(Math.floor(totalSeconds / 86400)).padStart(2,"0");
   document.getElementById("hours").textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2,"0");
@@ -1868,7 +1872,7 @@ function updateCountdown() {
   } else if (available === 0) {
     note.textContent = "♥ La primera sorpresa se abrirá el 1 de diciembre a las 09:00. ♥";
   } else {
-    note.textContent = `♥ ${available} ${available === 1 ? "sorpresa está" : "sorpresas están"} abierta${available === 1 ? "" : "s"} · La siguiente se desbloquea a las 09:00. ♥`;
+    note.textContent = `♥ ${available} ${available === 1 ? "sorpresa está" : "sorpresas están"} abierta${available === 1 ? "" : "s"} · La siguiente se desbloquea a las ${String(targetHour).padStart(2, "0")}:00. ♥`;
   }
 }
 function update() {
