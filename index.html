@@ -1116,11 +1116,12 @@ function unlockedDays(now = new Date()) {
   if (local.year > YEAR || (local.year === YEAR && local.month > 12)) return 24;
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
-  // Cada día se abre a las 09:00, hora peninsular española.
+  // Funcionamiento normal: cada día se abre a las 09:00,
+  // hora peninsular española. Excepción: el día 7 se abre a las 00:00.
   const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
-  // Funcionamiento normal: solo se abren los días que ya han llegado
-  // según la fecha y hora de Madrid (09:00).
-  return scheduled;
+  // Desde las 00:00 del día 7, el séptimo día queda disponible.
+  // Los días 8-24 mantienen su horario habitual de las 09:00.
+  return local.day >= 7 ? Math.max(scheduled, 7) : scheduled;
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
