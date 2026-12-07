@@ -1162,10 +1162,9 @@ function unlockedDays(now = new Date()) {
   // Días normales: desbloqueo a las 09:00, hora de Europe/Madrid.
   const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
   // Excepción exacta: el día 7 se desbloquea desde las 00:00
-  // del día 7 (inicio de esa fecha local).
-  // Vista previa: mantener también el día 8 abierto para poder probarlo
-  // aunque todavía sea día 7. El resto sigue su horario habitual.
-  if (local.day >= 7) return Math.max(scheduled, 8);
+  // del día 7 (inicio de esa fecha local). No hay desbloqueo anticipado
+  // del día 8: vuelve a su horario normal de las 09:00.
+  if (local.day >= 7) return Math.max(scheduled, 7);
   return scheduled;
 }
 
