@@ -960,6 +960,24 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 #game-actions .game-final-scene{display:none!important}
 
 
+
+/* Día 8 · Nuestra película */
+.modal:has(.cinema-film){padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#07090f!important;overflow:hidden!important}
+.modal-card:has(.cinema-film){width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;margin:0!important;padding:clamp(10px,2vw,24px)!important;border:0!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 0%,#263044 0,#111827 48%,#07090f 100%)!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important}
+.modal-card:has(.cinema-film)>.close{z-index:100;position:fixed;right:16px;top:12px;width:42px;height:42px;border-radius:50%;background:#151d2b;color:#fff;border:1px solid #d6b66e;font-size:27px}
+.modal-card:has(.cinema-film) .opening-scene,.modal-card:has(.cinema-film) .modal-caption{display:none!important}
+.modal-card:has(.cinema-film) .surprise,.modal-card:has(.cinema-film) .surprise.visible{display:block!important;flex:1;min-height:0;opacity:1!important;transform:none!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;overflow:visible!important}
+.cinema-film{width:min(1120px,100%);margin:0 auto;color:#f6f0e5;font-family:Georgia,serif}
+.cinema-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 48px 14px 4px;color:#d9bd83;font:700 10px/1.4 Arial,sans-serif;letter-spacing:2px}
+.cinema-progress{height:3px;background:#ffffff20;border-radius:10px;overflow:hidden;margin-bottom:16px}.cinema-progress span{display:block;height:100%;width:20%;background:linear-gradient(90deg,#bd8d4a,#ffe3a3);transition:width .5s}
+.cinema-screen{position:relative;min-height:min(67vh,680px);border:1px solid #c8a86c66;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#182234,#090e18);box-shadow:0 24px 70px #0009;display:grid;grid-template-columns:1.05fr .95fr}
+.cinema-copy{padding:clamp(22px,5vw,62px);display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;background:linear-gradient(90deg,#101827f5 65%,#101827b8)}
+.cinema-eyebrow{font:700 10px Arial,sans-serif;letter-spacing:2.5px;color:#e3c17d;margin-bottom:16px}.cinema-title{font-size:clamp(30px,5vw,58px);line-height:1.02;margin:0 0 22px;color:#fff1d2;font-weight:500}.cinema-text{font:16px/1.8 Arial,sans-serif;color:#e1dfdc;max-width:570px;white-space:pre-line}.cinema-photo{position:relative;min-height:360px;background:#111;overflow:hidden}.cinema-photo img,.cinema-photo video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center}.cinema-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#101827 0%,transparent 40%),linear-gradient(0deg,#07090f66,transparent 35%)}
+.cinema-photo.no-photo{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#5a4935,#171b26 65%,#0b1019)}.cinema-photo.no-photo:before{content:"✦";font-size:clamp(80px,15vw,180px);color:#e8c98766;text-shadow:0 0 50px #e8c98744}
+.cinema-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 4px}.cinema-count{font:11px Arial,sans-serif;letter-spacing:1.5px;color:#b9b6b0}.cinema-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}.cinema-btn{border:1px solid #d8b979;background:#d8b979;color:#1a1720;border-radius:999px;padding:12px 20px;font:700 12px Arial,sans-serif;letter-spacing:.5px;cursor:pointer}.cinema-btn.secondary{background:transparent;color:#f1dfbd;border-color:#8e7957}.cinema-btn:disabled{opacity:.35;cursor:not-allowed}.cinema-choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.cinema-choice{flex:1 1 190px;min-height:54px;border:1px solid #c8a86c88;background:#ffffff0b;color:#fff0d6;border-radius:12px;padding:12px;text-align:left;font:13px/1.4 Arial,sans-serif;cursor:pointer}.cinema-choice:hover{background:#d8b97922;border-color:#e8c987}.cinema-choice.selected{background:#d8b979;color:#1b1720}
+.cinema-ending{text-align:center;padding:clamp(26px,7vw,80px) 20px}.cinema-ending h2{font-size:clamp(40px,8vw,82px);font-weight:500;color:#f3d89b;margin:0 0 18px}.cinema-ending p{max-width:650px;margin:0 auto;color:#f4eee3;font:16px/1.8 Arial,sans-serif}
+@media(max-width:700px){.cinema-screen{grid-template-columns:1fr;grid-template-rows:minmax(230px,37vh) auto;min-height:0}.cinema-photo{grid-row:1;min-height:230px}.cinema-copy{grid-row:2;padding:22px 18px 26px;background:#101827}.cinema-photo:after{background:linear-gradient(0deg,#101827,transparent 45%)}.cinema-title{font-size:34px}.cinema-text{font-size:14px;line-height:1.7}.cinema-top{font-size:9px}.cinema-controls{align-items:flex-start;flex-direction:column}.cinema-actions{width:100%}.cinema-btn{flex:1}}
+
 </style>
 </head>
 <body>
@@ -1120,6 +1138,7 @@ function unlockedDays(now = new Date()) {
   const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
   // Excepción exacta: el día 7 se desbloquea desde las 00:00
   // del día 7 (inicio de esa fecha local). Los días 8-24 siguen a las 09:00.
+  if (local.day >= 8) return Math.max(scheduled, 8); // Vista previa del día 8
   if (local.day >= 7) return Math.max(scheduled, 7);
   return scheduled;
 }
@@ -1254,6 +1273,9 @@ function getSurprise(day) {
   if (day === 7) {
     return { title: "El expediente secreto", oliverGame: true };
   }
+  if (day === 8) {
+    return { title: "Nuestra película", cinema: true };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -1310,6 +1332,40 @@ function createCalendar() {
   }
 }
 
+function initCinemaFilm() {
+  const scenes = [
+    {kicker:"ESCENA 1 · EL ORIGEN",title:"El día que aparecí en tu película",text:"Hay historias que empiezan con una mirada bajo la lluvia. La nuestra empezó de una forma bastante menos convencional.\n\nYo iba por los pasillos del trabajo vestido con un traje de presidiario y un tutú amarillo, haciendo el mono como si aquello fuera lo más normal del mundo. Y fue entonces cuando te percataste de que yo existía.\n\nNo sé qué pensaste exactamente al verme, pero desde luego no era fácil pasar desapercibido así. Y sin saberlo, aquel momento tan absurdo acabaría formando parte del comienzo de nuestra historia.",image:"primera-foto.webp",alt:"Nuestra primera fotografía juntos",note:"Recreación narrativa del recuerdo; la foto es un recuerdo real, no una imagen de aquel disfraz."},
+    {kicker:"ESCENA 2 · EL SECRETO DE ALTEA",title:"Un plan con una pregunta escondida",text:"Esta vez, el plan lo había preparado yo. Primero, un día en Terra Natura Benidorm, recorriendo el zoológico y disfrutando de la jornada juntos.\n\nDespués nos esperaba Altea. Tú sabías que íbamos allí, pero no sabías lo que yo llevaba preparado para ese momento.\n\nPorque aquel 20 de diciembre de 2025 tenía una pregunta que quería hacerte: si querías ser mi novia. Y así, un plan que había organizado con toda la ilusión terminó convirtiéndose en una de las fechas más importantes de nuestra historia.",image:"",alt:"",note:""},
+    {kicker:"ESCENA 3 · EL MUNDO EN MOVIMIENTO",title:"Kilómetros de recuerdos",text:"Después llegaron los viajes, las escapadas y todos esos lugares que fuimos descubriendo juntos. Madrid, sus planes y sus noches; Ámsterdam, sus canales; Keukenhof, sus flores; y tantos rincones que ahora guardan un pedacito de nosotros.\n\nLo bonito no era solamente llegar a un sitio nuevo. Era compartirlo contigo, hacer fotos, reírnos, perdernos un poco y volver a casa con recuerdos que antes no existían.",image:"dia6-amsterdam-assets/amsterdam-canales-selfie.webp",video:"dia6-amsterdam-assets/amsterdam-keukenhof.mp4",alt:"Los dos juntos durante uno de nuestros viajes",note:""},
+    {kicker:"ESCENA 4 · ENTRE TOMA Y TOMA",title:"Las pequeñas cosas también cuentan",text:"Una película no se construye solamente con sus grandes escenas. También necesita esos momentos que parecen insignificantes: una broma que se alarga, una mirada que lo dice todo, una tontería que nos hace reír o estar juntos sin necesitar ningún plan especial.\n\nSon momentos que quizá no salen en las fotografías, pero que hacen que todo lo demás tenga sentido. Y, por supuesto, Oliver Manuel merece su propio cameo en esta película.",image:"dia4-assets/madrid-mascarillas-hotel.webp",alt:"Un recuerdo juntos durante nuestra escapada a Madrid",note:""},
+    {kicker:"ESCENA 5 · CONTINUARÁ",title:"Lo mejor todavía está por rodar",text:"Si algo tengo claro es que no quiero que nuestra historia se quede solamente en los recuerdos que ya hemos creado. Quiero seguir conociéndote, seguir descubriendo lugares contigo, seguir riéndonos por cualquier tontería y seguir encontrando motivos para elegirte.\n\nNo sé qué escenas nos esperan, ni qué lugares aparecerán en los próximos capítulos. Pero sí sé con quién quiero vivirlos.\n\nGracias por ser la protagonista de tantos de mis días favoritos.",image:"primera-foto.webp",alt:"Nuestra primera foto juntos",note:""}
+  ];
+  let current=0;
+  const screen=document.getElementById('cinema-screen');
+  const prev=document.getElementById('cinema-prev');
+  const next=document.getElementById('cinema-next');
+  const count=document.getElementById('cinema-count');
+  const label=document.getElementById('cinema-stage-label');
+  const fill=document.getElementById('cinema-progress-fill');
+  function render(){
+    const s=scenes[current];
+    label.textContent=`ESCENA ${String(current+1).padStart(2,'0')}`;
+    count.textContent=`${String(current+1).padStart(2,'0')} / 05`;
+    fill.style.width=`${(current+1)/scenes.length*100}%`;
+    prev.disabled=current===0;
+    next.textContent=current===scenes.length-1?'VOLVER A VER ♥':'SIGUIENTE ESCENA →';
+    if(current===scenes.length-1){
+      screen.innerHTML=`<div class="cinema-ending" style="grid-column:1/-1"><div class="cinema-eyebrow">${s.kicker}</div><h2>${s.title}</h2><p>${s.text.replace(/\n/g,'<br>')}</p><div style="margin-top:28px;color:#d9bd83;font:700 12px Arial,sans-serif;letter-spacing:3px">PROTAGONISTAS: NOSOTROS DOS · CONTINUARÁ… ♥</div></div>`;
+    } else {
+      const photo=s.image?`<div class="cinema-photo"><img src="${s.image}" alt="${s.alt}" loading="lazy" onerror="this.parentElement.classList.add('no-photo');this.remove()">${s.video?`<video controls playsinline preload="metadata" style="position:absolute;inset:auto 12px 12px 12px;width:calc(100% - 24px);height:34%;border:1px solid #d8b979;border-radius:10px;background:#000;object-fit:contain"><source src="${s.video}" type="video/mp4"></video>`:``}</div>`:`<div class="cinema-photo no-photo" aria-hidden="true"></div>`;
+      screen.innerHTML=`<div class="cinema-copy"><div class="cinema-eyebrow">${s.kicker}</div><h2 class="cinema-title">${s.title}</h2><p class="cinema-text">${s.text}</p>${s.note?`<div style="margin-top:16px;color:#c5b99f;font:11px/1.5 Arial,sans-serif">${s.note}</div>`:''}</div>${photo}`;
+    }
+  }
+  prev.addEventListener('click',()=>{if(current>0){current--;render();}});
+  next.addEventListener('click',()=>{if(current===scenes.length-1){current=0;}else{current++;}render();});
+  render();
+}
+
 function openDay(day) {
   if (day < 1 || day > 24 || day > unlockedDays()) return;
 
@@ -1356,6 +1412,16 @@ function openDay(day) {
           <p class="game-instruction" style="font-size:11px">Consejo de Oliver: puedes tomarte tu tiempo. Si una prueba se resiste, él te echará una mano.</p>
         </article>`;
       initOliverGame();
+    } else if (content.cinema) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="cinema-film" id="cinema-film">
+          <div class="cinema-top"><span>UNA PELÍCULA · PROTAGONIZADA POR NOSOTROS</span><span id="cinema-stage-label">ESCENA 01</span></div>
+          <div class="cinema-progress"><span id="cinema-progress-fill"></span></div>
+          <section class="cinema-screen" id="cinema-screen" aria-live="polite"></section>
+          <div class="cinema-controls"><span class="cinema-count" id="cinema-count">01 / 05</span><div class="cinema-actions"><button class="cinema-btn secondary" id="cinema-prev" type="button" disabled>← ANTERIOR</button><button class="cinema-btn" id="cinema-next" type="button">VER ESCENA →</button></div></div>
+        </article>`;
+      initCinemaFilm();
     } else if (content.jury) {
 
       surprise.classList.remove("romantic-letter");
