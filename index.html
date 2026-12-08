@@ -1025,7 +1025,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .gift-stage{position:relative;width:min(760px,94vw);height:clamp(260px,43vh,430px);display:grid;place-items:center;perspective:1300px;margin:0 auto 8px;isolation:isolate}
 .gift-pedestal{position:absolute;bottom:8%;width:min(72%,470px);height:54px;border-radius:50%;background:radial-gradient(ellipse,#d8b36c55 0%,#9a78472a 38%,transparent 72%);filter:blur(7px);transform:rotateX(66deg);box-shadow:0 0 65px #d8b36c22}
 .gift-beam{position:absolute;top:-18%;left:50%;width:48%;height:125%;transform:translateX(-50%);background:linear-gradient(180deg,#e8ca8b18,transparent 78%);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%);filter:blur(9px);opacity:.7;transition:opacity 1s}
-.gift-box-scene{position:relative;width:clamp(190px,32vw,300px);height:clamp(170px,28vw,250px);transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-27deg);filter:drop-shadow(0 28px 28px #0009);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.gift-box-scene{position:relative;width:clamp(190px,32vw,300px);height:clamp(170px,28vw,250px);transform-style:preserve-3d;transform:rotateX(0deg) rotateY(0deg);filter:drop-shadow(0 28px 28px #0009);transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
 .gift-box-body{position:absolute;left:8%;right:8%;bottom:0;height:68%;transform-style:preserve-3d;background:linear-gradient(135deg,#a94c55,#6e263b 55%,#481c31);border:1px solid #d8ad72;box-shadow:inset 0 0 0 7px #ffffff0b,inset -18px -8px 35px #220d20}
 .gift-box-body:before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(90deg,#d16c69 0 17%,transparent 17% 83%,#4c1d32 83%);opacity:.55}
 .gift-box-front{position:absolute;left:8%;right:8%;bottom:0;height:68%;transform:translateZ(1px);pointer-events:none}
@@ -1042,7 +1042,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .gift-experience.opening .gift-box-lid{transform:translateZ(4px) rotateX(-125deg)}
 .gift-experience.opening .gift-glow{opacity:1;width:90px;height:90px}
 .gift-experience.opening .gift-beam{opacity:1}
-.gift-experience.opening .gift-box-scene{transform:translateY(-8px) rotateX(-4deg) rotateY(-17deg) scale(1.04)}
+.gift-experience.opening .gift-box-scene{transform:translateY(-8px) scale(1.045)}
 .gift-experience.opened .gift-box-lid{transform:translateZ(4px) rotateX(-125deg)}
 .gift-experience.opened .gift-glow{opacity:.22;width:40px;height:40px}
 .gift-experience.opened .gift-header{opacity:.18;transform:translateY(-18px)}
@@ -1059,7 +1059,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .gift-sign{color:#e8ca8b!important;font-family:Georgia,serif!important;font-style:italic;letter-spacing:.03em}
 .gift-skip{border:0;background:transparent;color:#b9ad9a;font:11px Arial,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:7px}
 .gift-experience.revealed .gift-stage{height:clamp(170px,27vh,260px);transition:height .8s ease}
-.gift-experience.revealed .gift-box-scene{transform:scale(.72) rotateX(-4deg) rotateY(-17deg) translateY(20px);opacity:.72}
+.gift-experience.revealed .gift-box-scene{transform:scale(.72) translateY(20px);opacity:.72}
 .gift-experience.revealed .gift-controls{min-height:65px}
 .gift-experience.revealed .gift-controls .gift-prompt{display:none}
 .gift-experience.revealed .gift-controls .gift-btn{display:none}
@@ -1070,6 +1070,18 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 @media(max-width:600px){.gift-experience{padding:42px 16px 42px}.gift-header{margin-bottom:0}.gift-title{font-size:34px}.gift-intro{font-size:14px}.gift-stage{height:270px;width:100%}.gift-box-scene{width:205px;height:180px}.gift-bow{transform:translateX(-50%) scale(.82)}.gift-controls{min-height:105px}.gift-btn{width:min(100%,290px)}.gift-experience.revealed .gift-stage{height:175px}.gift-reveal p{font-size:14px}.gift-footer{font-size:8px;letter-spacing:.16em}}
 @media(max-height:650px) and (min-width:601px){.gift-experience{padding-top:18px;padding-bottom:22px}.gift-stage{height:230px}.gift-title{font-size:36px}.gift-intro{font-size:14px}.gift-controls{min-height:86px}}
 @media(prefers-reduced-motion:reduce){.gift-experience *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Ajustes solicitados: composición centrada y regalo completamente frontal */
+.gift-experience{ text-align:center!important; align-items:center!important; }
+.gift-header,.gift-overline,.gift-title,.gift-intro,.gift-controls,.gift-prompt,.gift-reveal,.gift-reveal-kicker,.gift-reveal h2,.gift-reveal p,.gift-sign,.gift-footer{ text-align:center!important; margin-left:auto!important; margin-right:auto!important; }
+.gift-header,.gift-controls,.gift-reveal{ width:min(760px,100%)!important; align-self:center!important; }
+.gift-title,.gift-intro,.gift-prompt,.gift-reveal h2,.gift-reveal p{ width:100%; }
+.gift-stage{ margin-left:auto!important; margin-right:auto!important; justify-items:center!important; }
+.gift-box-scene{ transform:rotateX(0deg) rotateY(0deg)!important; transform-origin:50% 50%; }
+.gift-experience.opening .gift-box-scene{ transform:translateY(-8px) scale(1.045)!important; }
+.gift-experience.opened .gift-box-scene{ transform:scale(.72) translateY(20px)!important; }
+@media(max-width:600px){ .gift-box-scene{transform:rotateX(0deg) rotateY(0deg)!important} .gift-experience.opening .gift-box-scene{transform:translateY(-6px) scale(1.035)!important} .gift-experience.opened .gift-box-scene{transform:scale(.72) translateY(16px)!important} }
 
 </style>
 </head>
