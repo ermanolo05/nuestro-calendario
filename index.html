@@ -1922,10 +1922,10 @@ function openDay(day) {
             <div class="award-curtain"></div>
             <div class="award-card" id="award-card">
               <div class="award-trophy" id="award-trophy">🏆</div>
-              <div class="award-index" id="award-index">CATEGORÍA 01 · 05</div>
-              <h2 id="award-title">Mejor sonrisa del año</h2>
-              <p id="award-copy">Por esa risa tuya que tiene la capacidad de alegrarme incluso un día cualquiera.</p>
-              <div class="award-winner" id="award-winner">Y LA GANADORA ES… TÚ ♥</div>
+              <div class="award-index" id="award-index">GALA ESPECIAL · 05 PREMIOS</div>
+              <h2 id="award-title">La noche de tu gran reconocimiento</h2>
+              <p id="award-copy">Cinco premios, una sola protagonista. Los focos están preparados y el jurado ya tiene su veredicto.</p>
+              <div class="award-winner" id="award-winner">Y LA GANADORA DE TODOS ES… TÚ ♥</div>
             </div>
           </section>
           <div class="award-controls">
@@ -2350,7 +2350,7 @@ function initLoveAwards() {
     ["La persona que ilumina lo cotidiano","Por convertir pequeños momentos, conversaciones y tonterías en recuerdos que me apetece guardar."],
     ["Mi persona favorita","Por ser tú. Por todo lo que eres y por la suerte que siento de compartir esta historia contigo."]
   ];
-  let index = 0;
+  let index = -1;
   const title = root.querySelector("#award-title");
   const copy = root.querySelector("#award-copy");
   const count = root.querySelector("#award-index");
