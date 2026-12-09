@@ -1376,7 +1376,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .case-evidence-state{color:#b4c3c9;font:10px Arial,sans-serif;letter-spacing:.08em}
 .case-evidence.examined{border-color:#bda36d;background:linear-gradient(145deg,#384337,#202b2b)}
 .case-evidence.examined .case-evidence-state{color:#d9c38b}
-.case-clue-box{min-height:70px;display:grid;place-items:center;margin:15px 0 24px;padding:16px;border:1px dashed #bda36d66;border-radius:8px;background:#0a131c80;color:#f0dcae;font:14px/1.65 Arial,sans-serif;text-align:center}
+.case-clue-box{min-height:70px;display:grid;place-items:center;margin:15px 0 24px;padding:16px;border:1px dashed #bda36d66;border-radius:8px;background:#0a131c80;color:#f0dcae;font:14px/1.65 Arial,sans-serif;text-align:center;white-space:pre-line}
 .case-code-panel{max-width:420px;margin:0 auto;padding:18px;border:1px solid #84949b66;border-radius:10px;background:#0c141de8;text-align:center}
 .case-code-heading{display:flex;justify-content:space-between;gap:10px;color:#d5b875;font:700 9px Arial,sans-serif;letter-spacing:.15em}
 .case-code-panel>p{color:#bdc7cb;font:12px/1.5 Arial,sans-serif}
@@ -2554,6 +2554,7 @@ function initHeadphoneReveal() {
   const lockPanel = root.querySelector("#case-code-panel");
   let examined = 0;
   let entered = "";
+  const revealedClues = [];
 
   function renderCode() {
     codeDisplay.textContent = (entered + "_".repeat(4 - entered.length)).split("").join(" ");
@@ -2568,7 +2569,8 @@ function initHeadphoneReveal() {
       button.querySelector(".case-evidence-state").textContent = "DOCUMENTO REVISADO";
       examined += 1;
       progress.textContent = examined + " / 3 PRUEBAS";
-      clueBox.textContent = clues[index];
+      revealedClues.push(clues[index]);
+      clueBox.textContent = revealedClues.join("\n\n");
       if (examined === 3) {
         lockPanel.classList.add("unlocked");
         keypad.forEach(key => { key.disabled = false; });
@@ -2623,7 +2625,7 @@ function initWaterRingGame() {
     {
       kicker: "CONTROL 02 · MENSAJE CIFRADO",
       title: "Descubre la palabra",
-      question: "Las letras han llegado desordenadas: V · I · A · J · E. ¿Qué palabra forman?",
+      question: "Las letras han llegado desordenadas: J · A · V · E · I. ¿Qué palabra forman?",
       options: ["VIENTO", "VALIJA", "VIAJE"],
       answer: 2,
       success: "Eso es. El segundo control está desbloqueado."
@@ -2652,6 +2654,7 @@ function initWaterRingGame() {
   function renderChallenge() {
     const item = challenges[current];
     solved = false;
+    status.textContent = "EN CURSO";
     kicker.textContent = item.kicker;
     title.textContent = item.title;
     question.textContent = item.question;
