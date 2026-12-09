@@ -1499,9 +1499,10 @@ function unlockedDays(now = new Date()) {
   if (local.day > 24) return 24;
   // Días normales: desbloqueo a las 09:00, hora de Europe/Madrid.
   const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
-  // Excepciones de medianoche: los días 7 y 9 abren a las 00:00.
-  // El resto de días conserva el desbloqueo habitual de las 09:00.
-  if (local.day >= 9) return Math.max(scheduled, 9);
+  // MODO DE REVISION: dejar abiertos los dias 1 a 14 para revisar
+  // y ajustar las nuevas experiencias. Despues restauraremos el calendario.
+  if (local.day >= 9) return Math.max(scheduled, 14);
+  // Excepciones permanentes de medianoche: dias 7 y 9.
   if (local.day >= 7) return Math.max(scheduled, 7);
   return scheduled;
 }
