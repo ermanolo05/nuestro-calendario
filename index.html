@@ -1652,14 +1652,12 @@ function unlockedDays(now = new Date()) {
   if (local.year > YEAR || (local.year === YEAR && local.month > 12)) return 24;
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
-  // Días normales: desbloqueo a las 09:00, hora de Europe/Madrid.
-  const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
-  // MODO DE REVISION: dejar abiertos los dias 1 a 14 para revisar
-  // y ajustar las nuevas experiencias. Despues restauraremos el calendario.
-  if (local.day >= 9) return Math.max(scheduled, 14);
-  // Excepciones permanentes de medianoche: dias 7 y 9.
-  if (local.day >= 7) return Math.max(scheduled, 7);
-  return scheduled;
+
+  // Horarios especiales: días 7 y 9 a las 00:00; día 12 a las 07:00.
+  // El resto de días se desbloquea a las 09:00, hora de Europe/Madrid.
+  const releaseHour = (local.day === 7 || local.day === 9) ? 0
+    : local.day === 12 ? 7 : RELEASE_HOUR;
+  return Math.max(0, Math.min(24, local.day - (local.hour < releaseHour ? 1 : 0)));
 }
 
 /* Los contenidos son ejemplos provisionales. Después podremos personalizar
@@ -3027,8 +3025,8 @@ function updateCountdown() {
   const available = unlockedDays(now);
   const targetDay = Math.min(24, Math.max(1, available + 1));
   let targetYear = YEAR, targetMonth = 12;
-  // Los días 7 y 9 abren a medianoche; el resto a las 09:00.
-  const targetHour = (targetDay === 7 || targetDay === 9) ? 0 : RELEASE_HOUR;
+  // Los días 7 y 9 abren a medianoche; el día 12 a las 07:00; el resto a las 09:00.
+  const targetHour = (targetDay === 7 || targetDay === 9) ? 0 : targetDay === 12 ? 7 : RELEASE_HOUR;
   const targetMinute = 0;
   const targetDateDay = targetDay;
   const target = madridToUTC(targetYear, targetMonth, targetDateDay, targetHour) + targetMinute * 60 * 1000;
