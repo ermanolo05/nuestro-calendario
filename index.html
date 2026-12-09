@@ -1306,6 +1306,41 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
  .award-lights,.award-trophy,.headphone-bar,.orbit-two,.water-shimmer,.water-bubbles{animation:none!important}
 }
 
+
+/* Los días 10–14 son experiencias inmersivas a pantalla completa */
+.modal:has(.award-experience),.modal:has(.headphone-experience),.modal:has(.water-ring-experience),.modal:has(.constellation-experience),.modal:has(.timecapsule-experience){
+  padding:0!important;align-items:stretch!important;justify-content:stretch!important;overflow:hidden!important;background:#05070d!important;
+}
+.modal-card:has(.award-experience),.modal-card:has(.headphone-experience),.modal-card:has(.water-ring-experience),.modal-card:has(.constellation-experience),.modal-card:has(.timecapsule-experience){
+  width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;background:#080b13!important;
+}
+.modal-card:has(.award-experience)>.close,.modal-card:has(.headphone-experience)>.close,.modal-card:has(.water-ring-experience)>.close,.modal-card:has(.constellation-experience)>.close,.modal-card:has(.timecapsule-experience)>.close{
+  z-index:100;position:fixed;right:17px;top:14px;width:42px;height:42px;border-radius:50%;background:#101622dd;color:#fff0d6;border:1px solid #d5b36c;font-size:26px;backdrop-filter:blur(8px);
+}
+.modal-card:has(.award-experience) .opening-scene,.modal-card:has(.award-experience) .modal-caption,
+.modal-card:has(.headphone-experience) .opening-scene,.modal-card:has(.headphone-experience) .modal-caption,
+.modal-card:has(.water-ring-experience) .opening-scene,.modal-card:has(.water-ring-experience) .modal-caption,
+.modal-card:has(.constellation-experience) .opening-scene,.modal-card:has(.constellation-experience) .modal-caption,
+.modal-card:has(.timecapsule-experience) .opening-scene,.modal-card:has(.timecapsule-experience) .modal-caption{display:none!important}
+.modal-card:has(.award-experience) .surprise,.modal-card:has(.award-experience) .surprise.visible,
+.modal-card:has(.headphone-experience) .surprise,.modal-card:has(.headphone-experience) .surprise.visible,
+.modal-card:has(.water-ring-experience) .surprise,.modal-card:has(.water-ring-experience) .surprise.visible,
+.modal-card:has(.constellation-experience) .surprise,.modal-card:has(.constellation-experience) .surprise.visible,
+.modal-card:has(.timecapsule-experience) .surprise,.modal-card:has(.timecapsule-experience) .surprise.visible{
+  display:block!important;flex:1;min-height:0;opacity:1!important;transform:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:auto!important;
+}
+.water-tank.splash:after{
+  content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 65%,#efffff99 0 2px,transparent 4px),radial-gradient(circle at 35% 54%,#efffff88 0 2px,transparent 4px),radial-gradient(circle at 66% 53%,#efffff88 0 2px,transparent 4px);animation:water-splash .55s ease-out both;
+}
+@keyframes water-splash{from{opacity:1;transform:scale(.7)}to{opacity:0;transform:scale(1.7)}}
+.headphone-case.active{box-shadow:inset 0 8px 18px #fff9,0 25px 48px #0009,0 0 45px #a9edda88}
+@media(max-height:520px) and (orientation:landscape){
+ .award-experience,.headphone-experience,.water-ring-experience,.constellation-experience,.timecapsule-experience{padding-top:12px;padding-bottom:18px}
+ .award-header,.headphone-header,.water-ring-header,.constellation-header,.timecapsule-header{margin-bottom:8px}
+ .headphone-stage{height:150px}
+ .water-tank{height:150px}
+}
+
 </style>
 </head>
 <body>
