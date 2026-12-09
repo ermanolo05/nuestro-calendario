@@ -1338,12 +1338,9 @@ function unlockedDays(now = new Date()) {
   if (local.day > 24) return 24;
   // Días normales: desbloqueo a las 09:00, hora de Europe/Madrid.
   const scheduled = Math.max(0, Math.min(24, local.day - (local.hour < RELEASE_HOUR ? 1 : 0)));
-  // El día 7 abre a las 00:00 del día 7.
-  // Excepción especial: el día 9 abre hoy, 8 de diciembre, a las 21:40.
-  if (local.day > 8) return Math.max(scheduled, 9);
-  if (local.day === 8 && (local.hour > 21 || (local.hour === 21 && local.minute >= 40))) {
-    return Math.max(scheduled, 9);
-  }
+  // Excepciones de medianoche: los días 7 y 9 abren a las 00:00.
+  // El resto de días conserva el desbloqueo habitual de las 09:00.
+  if (local.day >= 9) return Math.max(scheduled, 9);
   if (local.day >= 7) return Math.max(scheduled, 7);
   return scheduled;
 }
@@ -2245,11 +2242,10 @@ function updateCountdown() {
   const available = unlockedDays(now);
   const targetDay = Math.min(24, Math.max(1, available + 1));
   let targetYear = YEAR, targetMonth = 12;
-  // El día 9 se adelanta excepcionalmente al 8 de diciembre a las 21:40.
-  const specialDay9Pending = available === 8 && local.day === 8;
-  const targetHour = specialDay9Pending ? 21 : (targetDay === 7 ? 0 : RELEASE_HOUR);
-  const targetMinute = specialDay9Pending ? 40 : 0;
-  const targetDateDay = specialDay9Pending ? 8 : targetDay;
+  // Los días 7 y 9 abren a medianoche; el resto a las 09:00.
+  const targetHour = (targetDay === 7 || targetDay === 9) ? 0 : RELEASE_HOUR;
+  const targetMinute = 0;
+  const targetDateDay = targetDay;
   const target = madridToUTC(targetYear, targetMonth, targetDateDay, targetHour) + targetMinute * 60 * 1000;
   const remaining = Math.max(0, target - now.getTime());
   const countdownLabel = document.getElementById("countdown-label");
