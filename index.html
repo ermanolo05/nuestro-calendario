@@ -1180,6 +1180,132 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   }
 }
 
+
+/* ===== DIAS 10 A 14 · EXPERIENCIAS ORIGINALES ===== */
+.award-experience,.headphone-experience,.water-ring-experience,.constellation-experience,.timecapsule-experience{
+  position:relative;isolation:isolate;width:100%;min-height:100%;overflow:auto;padding:clamp(24px,5vh,56px) clamp(14px,4vw,36px);
+  text-align:center;color:#fff0d6;font-family:Georgia,serif;
+}
+.award-experience{background:radial-gradient(ellipse at 50% 20%,#51331f 0,#211522 48%,#090b13 100%)}
+.award-lights{position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-conic-gradient(from 0deg at 50% -10%,#f4d18a12 0deg 5deg,transparent 5deg 15deg);mask-image:linear-gradient(#000,transparent 75%);animation:award-sweep 22s linear infinite}
+@keyframes award-sweep{to{transform:rotate(360deg)}}
+.award-header,.headphone-header,.water-ring-header,.constellation-header,.timecapsule-header{max-width:760px;margin:0 auto 20px;text-align:center}
+.award-overline,.headphone-overline,.water-ring-overline,.constellation-overline,.timecapsule-overline{font:700 10px/1.5 Arial,sans-serif;letter-spacing:.25em;color:#e5c27c}
+.award-header h1,.headphone-header h1,.water-ring-header h1,.constellation-header h1,.timecapsule-header h1{font-size:clamp(29px,5.5vw,52px);font-weight:400;line-height:1.08;color:#fff0cf;margin:12px 0}
+.award-header p,.headphone-header p,.water-ring-header p,.constellation-header p,.timecapsule-header p{max-width:650px;margin:0 auto;color:#ded2c3;font:15px/1.75 Arial,sans-serif}
+.award-stage{position:relative;max-width:760px;margin:18px auto;padding:clamp(16px,4vw,34px);border:1px solid #b98d52;border-radius:20px;background:linear-gradient(145deg,#3b2430,#171523 70%);box-shadow:0 20px 55px #0008,inset 0 0 35px #f4d18a0c;overflow:hidden}
+.award-curtain{position:absolute;inset:0;pointer-events:none;opacity:.25;background:linear-gradient(90deg,#7a2837,transparent 22% 78%,#7a2837)}
+.award-card{position:relative;z-index:1;max-width:590px;margin:auto;padding:16px 10px 12px;animation:award-arrive .7s ease both}
+@keyframes award-arrive{from{opacity:0;transform:translateY(15px) scale(.97)}to{opacity:1;transform:none}}
+.award-trophy{font-size:clamp(68px,12vw,112px);line-height:1.2;filter:drop-shadow(0 8px 18px #f1c96a55);animation:trophy-float 2.8s ease-in-out infinite}
+@keyframes trophy-float{50%{transform:translateY(-8px) rotate(2deg)}}
+.award-index{margin:8px 0;color:#e7c780;font:700 10px Arial,sans-serif;letter-spacing:.22em}
+.award-card h2{color:#fff0cd;font-weight:400;font-size:clamp(24px,4.5vw,38px);margin:10px 0}
+.award-card p{max-width:540px;margin:0 auto;color:#e9dfd4;font:15px/1.75 Arial,sans-serif}
+.award-winner{margin-top:20px;color:#edce8c;font:700 11px Arial,sans-serif;letter-spacing:.2em}
+.award-controls{max-width:680px;margin:20px auto;text-align:center}
+.award-controls p{color:#cdbb9e;font:13px Arial,sans-serif;margin:0 0 14px}
+.award-btn,.headphone-btn,.water-press{border:1px solid #ebcd8c;border-radius:99px;background:linear-gradient(135deg,#d9b66d,#a9783f);color:#211510;padding:14px 26px;font:700 12px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 8px 22px #0005;transition:transform .2s,filter .2s}
+.award-btn:hover,.headphone-btn:hover,.water-press:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.award-footer{color:#987c5c;font:9px Arial,sans-serif;letter-spacing:.2em;margin-top:24px}
+
+/* Día 11 · la pequeña mejora musical */
+.headphone-experience{background:radial-gradient(ellipse at 50% 40%,#293e55,#101b2c 52%,#080d17)}
+.headphone-orbit{position:absolute;left:50%;top:48%;width:min(70vw,540px);aspect-ratio:1;border:1px solid #e0c58b22;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.orbit-two{width:min(52vw,390px);border-style:dashed;animation:orbit-turn 32s linear infinite}
+@keyframes orbit-turn{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.headphone-stage{position:relative;width:min(560px,92vw);height:250px;margin:0 auto;display:grid;place-items:center}
+.headphone-case{position:relative;width:200px;height:120px;border-radius:55px 55px 42px 42px;background:linear-gradient(145deg,#f3f0e9,#9ca8b1 50%,#5f6b77);border:1px solid #fff9;box-shadow:inset 0 8px 18px #fff9,0 25px 48px #0009;transform:perspective(500px) rotateX(7deg)}
+.headphone-case:before{content:"";position:absolute;left:0;right:0;top:24px;height:2px;background:#54606a55;box-shadow:0 3px 4px #fff8}
+.headphone-case-light{position:absolute;bottom:17px;left:50%;width:7px;height:7px;border-radius:50%;background:#a7f1cf;box-shadow:0 0 12px 4px #9dffcf88;transform:translateX(-50%)}
+.headphone-bud{position:absolute;top:-46px;width:47px;height:72px;border-radius:24px 24px 18px 18px;background:linear-gradient(130deg,#fff,#b9c3c9 55%,#68747e);box-shadow:0 8px 15px #0006;transform:rotate(-18deg)}
+.headphone-bud:after{content:"";position:absolute;left:17px;bottom:-29px;width:14px;height:42px;border-radius:0 0 10px 10px;background:linear-gradient(90deg,#c7d0d5,#fff,#8d9aa2)}
+.headphone-bud i{position:absolute;left:13px;top:13px;width:20px;height:27px;border-radius:50%;background:#7c8991}
+.bud-left{left:32px}.bud-right{right:32px;transform:rotate(18deg)}
+.headphone-equalizer{position:absolute;left:0;right:0;bottom:2px;height:47px;display:flex;align-items:center;justify-content:center;gap:4px;opacity:.7}
+.headphone-bar{width:4px;height:var(--h);border-radius:8px;background:linear-gradient(#e9d39f,#7caac2);animation:headphone-beat var(--speed) ease-in-out infinite alternate}
+@keyframes headphone-beat{to{transform:scaleY(.28);opacity:.5}}
+.headphone-copy{max-width:590px;margin:8px auto 0;padding:20px;border:1px solid #7e9aaa66;border-radius:16px;background:#0d1724aa;text-align:center}
+.headphone-status{color:#9ed5c2;font:700 10px Arial,sans-serif;letter-spacing:.2em}
+.headphone-copy p,.headphone-final p{color:#e4e6e5;font:15px/1.8 Arial,sans-serif}
+.headphone-final{max-width:650px;margin:22px auto;padding:24px;border:1px solid #d5bd85;border-radius:18px;background:linear-gradient(145deg,#1d3140,#101923);box-shadow:0 16px 40px #0007;text-align:center;animation:award-arrive .7s ease both}
+.headphone-final-icon{font-size:66px;color:#f0d18a}
+.headphone-final h2{font-size:clamp(30px,5vw,44px);font-weight:400;color:#ffe9bb;margin:6px 0}
+.headphone-sign{color:#e4c990!important;font-style:italic}
+
+/* Día 12 · juguete clásico de aros de agua, recreación interactiva manual */
+.water-ring-experience{background:radial-gradient(ellipse at 50% 28%,#254d66,#122b42 55%,#081321)}
+.water-toy{width:min(530px,96%);margin:20px auto;padding:13px 15px 20px;border:5px solid #d5e0dc;border-radius:24px 24px 32px 32px;background:linear-gradient(140deg,#a8d7d9bb,#4c9eb7aa 50%,#17506aaa);box-shadow:inset 0 0 0 4px #ffffff55,0 20px 45px #0008}
+.water-toy-top{display:flex;justify-content:space-between;color:#fff;font:700 10px Arial,sans-serif;letter-spacing:.15em;padding:2px 6px 12px}
+.water-tank{height:220px;position:relative;overflow:hidden;border:2px solid #e3f7f7aa;border-radius:12px;background:linear-gradient(180deg,#c8eef355,#3ba8c699 60%,#16628fbb);box-shadow:inset 0 0 20px #e9ffff88}
+.water-shimmer{position:absolute;inset:0;background:repeating-linear-gradient(175deg,transparent 0 27px,#e6ffff17 28px 30px);animation:water-flow 6s linear infinite}
+@keyframes water-flow{to{background-position:0 90px}}
+.water-peg{position:absolute;bottom:35px;width:18px;height:78px;border:3px solid #fff3e1;border-radius:9px 9px 4px 4px;background:linear-gradient(90deg,#f5e2ba,#fff8e4,#c4a982);box-shadow:0 0 12px #fff7}
+.peg-one{left:22%;height:74px}.peg-two{left:47%;height:94px}.peg-three{right:22%;height:82px}
+.water-ring{position:absolute;width:37px;height:22px;border:7px solid #ffdc61;border-radius:50%;box-shadow:0 2px 9px #102e4c99;left:calc(22% - 9px);bottom:24px;z-index:2;transition:transform .55s cubic-bezier(.15,.8,.2,1),opacity .4s}
+.ring-two{left:calc(47% - 9px);border-color:#ff8ca0}.ring-three{left:auto;right:calc(22% - 9px);border-color:#f8f2e6}
+.water-ring.landed{transform:translateY(-58px) scale(.83);opacity:1}
+.water-bubbles{position:absolute;bottom:8px;left:0;right:0;color:#e8ffff99;font-size:17px;letter-spacing:14px;white-space:nowrap;animation:bubbles 3s ease-in-out infinite}
+@keyframes bubbles{50%{transform:translateY(-9px);opacity:.45}}
+.water-toy-controls{display:flex;align-items:center;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:17px}
+.water-press{border:3px solid #e0e6eb;background:linear-gradient(#f3f5f4,#9fbec8);color:#19405a;border-radius:14px;padding:13px 22px;box-shadow:0 5px 0 #31546a}
+#water-ring-instruction{color:#f2fbff;font:12px Arial,sans-serif}
+.water-ring-final{max-width:650px;margin:20px auto;padding:24px;border:1px solid #d2e8e9;border-radius:18px;background:#0e2638cc;text-align:center;animation:award-arrive .7s ease both}
+.water-ring-final-mark{font:700 10px Arial,sans-serif;color:#a6e4df;letter-spacing:.2em}
+.water-ring-final h2{color:#e8fbff;font-weight:400;font-size:clamp(24px,4.5vw,36px)}
+.water-ring-final p{color:#dbeff0;font:15px/1.8 Arial,sans-serif}
+.water-ring-sign{color:#f0d28f!important;font-style:italic}
+
+/* Día 13 · constelación de cinco estrellas */
+.constellation-experience{background:radial-gradient(ellipse at 50% 45%,#202c55,#10152e 55%,#070a18)}
+.constellation-sky{position:relative;width:min(760px,96%);height:clamp(250px,43vh,330px);margin:18px auto;border:1px solid #aebfe733;border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 45% 50%,#37457455,#0c132c 72%);box-shadow:inset 0 0 45px #0008}
+.constellation-sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#cbd8ff 1px,transparent 1.5px);background-size:61px 58px,97px 83px;background-position:5px 8px,33px 21px;opacity:.55}
+.constellation-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.constellation-lines path{fill:none;stroke:#f2d89b;stroke-width:2;stroke-dasharray:6 7;stroke-linecap:round;filter:drop-shadow(0 0 6px #f5d894);opacity:0;transition:opacity 1s}
+.constellation-sky.complete .constellation-lines path{opacity:.9}
+.constellation-star{position:absolute;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:#9eb8ff;font-size:30px;text-shadow:0 0 12px #9eb8ff;cursor:pointer;transition:transform .3s,color .3s}
+.constellation-star:hover,.constellation-star.active{color:#fff0b0;transform:scale(1.45);text-shadow:0 0 20px #ffe49a}
+.star-a{left:12%;top:28%}.star-b{left:34%;top:12%}.star-c{left:54%;top:43%}.star-d{left:73%;top:18%}.star-e{left:82%;top:65%}
+.constellation-heart{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) scale(.3);opacity:0;color:#ffe3a3;font-size:64px;text-shadow:0 0 34px #ffcf79;transition:all 1s}
+.constellation-sky.complete .constellation-heart{opacity:.88;transform:translate(-50%,-50%) scale(1)}
+.constellation-message{max-width:650px;min-height:66px;margin:0 auto;padding:17px;border-radius:12px;background:#0a1025;border:1px solid #7a8ec955;color:#f0e7d5;font:15px/1.6 Arial,sans-serif}
+.constellation-progress{color:#9cadd9;font:10px Arial,sans-serif;letter-spacing:.2em;margin:12px}
+.constellation-finale{max-width:650px;margin:18px auto;padding:22px;border:1px solid #d9c58f;border-radius:16px;background:linear-gradient(145deg,#252b51,#11172f);animation:award-arrive .7s ease both}
+.constellation-finale h2{color:#ffe4a8;font-size:clamp(25px,4vw,38px);font-weight:400;margin:8px}
+.constellation-finale p{color:#eae5da;font:15px/1.8 Arial,sans-serif}
+.constellation-sign{font-style:italic;color:#f1d392!important}
+
+/* Día 14 · cápsula del tiempo */
+.timecapsule-experience{background:radial-gradient(ellipse at 50% 32%,#4a352a,#201b20 52%,#0b0c12)}
+.timecapsule-object{max-width:760px;margin:22px auto;padding:19px;border:1px solid #c9a46c;border-radius:18px;background:linear-gradient(145deg,#3b3028,#1d1b20);box-shadow:0 18px 44px #0008}
+.timecapsule-lid{margin:-19px -19px 18px;padding:12px;border-radius:17px 17px 5px 5px;background:linear-gradient(90deg,#9b7145,#e5c58b,#9b7145);color:#36251a;font:700 10px Arial,sans-serif;letter-spacing:.2em}
+.timecapsule-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.timecapsule-item{min-height:112px;padding:13px 7px;border:1px solid #a7875b;border-radius:10px;background:linear-gradient(145deg,#f1dfbd,#c7a77b);color:#362519;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;transition:transform .2s,filter .2s}
+.timecapsule-item:hover{transform:translateY(-4px);filter:brightness(1.08)}
+.timecapsule-item span{font:700 10px Arial,sans-serif;letter-spacing:.18em;color:#8b6440}
+.timecapsule-item b{font:italic 17px Georgia,serif;font-weight:400}
+.timecapsule-item small{font:10px Arial,sans-serif;color:#775b42}
+.timecapsule-item.opened{background:linear-gradient(145deg,#fff3d8,#e1c28e);border-color:#f5db9e;box-shadow:0 0 14px #f2d28a55}
+.timecapsule-note{max-width:650px;min-height:125px;margin:18px auto;padding:20px;border-radius:14px;background:#f5ead7;color:#473326;box-shadow:0 8px 25px #0005;text-align:center}
+.timecapsule-note-mark{font-size:28px;color:#a77b4a}
+.timecapsule-note p{font:15px/1.75 Georgia,serif;color:#473326;margin:7px 0}
+.timecapsule-finale{max-width:650px;margin:18px auto;padding:22px;border:1px solid #e0c38c;border-radius:16px;background:#f3e5cc;color:#453225;animation:award-arrive .7s ease both}
+.timecapsule-seal{width:48px;height:48px;display:grid;place-items:center;margin:auto;border-radius:50%;background:#a75a45;color:#fff0d6;font-size:24px;box-shadow:0 4px 10px #0003}
+.timecapsule-finale h2{font-size:clamp(24px,4vw,35px);font-weight:400;color:#714932}
+.timecapsule-finale p{font:15px/1.8 Georgia,serif;color:#4b372a}
+.timecapsule-sign{font-style:italic!important;color:#956747!important}
+@media(max-width:620px){
+ .award-experience,.headphone-experience,.water-ring-experience,.constellation-experience,.timecapsule-experience{padding:24px 12px 30px}
+ .award-header h1,.headphone-header h1,.water-ring-header h1,.constellation-header h1,.timecapsule-header h1{font-size:31px}
+ .timecapsule-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .water-tank{height:190px}
+ .headphone-stage{height:220px}
+ .constellation-sky{height:260px}
+}
+@media(prefers-reduced-motion:reduce){
+ .award-lights,.award-trophy,.headphone-bar,.orbit-two,.water-shimmer,.water-bubbles{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1481,6 +1607,21 @@ function getSurprise(day) {
   if (day === 9) {
     return { title: "Una sorpresa que vi y guardé para ti", giftMystery: true };
   }
+  if (day === 10) {
+    return { title: "Los premios de nuestro primer año", awards: true };
+  }
+  if (day === 11) {
+    return { title: "Una jubilación más que merecida", headphones: true };
+  }
+  if (day === 12) {
+    return { title: "Volver a ser pequeños", waterRings: true };
+  }
+  if (day === 13) {
+    return { title: "Un universo llamado tú", constellation: true };
+  }
+  if (day === 14) {
+    return { title: "Una cápsula para nuestro futuro", timeCapsule: true };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -1732,6 +1873,153 @@ function openDay(day) {
           <div class="gift-footer">UNA SORPRESA · UN RECUERDO · NOSOTROS</div>
         </article>`;
       initMysteryGift();
+    } else if (content.awards) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="award-experience" id="award-experience">
+          <div class="award-lights"></div>
+          <header class="award-header">
+            <div class="award-overline">UNA GALA MUY ESPECIAL · DICIEMBRE 2026</div>
+            <h1>Los premios de nuestro primer año</h1>
+            <p>Esta noche, todos los focos son para ti. Porque hay cosas que merecen celebrarse… y personas que merecen todos los premios.</p>
+          </header>
+          <section class="award-stage">
+            <div class="award-curtain"></div>
+            <div class="award-card" id="award-card">
+              <div class="award-trophy" id="award-trophy">🏆</div>
+              <div class="award-index" id="award-index">CATEGORÍA 01 · 05</div>
+              <h2 id="award-title">Mejor sonrisa del año</h2>
+              <p id="award-copy">Por esa risa tuya que tiene la capacidad de alegrarme incluso un día cualquiera.</p>
+              <div class="award-winner" id="award-winner">Y LA GANADORA ES… TÚ ♥</div>
+            </div>
+          </section>
+          <div class="award-controls">
+            <p id="award-hint">Abre el primer sobre para entregar el premio.</p>
+            <button class="award-btn" id="award-next" type="button">Entregar el primer premio</button>
+          </div>
+          <div class="award-footer">GALA DEL PRIMER AÑO · UNA SOLA GANADORA ♥</div>
+        </article>`;
+      initLoveAwards();
+    } else if (content.headphones) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="headphone-experience" id="headphone-experience">
+          <div class="headphone-orbit orbit-one"></div><div class="headphone-orbit orbit-two"></div>
+          <header class="headphone-header">
+            <div class="headphone-overline">DÍA 11 · UNA PEQUEÑA ACTUALIZACIÓN</div>
+            <h1>Hay cosas que ya piden jubilación…</h1>
+            <p>Algunas han dado todo lo que podían dar. Han aguantado cortes, desconexiones y algún que otro momento de desesperación.</p>
+          </header>
+          <section class="headphone-stage">
+            <div class="headphone-case">
+              <div class="headphone-case-light"></div>
+              <div class="headphone-bud bud-left"><i></i></div>
+              <div class="headphone-bud bud-right"><i></i></div>
+              <div class="headphone-case-seam"></div>
+            </div>
+            <div class="headphone-equalizer" id="headphone-equalizer" aria-hidden="true"></div>
+          </section>
+          <div class="headphone-copy" id="headphone-copy">
+            <span class="headphone-status">DIAGNÓSTICO COMPLETADO</span>
+            <p>Se recomienda descanso indefinido para los actuales. La buena noticia es que hay una nueva banda sonora esperando a acompañarte.</p>
+            <button class="headphone-btn" id="headphone-reveal" type="button">Descubrir la mejora ♥</button>
+          </div>
+          <section class="headphone-final" id="headphone-final" hidden>
+            <div class="headphone-final-icon">♫</div>
+            <h2>¡Toca estrenar!</h2>
+            <p>Tu novio ha decidido que ya era hora de jubilar los que tienes. Tienes unos auriculares inalámbricos nuevos esperándote.</p>
+            <p class="headphone-sign">Para que escuches tu música, tus vídeos y todo lo que te apetezca… con una sonrisa. ♥</p>
+          </section>
+        </article>`;
+      initHeadphoneReveal();
+    } else if (content.waterRings) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="water-ring-experience" id="water-ring-experience">
+          <header class="water-ring-header">
+            <div class="water-ring-overline">DÍA 12 · UN VIAJE DIRECTO A LA INFANCIA</div>
+            <h1>¿Te acuerdas de jugar con esto?</h1>
+            <p>Sin pantallas, sin prisas y con un único objetivo: conseguir que los aritos encuentren su sitio.</p>
+          </header>
+          <section class="water-toy">
+            <div class="water-toy-top"><span>MINI RETO</span><span id="water-ring-count">0 / 3 AROS</span></div>
+            <div class="water-tank">
+              <div class="water-shimmer"></div>
+              <div class="water-peg peg-one"></div><div class="water-peg peg-two"></div><div class="water-peg peg-three"></div>
+              <div class="water-ring ring-one" id="water-ring-1"></div>
+              <div class="water-ring ring-two" id="water-ring-2"></div>
+              <div class="water-ring ring-three" id="water-ring-3"></div>
+              <div class="water-bubbles" aria-hidden="true">·　°　·　°　·</div>
+            </div>
+            <div class="water-toy-controls">
+              <button class="water-press" id="water-press" type="button">PULSAR ♥</button>
+              <span id="water-ring-instruction">Pulsa para lanzar el primer arito.</span>
+            </div>
+          </section>
+          <section class="water-ring-final" id="water-ring-final" hidden>
+            <div class="water-ring-final-mark">✦ ¡LO HAS CONSEGUIDO! ✦</div>
+            <h2>Hay recuerdos pequeñitos que siguen haciéndonos ilusión.</h2>
+            <p>Vi esta pequeña chuminada y me encantó que te recordara a cuando eras pequeñita. Así que pensé que estaría genial que pudieras volver a jugar con uno.</p>
+            <p class="water-ring-sign">Mira lo que te espera… ♥</p>
+          </section>
+        </article>`;
+      initWaterRingGame();
+    } else if (content.constellation) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="constellation-experience" id="constellation-experience">
+          <header class="constellation-header">
+            <div class="constellation-overline">DÍA 13 · UN MAPA HECHO DE PEQUEÑOS DETALLES</div>
+            <h1>Un universo llamado tú</h1>
+            <p>Hay estrellas que brillan por sí solas. Y luego estás tú, que haces que hasta mis días más normales tengan un poquito más de luz.</p>
+          </header>
+          <section class="constellation-sky">
+            <svg class="constellation-lines" viewBox="0 0 600 330" aria-hidden="true"><path id="constellation-path" d="" /></svg>
+            <button class="constellation-star star-a" data-star="0" aria-label="Descubrir la primera estrella">✦</button>
+            <button class="constellation-star star-b" data-star="1" aria-label="Descubrir la segunda estrella">✦</button>
+            <button class="constellation-star star-c" data-star="2" aria-label="Descubrir la tercera estrella">✦</button>
+            <button class="constellation-star star-d" data-star="3" aria-label="Descubrir la cuarta estrella">✦</button>
+            <button class="constellation-star star-e" data-star="4" aria-label="Descubrir la quinta estrella">✦</button>
+            <div class="constellation-heart" id="constellation-heart">♥</div>
+          </section>
+          <div class="constellation-message" id="constellation-message" aria-live="polite">Toca una estrella para descubrir lo que guarda.</div>
+          <div class="constellation-progress" id="constellation-progress">0 DE 5 ESTRELLAS DESCUBIERTAS</div>
+          <section class="constellation-finale" id="constellation-finale" hidden>
+            <h2>Mi constelación favorita eres tú.</h2>
+            <p>Madrid, Ámsterdam, Altea y todos los lugares que todavía nos esperan. Da igual dónde estemos: mi parte favorita siempre será compartirlo contigo.</p>
+            <p class="constellation-sign">Te quiero. ♥</p>
+          </section>
+        </article>`;
+      initConstellation();
+    } else if (content.timeCapsule) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="timecapsule-experience" id="timecapsule-experience">
+          <header class="timecapsule-header">
+            <div class="timecapsule-overline">DÍA 14 · MENSAJES DESDE NUESTRO PRESENTE</div>
+            <h1>Una cápsula para nuestro futuro</h1>
+            <p>He guardado aquí cuatro pequeñas cosas que me gustaría que nunca perdiéramos. Ábrelas una a una.</p>
+          </header>
+          <section class="timecapsule-object">
+            <div class="timecapsule-lid">PARA ABRIR MÁS ADELANTE</div>
+            <div class="timecapsule-items" id="timecapsule-items">
+              <button class="timecapsule-item" data-note="0" type="button"><span>01</span><b>Un deseo</b><small>Hay tantos sitios…</small></button>
+              <button class="timecapsule-item" data-note="1" type="button"><span>02</span><b>Una promesa</b><small>Seguir eligiéndonos</small></button>
+              <button class="timecapsule-item" data-note="2" type="button"><span>03</span><b>Un recuerdo</b><small>Volver a mirar atrás</small></button>
+              <button class="timecapsule-item" data-note="3" type="button"><span>04</span><b>Una certeza</b><small>Lo que quiero cuidar</small></button>
+            </div>
+          </section>
+          <section class="timecapsule-note" id="timecapsule-note" aria-live="polite">
+            <div class="timecapsule-note-mark">✉</div><p>Elige una de las pequeñas cápsulas para abrir su mensaje.</p>
+          </section>
+          <section class="timecapsule-finale" id="timecapsule-finale" hidden>
+            <div class="timecapsule-seal">♥</div>
+            <h2>Para nosotros, dentro de unos años</h2>
+            <p>Ojalá cuando volvamos a leer esto sigamos encontrando motivos para reírnos, viajar, hacer planes y sorprendernos. Ojalá tengamos muchas más fotografías que mirar y un montón de historias que todavía no sabemos que viviremos.</p>
+            <p class="timecapsule-sign">Y si algo deseo que siga igual, es que nunca dejemos de disfrutar de las pequeñas cosas juntos. Te quiero. ♥</p>
+          </section>
+        </article>`;
+      initTimeCapsule();
     } else if (content.cinema) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
@@ -2014,6 +2302,159 @@ function openDay(day) {
   }, 1850));
 }
 
+
+
+function initLoveAwards() {
+  const root = document.getElementById("award-experience");
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "true";
+  const awards = [
+    ["Mejor sonrisa del año","Por esa risa tuya que tiene la capacidad de alegrarme incluso un día cualquiera."],
+    ["Compañera de aventuras","Por descubrir conmigo sitios nuevos, desde Madrid hasta Ámsterdam, y hacer que cada viaje tenga algo especial."],
+    ["Mejor plan sin necesidad de plan","Porque no siempre hace falta organizar algo enorme: muchas veces basta con compartir un rato contigo."],
+    ["La persona que ilumina lo cotidiano","Por convertir pequeños momentos, conversaciones y tonterías en recuerdos que me apetece guardar."],
+    ["Mi persona favorita","Por ser tú. Por todo lo que eres y por la suerte que siento de compartir esta historia contigo."]
+  ];
+  let index = 0;
+  const title = root.querySelector("#award-title");
+  const copy = root.querySelector("#award-copy");
+  const count = root.querySelector("#award-index");
+  const winner = root.querySelector("#award-winner");
+  const trophy = root.querySelector("#award-trophy");
+  const button = root.querySelector("#award-next");
+  const hint = root.querySelector("#award-hint");
+  const card = root.querySelector("#award-card");
+  button.addEventListener("click", () => {
+    if (index < awards.length - 1) {
+      index += 1;
+      card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+      title.textContent = awards[index][0];
+      copy.textContent = awards[index][1];
+      count.textContent = `CATEGORÍA ${String(index+1).padStart(2,"0")} · 05`;
+      winner.textContent = index === 4 ? "EL PREMIO MÁS IMPORTANTE DE TODOS ♥" : "Y LA GANADORA ES… TÚ ♥";
+      trophy.textContent = index === 4 ? "👑" : "🏆";
+      button.textContent = index === 4 ? "Recibir el gran premio ♥" : "Siguiente premio";
+      hint.textContent = index === 4 ? "Queda el último reconocimiento de la noche." : "Un premio más para la protagonista de esta gala.";
+    } else {
+      root.querySelector(".award-stage").innerHTML = `
+        <div class="award-card">
+          <div class="award-trophy">💛</div>
+          <div class="award-index">GRAN PREMIO · EDICIÓN ÚNICA</div>
+          <h2>El premio más importante: tenerte en mi vida.</h2>
+          <p>Entre todos los recuerdos de este primer año, hay algo que gana siempre: poder compartirlos contigo. Gracias por tu risa, por tu forma de ser y por todo lo que todavía nos queda por vivir.</p>
+          <div class="award-winner">ESTE PREMIO NO SE CAMBIA POR NINGUNO ♥</div>
+        </div>`;
+      button.remove();
+      hint.textContent = "Gala terminada. La ganadora ya lo sabe. ♥";
+      root.querySelector(".award-footer").textContent = "FIN DE LA GALA · PARA MI PERSONA FAVORITA";
+    }
+  });
+}
+
+function initHeadphoneReveal() {
+  const root = document.getElementById("headphone-experience");
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "true";
+  const equalizer = root.querySelector("#headphone-equalizer");
+  for (let i=0;i<43;i++) {
+    const bar=document.createElement("i");
+    bar.className="headphone-bar";
+    bar.style.setProperty("--h", (10+Math.abs(Math.sin(i*1.7))*34)+"px");
+    bar.style.setProperty("--speed", (0.45+(i%7)*0.13)+"s");
+    bar.style.animationDelay=(i%9)*-0.12+"s";
+    equalizer.appendChild(bar);
+  }
+  root.querySelector("#headphone-reveal").addEventListener("click", () => {
+    root.querySelector(".headphone-copy").hidden = true;
+    root.querySelector("#headphone-final").hidden = false;
+    root.querySelector(".headphone-case").classList.add("active");
+  });
+}
+
+function initWaterRingGame() {
+  const root=document.getElementById("water-ring-experience");
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready="true";
+  const button=root.querySelector("#water-press");
+  const count=root.querySelector("#water-ring-count");
+  const instruction=root.querySelector("#water-ring-instruction");
+  const rings=[1,2,3].map(n=>root.querySelector("#water-ring-"+n));
+  let landed=0;
+  button.addEventListener("click",()=>{
+    if(landed>=3) return;
+    const ring=rings[landed];
+    ring.classList.add("landed");
+    const tank=root.querySelector(".water-tank");
+    tank.classList.remove("splash"); void tank.offsetWidth; tank.classList.add("splash");
+    landed++;
+    count.textContent=landed+" / 3 AROS";
+    instruction.textContent=landed===3 ? "¡Los tres aros han encontrado su sitio!" : landed===2 ? "¡Dos dentro! Solo queda uno." : "¡Bien! Has encajado el primero. Sigue así.";
+    button.textContent=landed===3 ? "¡Conseguido!" : "PULSAR ♥";
+    if(landed===3){
+      button.disabled=true;
+      setTimeout(()=>{
+        root.querySelector(".water-ring-final").hidden=false;
+        root.querySelector(".water-ring-final").scrollIntoView({behavior:"smooth",block:"center"});
+      },500);
+    }
+  });
+}
+
+function initConstellation() {
+  const root=document.getElementById("constellation-experience");
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready="true";
+  const messages=[
+    "Tu risa: una de esas cosas pequeñas que pueden cambiarme el día entero.",
+    "Tu forma de ser: me encanta descubrir tus ocurrencias, tus ideas y todo lo que te hace ser tú.",
+    "Nuestras aventuras: Madrid, Ámsterdam y todos los lugares que todavía nos quedan por conocer.",
+    "Lo cotidiano: contigo, hasta un rato sencillo puede convertirse en un recuerdo bonito.",
+    "Lo que viene: me hace ilusión pensar en todas las experiencias y momentos que aún podemos compartir."
+  ];
+  const stars=Array.from(root.querySelectorAll(".constellation-star"));
+  const seen=new Set();
+  const message=root.querySelector("#constellation-message");
+  const progress=root.querySelector("#constellation-progress");
+  const path=root.querySelector("#constellation-path");
+  const coords=[[82,92],[215,40],[340,145],[465,60],[520,235]];
+  stars.forEach(btn=>btn.addEventListener("click",()=>{
+    const i=Number(btn.dataset.star);
+    if(seen.has(i)) { message.textContent=messages[i]; return; }
+    seen.add(i); btn.classList.add("active");
+    message.textContent=messages[i];
+    progress.textContent=seen.size+" DE 5 ESTRELLAS DESCUBIERTAS";
+    if(seen.size===5){
+      root.querySelector(".constellation-sky").classList.add("complete");
+      path.setAttribute("d",coords.map((p,j)=>(j?"L":"M")+p[0]+" "+p[1]).join(" "));
+      root.querySelector("#constellation-finale").hidden=false;
+      root.querySelector("#constellation-finale").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  }));
+}
+
+function initTimeCapsule() {
+  const root=document.getElementById("timecapsule-experience");
+  if(!root || root.dataset.ready) return;
+  root.dataset.ready="true";
+  const notes=[
+    "Un deseo: que sigamos descubriendo lugares nuevos, haciendo escapadas y encontrando rincones que algún día podamos recordar con una sonrisa.",
+    "Una promesa: no dejar de cuidar los detalles, de escucharnos y de encontrar tiempo para nosotros incluso cuando la vida vaya deprisa.",
+    "Un recuerdo: que nunca olvidemos cómo empezó todo ni lo bonito que fue ir construyendo esta historia paso a paso.",
+    "Una certeza: que no necesito que todos los días sean extraordinarios; me basta con que sigamos encontrando algo bonito en compartirlos."
+  ];
+  const buttons=Array.from(root.querySelectorAll(".timecapsule-item"));
+  const note=root.querySelector("#timecapsule-note");
+  const seen=new Set();
+  buttons.forEach(btn=>btn.addEventListener("click",()=>{
+    const i=Number(btn.dataset.note);
+    seen.add(i); btn.classList.add("opened");
+    note.innerHTML='<div class="timecapsule-note-mark">✉</div><p>'+notes[i]+'</p>';
+    if(seen.size===4){
+      root.querySelector("#timecapsule-finale").hidden=false;
+      root.querySelector("#timecapsule-finale").scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  }));
+}
 
 function initAmsterdamSlideshow() {
   const article = surprise.querySelector('.amsterdam-memory');
