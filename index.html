@@ -1486,7 +1486,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-progress-track{height:5px;margin:13px 0 20px;border-radius:9px;background:#64564a;overflow:hidden}
 .archive-progress-track i{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#c59b63,#f3d9a8);box-shadow:0 0 12px #efd39a88;transition:width .35s ease}
 .archive-instruction{text-align:center;color:#fff0d6;font-size:17px;margin:0 0 17px}
-.archive-fragments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.archive-fragments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
 .archive-fragment{display:flex;min-height:135px;flex-direction:column;justify-content:space-between;gap:12px;padding:17px;text-align:left;border:1px solid #88745d;border-radius:10px;background:linear-gradient(145deg,#f3e5c9,#d4bd97);color:#403126;cursor:pointer;box-shadow:0 7px 15px #0003;transition:transform .2s,border-color .2s,filter .2s}
 .archive-fragment:hover:not(:disabled){transform:translateY(-3px);border-color:#f1d59d;filter:brightness(1.05)}
 .archive-fragment .fragment-code{font:700 9px Arial,sans-serif;letter-spacing:.15em;color:#8b6846}
@@ -1496,7 +1496,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-fragment.archive-found{opacity:.52;border-color:#c1d0ad;background:linear-gradient(145deg,#dce5ce,#b1c2a0)}
 .archive-fragment.archive-wrong{animation:archive-shake .28s ease}
 @keyframes archive-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.archive-timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:19px 0 8px}
+.archive-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:19px 0 8px}
 .archive-slot{min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px;border:1px dashed #9f8b70;border-radius:8px;background:#17161999}
 .archive-slot span{color:#d7b984;font:700 10px Arial,sans-serif}
 .archive-slot b{color:#d8cbbc;font:700 8px Arial,sans-serif;letter-spacing:.08em}
@@ -1513,9 +1513,10 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-footer{text-align:center;color:#b29a7a;font:9px Arial,sans-serif;letter-spacing:.2em;margin:24px auto 0}
 .memory-archive-experience [hidden]{display:none!important}
 @media(max-width:620px){
-  .archive-fragments{grid-template-columns:1fr}
-  .archive-fragment{min-height:98px}
-  .archive-timeline{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .archive-fragments{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .archive-fragment{min-height:108px;padding:13px}
+  .archive-fragment strong{font-size:14px}
+  .archive-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-height:520px) and (orientation:landscape){
   .memory-archive-experience{padding-top:15px}
@@ -2319,42 +2320,72 @@ function openDay(day) {
           <header class="archive-header">
             <div class="archive-overline">DÍA 15 · ARCHIVO PRIVADO · CLASIFICACIÓN 0015</div>
             <h1>Los recuerdos que nos trajeron hasta aquí</h1>
-            <p>Hay cuatro fragmentos de nuestra historia fuera de su sitio. Para recuperar el archivo tendrás que ordenarlos desde el primero que vivimos hasta el más reciente.</p>
+            <p>Hay nueve fragmentos de nuestra historia fuera de su sitio. Desde nuestros primeros días hasta las escapadas del verano, tendrás que colocarlos en orden para recuperar el archivo.</p>
           </header>
           <section class="archive-console">
             <div class="archive-console-top">
               <span>RECONSTRUCCIÓN DE MEMORIA</span>
-              <strong id="archive-progress">0 / 4 FRAGMENTOS</strong>
+              <strong id="archive-progress">0 / 9 FRAGMENTOS</strong>
             </div>
             <div class="archive-progress-track"><i id="archive-progress-fill"></i></div>
-            <p class="archive-instruction" id="archive-instruction">Selecciona el recuerdo que ocurrió primero.</p>
+            <p class="archive-instruction" id="archive-instruction">Selecciona el primer recuerdo de nuestra historia.</p>
             <div class="archive-fragments" id="archive-fragments">
-              <button type="button" class="archive-fragment" data-fragment="2">
-                <span class="fragment-code">FRAGMENTO C · 03</span>
-                <strong>Una escapada entre calles, luces y nuevos planes</strong>
-                <small>MADRID</small>
-              </button>
-              <button type="button" class="archive-fragment" data-fragment="0">
-                <span class="fragment-code">FRAGMENTO A · 01</span>
-                <strong>Una fotografía que hoy significa mucho más</strong>
-                <small>BAR EL SANCHO</small>
+              <button type="button" class="archive-fragment" data-fragment="8">
+                <span class="fragment-code">FRAGMENTO I · VERANO</span>
+                <strong>Un día de isla, mar y escapada juntos</strong>
+                <small>TABARCA · 30 AGOSTO</small>
               </button>
               <button type="button" class="archive-fragment" data-fragment="3">
-                <span class="fragment-code">FRAGMENTO D · 04</span>
-                <strong>Canales, flores y un viaje para recordar</strong>
-                <small>ÁMSTERDAM</small>
+                <span class="fragment-code">FRAGMENTO D · FEBRERO</span>
+                <strong>Un 14 de febrero para celebrar lo nuestro</strong>
+                <small>SAN VALENTÍN</small>
+              </button>
+              <button type="button" class="archive-fragment" data-fragment="6">
+                <span class="fragment-code">FRAGMENTO G · VERANO</span>
+                <strong>Un día de atracciones, risas y adrenalina</strong>
+                <small>MADRID · 29 JULIO</small>
+              </button>
+              <button type="button" class="archive-fragment" data-fragment="0">
+                <span class="fragment-code">FRAGMENTO A · INVIERNO</span>
+                <strong>La primera foto que guardamos juntos</strong>
+                <small>BAR EL SANCHO · 12 DICIEMBRE</small>
+              </button>
+              <button type="button" class="archive-fragment" data-fragment="5">
+                <span class="fragment-code">FRAGMENTO F · VERANO</span>
+                <strong>Un día para desconectar y cuidarnos</strong>
+                <small>BALNEARIO DE ARCHENA · JUNIO</small>
+              </button>
+              <button type="button" class="archive-fragment" data-fragment="2">
+                <span class="fragment-code">FRAGMENTO C · INVIERNO</span>
+                <strong>Un viaje con zoo, magia, hielo y barquitas</strong>
+                <small>MADRID · ENERO</small>
+              </button>
+              <button type="button" class="archive-fragment" data-fragment="7">
+                <span class="fragment-code">FRAGMENTO H · VERANO</span>
+                <strong>Una isla muy especial frente a Alicante</strong>
+                <small>TABARCA · 30 AGOSTO</small>
+              </button>
+              <button type="button" class="archive-fragment" data-fragment="4">
+                <span class="fragment-code">FRAGMENTO E · PRIMAVERA</span>
+                <strong>Canales, molinos y un jardín lleno de flores</strong>
+                <small>ÁMSTERDAM · ABRIL</small>
               </button>
               <button type="button" class="archive-fragment" data-fragment="1">
-                <span class="fragment-code">FRAGMENTO B · 02</span>
-                <strong>Una pregunta especial en un pueblo junto al mar</strong>
-                <small>ALTEA</small>
+                <span class="fragment-code">FRAGMENTO B · INVIERNO</span>
+                <strong>El día que te pregunté si querías ser mi novia</strong>
+                <small>ALTEA · 20 DICIEMBRE</small>
               </button>
             </div>
             <div class="archive-timeline" id="archive-timeline" aria-label="Orden de recuerdos">
-              <div class="archive-slot"><span>01</span><b>PRIMER RECUERDO</b><i>Por descubrir</i></div>
-              <div class="archive-slot"><span>02</span><b>SEGUNDO RECUERDO</b><i>Por descubrir</i></div>
-              <div class="archive-slot"><span>03</span><b>TERCER RECUERDO</b><i>Por descubrir</i></div>
-              <div class="archive-slot"><span>04</span><b>CUARTO RECUERDO</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>01</span><b>INICIO</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>02</span><b>ALTEA</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>03</span><b>MADRID</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>04</span><b>SAN VALENTÍN</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>05</span><b>ÁMSTERDAM</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>06</span><b>NOVELDA</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>07</span><b>ARCHENA</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>08</span><b>MADRID</b><i>Por descubrir</i></div>
+              <div class="archive-slot"><span>09</span><b>TABARCA</b><i>Por descubrir</i></div>
             </div>
             <p class="archive-feedback" id="archive-feedback" aria-live="polite">El archivo espera el primer recuerdo.</p>
           </section>
@@ -2922,12 +2953,17 @@ function initMemoryArchive() {
   if (!root || root.dataset.ready) return;
   root.dataset.ready = "true";
 
-  // Secuencia real de recuerdos: primera foto, Altea, Madrid y Ámsterdam.
+  // Nueve recuerdos confirmados de vuestra historia, en orden cronológico.
   const memories = [
-    { id: 0, date: "12 DICIEMBRE 2025", slot: "12 DIC 2025 · LA PRIMERA FOTO" },
-    { id: 1, date: "20 DICIEMBRE 2025", slot: "20 DIC 2025 · ALTEA" },
-    { id: 2, date: "ENERO 2026", slot: "ENERO 2026 · MADRID" },
-    { id: 3, date: "PRIMEROS DE ABRIL 2026", slot: "ABRIL 2026 · ÁMSTERDAM" }
+    { date: "12 DICIEMBRE 2025", slot: "12 DIC 2025 · BAR EL SANCHO" },
+    { date: "20 DICIEMBRE 2025", slot: "20 DIC 2025 · ALTEA" },
+    { date: "ENERO 2026", slot: "ENERO 2026 · MADRID" },
+    { date: "14 FEBRERO 2026", slot: "14 FEB 2026 · SAN VALENTÍN" },
+    { date: "PRIMEROS DE ABRIL 2026", slot: "ABRIL 2026 · ÁMSTERDAM / KEUKENHOF" },
+    { date: "MAYO 2026", slot: "MAYO 2026 · CASTILLO DE LA MOLA, NOVELDA" },
+    { date: "JUNIO 2026", slot: "JUNIO 2026 · BALNEARIO DE ARCHENA" },
+    { date: "29 JULIO 2026", slot: "29 JUL 2026 · PARQUE DE ATRACCIONES, MADRID" },
+    { date: "30 AGOSTO 2026", slot: "30 AGO 2026 · ISLA DE TABARCA" }
   ];
   const fragments = Array.from(root.querySelectorAll(".archive-fragment"));
   const slots = Array.from(root.querySelectorAll(".archive-slot"));
@@ -2935,7 +2971,7 @@ function initMemoryArchive() {
   const progressFill = root.querySelector("#archive-progress-fill");
   const instruction = root.querySelector("#archive-instruction");
   const feedback = root.querySelector("#archive-feedback");
-  const expected = [0, 1, 2, 3];
+  const expected = memories.map((_, index) => index);
   let step = 0;
 
   fragments.forEach(button => {
@@ -2946,33 +2982,32 @@ function initMemoryArchive() {
         button.classList.remove("archive-wrong");
         void button.offsetWidth;
         button.classList.add("archive-wrong");
-        feedback.textContent = "Ese recuerdo ocurrió más adelante. Prueba con otro fragmento.";
+        feedback.textContent = "Ese recuerdo ocurrió en otro momento. Busca el que va antes en vuestra historia.";
         return;
       }
 
       button.disabled = true;
       button.classList.add("archive-found");
-      button.querySelector(".fragment-code").textContent = "FRAGMENTO RECUPERADO";
+      button.querySelector(".fragment-code").textContent = "RECUERDO RECUPERADO";
       const item = memories[chosen];
       slots[step].classList.add("filled");
       slots[step].querySelector("i").textContent = item.slot;
       step += 1;
-      progress.textContent = step + " / 4 FRAGMENTOS";
-      progressFill.style.width = (step * 25) + "%";
+      progress.textContent = step + " / 9 FRAGMENTOS";
+      progressFill.style.width = (step / expected.length * 100) + "%";
 
       if (step < expected.length) {
-        instruction.textContent = "Correcto. Ahora encuentra el recuerdo que vino después.";
-        feedback.textContent = "Fragmento " + step + " recuperado: " + item.date + ".";
+        instruction.textContent = "¡Ese ya está en su sitio! Encuentra el siguiente capítulo.";
+        feedback.textContent = "Recuerdo recuperado: " + item.date + ".";
       } else {
-        instruction.textContent = "Todos los recuerdos han vuelto a su sitio.";
-        feedback.textContent = "Archivo reconstruido. Preparando el contenido reservado…";
+        instruction.textContent = "Los nueve recuerdos han vuelto a su sitio.";
+        feedback.textContent = "Vuestra historia está reconstruida. Preparando el contenido reservado…";
         root.querySelector("#archive-reveal").hidden = false;
         root.querySelector("#archive-reveal").scrollIntoView({behavior:"smooth",block:"center"});
       }
     });
   });
 }
-
 function initAmsterdamSlideshow() {
   const article = surprise.querySelector('.amsterdam-memory');
   if (!article || article.dataset.slideshowReady === 'true') return;
