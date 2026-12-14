@@ -1825,18 +1825,12 @@ function unlockedDays(now = new Date()) {
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
 
-  // El día 15 se abre al terminarlo (14 dic, desde las 23:00)
-  // y permanece abierto durante su fecha para revisión personal.
-  if ((local.day === 14 && local.hour >= 23) || local.day === 15) {
-    return Math.max(15, Math.min(24, local.day));
-  }
-
   // Excepción puntual: el día 11 se adelanta al 10 de diciembre a las 20:00.
   if (local.day === 10 && local.hour >= 20) return Math.max(10, Math.min(24, local.day + 1));
 
-  // Horarios especiales: días 7, 9 y 12 a las 00:00.
+  // Horarios especiales: días 7, 9, 12 y 15 a las 00:00.
   // El resto de días se desbloquea a las 09:00, hora de Europe/Madrid.
-  const releaseHour = (local.day === 7 || local.day === 9 || local.day === 12) ? 0 : RELEASE_HOUR;
+  const releaseHour = (local.day === 7 || local.day === 9 || local.day === 12 || local.day === 15) ? 0 : RELEASE_HOUR;
   return Math.max(0, Math.min(24, local.day - (local.hour < releaseHour ? 1 : 0)));
 }
 
@@ -3399,7 +3393,7 @@ function updateCountdown() {
   const targetDay = Math.min(24, Math.max(1, available + 1));
   let targetYear = YEAR, targetMonth = 12;
   // Los días 7, 9 y 12 abren a medianoche; el día 11 se adelanta al día 10 a las 20:00; el resto a las 09:00.
-  const targetHour = (targetDay === 7 || targetDay === 9) ? 0 : targetDay === 11 && local.day === 10 ? 20 : targetDay === 12 ? 0 : RELEASE_HOUR;
+  const targetHour = (targetDay === 7 || targetDay === 9 || targetDay === 12 || targetDay === 15) ? 0 : targetDay === 11 && local.day === 10 ? 20 : RELEASE_HOUR;
   const targetMinute = 0;
   const targetDateDay = targetDay;
   const target = madridToUTC(targetYear, targetMonth, targetDateDay, targetHour) + targetMinute * 60 * 1000;
