@@ -1709,6 +1709,12 @@ function unlockedDays(now = new Date()) {
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
 
+  // El día 15 se abre al terminarlo (14 dic, desde las 23:00)
+  // y permanece abierto durante su fecha para revisión personal.
+  if ((local.day === 14 && local.hour >= 23) || local.day === 15) {
+    return Math.max(15, Math.min(24, local.day));
+  }
+
   // Excepción puntual: el día 11 se adelanta al 10 de diciembre a las 20:00.
   if (local.day === 10 && local.hour >= 20) return Math.max(10, Math.min(24, local.day + 1));
 
