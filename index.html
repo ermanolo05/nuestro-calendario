@@ -1486,6 +1486,23 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-progress-track{height:5px;margin:13px 0 20px;border-radius:9px;background:#64564a;overflow:hidden}
 .archive-progress-track i{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#c59b63,#f3d9a8);box-shadow:0 0 12px #efd39a88;transition:width .35s ease}
 .archive-instruction{text-align:center;color:#fff0d6;font-size:17px;margin:0 0 17px}
+.archive-selector-controls{
+  display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 10px;
+}
+.archive-selector-controls span{
+  min-width:220px;color:#d9c7aa;text-align:center;
+  font:700 10px/1.4 Arial,sans-serif;letter-spacing:.08em;
+}
+.archive-nav{
+  display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;
+  border:1px solid #d5b77e;border-radius:50%;
+  background:linear-gradient(145deg,#5d4735,#302622);color:#fff0d6;
+  font:30px/1 Georgia,serif;cursor:pointer;box-shadow:0 4px 12px #0005;
+  transition:transform .18s,background .18s,opacity .18s;
+}
+.archive-nav:hover:not(:disabled){transform:scale(1.08);background:#806044}
+.archive-nav:disabled{opacity:.28;cursor:default}
+.archive-nav:focus-visible,.archive-fragment:focus-visible{outline:3px solid #f6dca3;outline-offset:3px}
 .archive-fragments{
   display:flex;flex-wrap:nowrap;gap:12px;padding:5px 3px 15px;margin:0 -3px 2px;
   overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:3px;
@@ -1503,7 +1520,14 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-fragment .fragment-code{font:700 9px Arial,sans-serif;letter-spacing:.15em;color:#8b6846}
 .archive-fragment strong{font:600 16px/1.4 Georgia,serif}
 .archive-fragment small{font:700 9px Arial,sans-serif;letter-spacing:.14em;color:#876846}
+.archive-action-label{
+  align-self:flex-start;margin-top:3px;padding:7px 10px;border-radius:30px;
+  background:#72563a;color:#fff4dc;font:700 9px Arial,sans-serif;letter-spacing:.09em;
+  box-shadow:0 2px 6px #4c342233;
+}
+.archive-fragment:hover:not(:disabled) .archive-action-label{background:#4f6b4d;color:#fff}
 .archive-fragment:disabled{cursor:default}
+.archive-fragment.archive-found .archive-action-label{background:#486247;color:#f5f8e9;}
 .archive-fragment.archive-found{opacity:.52;border-color:#c1d0ad;background:linear-gradient(145deg,#dce5ce,#b1c2a0)}
 .archive-fragment.archive-wrong{animation:archive-shake .28s ease}
 @keyframes archive-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
@@ -1532,6 +1556,9 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-footer{text-align:center;color:#b29a7a;font:9px Arial,sans-serif;letter-spacing:.2em;margin:24px auto 0}
 .memory-archive-experience [hidden]{display:none!important}
 @media(max-width:620px){
+  .archive-selector-controls{gap:9px;margin-bottom:8px}
+  .archive-selector-controls span{min-width:0;flex:1;font-size:9px}
+  .archive-nav{width:36px;height:36px;flex-basis:36px;font-size:27px}
   .archive-fragments{gap:10px}
   .archive-fragment{flex-basis:82vw;min-height:128px;padding:13px}
   .archive-fragment strong{font-size:14px}
@@ -2424,6 +2451,11 @@ function openDay(day) {
             </div>
             <div class="archive-progress-track"><i id="archive-progress-fill"></i></div>
             <p class="archive-instruction" id="archive-instruction">Selecciona el primer recuerdo de nuestra historia.</p>
+            <div class="archive-selector-controls">
+              <button type="button" class="archive-nav" id="archive-prev" aria-label="Ver recuerdos anteriores" disabled>‹</button>
+              <span id="archive-selector-hint">Desliza las tarjetas o usa las flechas</span>
+              <button type="button" class="archive-nav" id="archive-next" aria-label="Ver más recuerdos">›</button>
+            </div>
             <div class="archive-fragments" id="archive-fragments">
               <button type="button" class="archive-fragment" data-fragment="8">
                 <span class="fragment-code">FRAGMENTO I · VERANO</span>
@@ -3060,6 +3092,10 @@ function initMemoryArchive() {
     { date: "30 AGOSTO 2026", slot: "30 AGO 2026 · ISLA DE TABARCA" }
   ];
   const fragments = Array.from(root.querySelectorAll(".archive-fragment"));
+  const fragmentTrack = root.querySelector("#archive-fragments");
+  const previousButton = root.querySelector("#archive-prev");
+  const nextButton = root.querySelector("#archive-next");
+  const selectorHint = root.querySelector("#archive-selector-hint");
   const slots = Array.from(root.querySelectorAll(".archive-slot"));
   const progress = root.querySelector("#archive-progress");
   const progressFill = root.querySelector("#archive-progress-fill");
@@ -3067,6 +3103,34 @@ function initMemoryArchive() {
   const feedback = root.querySelector("#archive-feedback");
   const expected = memories.map((_, index) => index);
   let step = 0;
+
+  // Flechas visibles para recorrer el carrusel sin tener que descubrir el gesto horizontal.
+  function updateArchiveNavigation() {
+    const maxScroll = Math.max(0, fragmentTrack.scrollWidth - fragmentTrack.clientWidth);
+    previousButton.disabled = fragmentTrack.scrollLeft <= 4;
+    nextButton.disabled = fragmentTrack.scrollLeft >= maxScroll - 4;
+    if (maxScroll <= 4) {
+      selectorHint.textContent = "Toca una tarjeta para colocar el recuerdo";
+    } else {
+      selectorHint.textContent = "Desliza o pulsa las flechas · " + (fragments.length - step) + " recuerdos disponibles";
+    }
+  }
+  previousButton.addEventListener("click", () => {
+    fragmentTrack.scrollBy({left: -Math.max(260, fragmentTrack.clientWidth * 0.78), behavior:"smooth"});
+  });
+  nextButton.addEventListener("click", () => {
+    fragmentTrack.scrollBy({left: Math.max(260, fragmentTrack.clientWidth * 0.78), behavior:"smooth"});
+  });
+  fragmentTrack.addEventListener("scroll", updateArchiveNavigation, {passive:true});
+  window.addEventListener("resize", updateArchiveNavigation);
+  fragments.forEach(button => {
+    const action = document.createElement("span");
+    action.className = "archive-action-label";
+    action.textContent = "TOCAR PARA ELEGIR →";
+    button.appendChild(action);
+    button.setAttribute("aria-label", button.querySelector("strong").textContent + ". Tocar para elegir.");
+  });
+  updateArchiveNavigation();
 
   fragments.forEach(button => {
     button.addEventListener("click", () => {
@@ -3083,12 +3147,17 @@ function initMemoryArchive() {
       button.disabled = true;
       button.classList.add("archive-found");
       button.querySelector(".fragment-code").textContent = "RECUERDO RECUPERADO";
+      button.querySelector(".archive-action-label").textContent = "✓ COLOCADO EN LA LÍNEA DEL TIEMPO";
       const item = memories[chosen];
       slots[step].classList.add("filled");
       slots[step].querySelector("i").textContent = item.slot;
       step += 1;
       progress.textContent = step + " / 9 FRAGMENTOS";
       progressFill.style.width = (step / expected.length * 100) + "%";
+      updateArchiveNavigation();
+      selectorHint.textContent = step === expected.length
+        ? "Todos los recuerdos están colocados"
+        : "¡Bien! Ahora elige el siguiente recuerdo · " + (expected.length - step) + " restantes";
 
       if (step < expected.length) {
         instruction.textContent = "¡Ese ya está en su sitio! Encuentra el siguiente capítulo.";
