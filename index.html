@@ -1572,6 +1572,75 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   .case-evidence{min-height:85px}
 }
 
+
+/* DÍA 15 · experiencia a pantalla completa y composición apaisada */
+.modal:has(.memory-archive-experience){
+  padding:0!important;align-items:stretch!important;justify-content:stretch!important;
+  overflow:hidden!important;background:#05070d!important;
+}
+.modal-card:has(.memory-archive-experience){
+  width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  background:#080b13!important;box-shadow:none!important;
+}
+.modal-card:has(.memory-archive-experience)>.close{
+  z-index:100;position:fixed;right:20px;top:16px;width:44px;height:44px;
+  border-radius:50%;background:#101622dd;color:#fff0d6;border:1px solid #d5b36c;
+  font-size:28px;backdrop-filter:blur(8px);
+}
+.modal-card:has(.memory-archive-experience) .opening-scene,
+.modal-card:has(.memory-archive-experience) .modal-caption{display:none!important}
+.modal-card:has(.memory-archive-experience) .surprise,
+.modal-card:has(.memory-archive-experience) .surprise.visible{
+  display:block!important;flex:1;min-height:0;width:100%;height:100%;
+  opacity:1!important;transform:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;overflow:auto!important;
+}
+.memory-archive-experience{
+  width:100%;min-height:100%;padding:clamp(26px,4vh,52px) clamp(22px,4vw,64px) 26px;
+  display:flex;flex-direction:column;justify-content:center;gap:18px;
+}
+.archive-header{width:100%;max-width:1100px;margin:0 auto 2px}
+.archive-console{width:100%;max-width:1480px;margin:4px auto;padding:clamp(16px,2vw,28px)}
+.archive-reveal{width:min(100%,1000px)}
+.archive-footer{width:100%;}
+@media(min-width:1000px) and (min-height:620px){
+  .memory-archive-experience{
+    display:grid;grid-template-columns:minmax(270px,.72fr) minmax(0,1.8fr);
+    grid-template-rows:1fr auto;align-items:center;align-content:center;
+    gap:22px clamp(28px,4vw,64px);padding:clamp(32px,5vh,64px) clamp(36px,5vw,88px);
+  }
+  .archive-header{grid-column:1;grid-row:1;max-width:540px;margin:0;text-align:left}
+  .archive-header h1{font-size:clamp(38px,3.8vw,62px)}
+  .archive-header p{margin:0;max-width:510px}
+  .archive-console{grid-column:2;grid-row:1;width:100%;max-width:none;margin:0;padding:clamp(18px,2vw,32px)}
+  .archive-fragment{flex-basis:clamp(220px,19vw,285px);min-height:160px}
+  .archive-timeline{margin-top:22px}
+  .archive-slot{flex-basis:clamp(145px,12vw,180px)}
+  .archive-feedback{margin-top:14px}
+  .archive-reveal{grid-column:1/-1;grid-row:2;width:100%;max-width:none;margin:0;padding:22px 30px}
+  .archive-reveal-symbol{margin:8px auto;font-size:44px}
+  .archive-reveal h2{margin:8px 0}
+  .archive-reveal p{margin:7px auto}
+  .archive-reveal .archive-reveal-sign{margin-top:12px}
+  .archive-footer{grid-column:1/-1;grid-row:2;align-self:end;margin-top:8px}
+  .archive-reveal:not([hidden]) + .archive-footer{grid-row:3}
+}
+@media(max-width:999px){
+  .archive-header h1{padding-right:35px}
+  .archive-fragment{flex-basis:min(82vw,310px)}
+}
+@media(max-height:619px) and (orientation:landscape){
+  .memory-archive-experience{padding:14px 22px;gap:9px}
+  .archive-header{margin-bottom:0}
+  .archive-header h1{font-size:clamp(26px,4vw,38px);margin:7px 0}
+  .archive-header p{font-size:12px;line-height:1.45}
+  .archive-console{padding:12px 16px;margin:0}
+  .archive-fragment{min-height:110px}
+  .archive-timeline{margin-top:10px;padding-bottom:5px}
+  .archive-slot{min-height:62px}
+}
 </style>
 </head>
 <body>
