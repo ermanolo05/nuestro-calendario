@@ -1486,8 +1486,19 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-progress-track{height:5px;margin:13px 0 20px;border-radius:9px;background:#64564a;overflow:hidden}
 .archive-progress-track i{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#c59b63,#f3d9a8);box-shadow:0 0 12px #efd39a88;transition:width .35s ease}
 .archive-instruction{text-align:center;color:#fff0d6;font-size:17px;margin:0 0 17px}
-.archive-fragments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
-.archive-fragment{display:flex;min-height:135px;flex-direction:column;justify-content:space-between;gap:12px;padding:17px;text-align:left;border:1px solid #88745d;border-radius:10px;background:linear-gradient(145deg,#f3e5c9,#d4bd97);color:#403126;cursor:pointer;box-shadow:0 7px 15px #0003;transition:transform .2s,border-color .2s,filter .2s}
+.archive-fragments{
+  display:flex;flex-wrap:nowrap;gap:12px;padding:5px 3px 15px;margin:0 -3px 2px;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:3px;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:#b99a70 #3c332c;
+}
+.archive-fragment{
+  display:flex;flex:0 0 clamp(245px,29vw,300px);min-height:148px;flex-direction:column;
+  justify-content:space-between;gap:10px;padding:17px;text-align:left;
+  border:1px solid #88745d;border-radius:10px;background:linear-gradient(145deg,#f3e5c9,#d4bd97);
+  color:#403126;cursor:pointer;box-shadow:0 7px 15px #0003;
+  transition:transform .2s,border-color .2s,filter .2s;scroll-snap-align:start;
+}
 .archive-fragment:hover:not(:disabled){transform:translateY(-3px);border-color:#f1d59d;filter:brightness(1.05)}
 .archive-fragment .fragment-code{font:700 9px Arial,sans-serif;letter-spacing:.15em;color:#8b6846}
 .archive-fragment strong{font:600 16px/1.4 Georgia,serif}
@@ -1496,8 +1507,16 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-fragment.archive-found{opacity:.52;border-color:#c1d0ad;background:linear-gradient(145deg,#dce5ce,#b1c2a0)}
 .archive-fragment.archive-wrong{animation:archive-shake .28s ease}
 @keyframes archive-shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.archive-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:19px 0 8px}
-.archive-slot{min-height:84px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:10px;border:1px dashed #9f8b70;border-radius:8px;background:#17161999}
+.archive-timeline{
+  display:flex;flex-wrap:nowrap;gap:8px;margin:19px -3px 8px;padding:3px 3px 12px;
+  overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:3px;
+  overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:#b99a70 #3c332c;
+}
+.archive-slot{
+  flex:0 0 168px;min-height:84px;display:flex;flex-direction:column;justify-content:space-between;
+  gap:6px;padding:10px;border:1px dashed #9f8b70;border-radius:8px;background:#17161999;scroll-snap-align:start;
+}
 .archive-slot span{color:#d7b984;font:700 10px Arial,sans-serif}
 .archive-slot b{color:#d8cbbc;font:700 8px Arial,sans-serif;letter-spacing:.08em}
 .archive-slot i{font:italic 10px/1.35 Georgia,serif;color:#b29c7c}
@@ -1513,10 +1532,11 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .archive-footer{text-align:center;color:#b29a7a;font:9px Arial,sans-serif;letter-spacing:.2em;margin:24px auto 0}
 .memory-archive-experience [hidden]{display:none!important}
 @media(max-width:620px){
-  .archive-fragments{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .archive-fragment{min-height:108px;padding:13px}
+  .archive-fragments{gap:10px}
+  .archive-fragment{flex-basis:82vw;min-height:128px;padding:13px}
   .archive-fragment strong{font-size:14px}
-  .archive-timeline{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .archive-timeline{gap:7px}
+  .archive-slot{flex-basis:148px}
 }
 @media(max-height:520px) and (orientation:landscape){
   .memory-archive-experience{padding-top:15px}
@@ -2326,7 +2346,7 @@ function openDay(day) {
           <header class="archive-header">
             <div class="archive-overline">DÍA 15 · ARCHIVO PRIVADO · CLASIFICACIÓN 0015</div>
             <h1>Los recuerdos que nos trajeron hasta aquí</h1>
-            <p>Hay nueve fragmentos de nuestra historia fuera de su sitio. Desde nuestros primeros días hasta las escapadas del verano, tendrás que colocarlos en orden para recuperar el archivo.</p>
+            <p>Hay nueve fragmentos de nuestra historia fuera de su sitio. Desliza horizontalmente para recorrerlos y colócalos en orden, desde el primer recuerdo hasta el más reciente.</p>
           </header>
           <section class="archive-console">
             <div class="archive-console-top">
@@ -2398,11 +2418,10 @@ function openDay(day) {
           <section class="archive-reveal" id="archive-reveal" hidden>
             <div class="archive-reveal-seal">ARCHIVO RECUPERADO · 100%</div>
             <div class="archive-reveal-symbol">✦</div>
-            <h2>Hay recuerdos que merecen un lugar especial.</h2>
-            <p>Me acordé de que te habías fijado en esto cuando lo viste en Action, así que he querido guardártelo.</p>
-            <p>Es un kit completo de scrapbooking para que puedas crear, decorar y guardar tus recuerdos a tu manera. Tiene un montón de materiales para montar páginas y darles tu toque.</p>
-            <p>Y ojalá entre todas esas páginas vayamos encontrando sitio para muchas fotos y momentos nuestros que todavía están por llegar.</p>
-            <div class="archive-reveal-sign">UN DETALLE QUE VI… Y QUE ME ACORDÉ DE TI. ♥</div>
+            <h2>Tenía un detalle guardado para ti.</h2>
+            <p>Me acordé de algo en lo que te fijaste cuando lo viste en Action, y no quería dejar pasar la oportunidad de sorprenderte.</p>
+            <p>Así que lo guardé pensando en ti. No voy a darte más pistas por aquí… prefiero ver tu cara cuando te lo entregue. ♥</p>
+            <div class="archive-reveal-sign">UNA PEQUEÑA SORPRESA, ELEGIDA PENSANDO EN TI. ♥</div>
           </section>
           <footer class="archive-footer">FIN DEL ARCHIVO · NUESTRA HISTORIA SIGUE</footer>
         </article>`;
