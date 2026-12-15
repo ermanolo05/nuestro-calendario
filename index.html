@@ -1668,6 +1668,152 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   .archive-timeline{margin-top:10px;padding-bottom:5px}
   .archive-slot{min-height:62px}
 }
+
+/* DÍA 16 · concurso privado de pareja */
+.modal:has(.couple-quiz-experience){
+  padding:0!important;align-items:stretch!important;justify-content:stretch!important;
+  overflow:hidden!important;background:#080812!important;
+}
+.modal-card:has(.couple-quiz-experience){
+  width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  background:#10101c!important;box-shadow:none!important;
+}
+.modal-card:has(.couple-quiz-experience)>.close{
+  z-index:100;position:fixed;right:20px;top:16px;width:44px;height:44px;
+  border-radius:50%;background:#151525dd;color:#fff0df;border:1px solid #d6b77d;
+  font-size:28px;backdrop-filter:blur(8px);
+}
+.modal-card:has(.couple-quiz-experience) .opening-scene,
+.modal-card:has(.couple-quiz-experience) .modal-caption{display:none!important}
+.modal-card:has(.couple-quiz-experience) .surprise,
+.modal-card:has(.couple-quiz-experience) .surprise.visible{
+  display:block!important;flex:1;min-height:0;width:100%;height:100%;
+  opacity:1!important;transform:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;overflow:auto!important;
+}
+.couple-quiz-experience{
+  position:relative;isolation:isolate;width:100%;min-height:100%;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  gap:clamp(12px,2vh,22px);padding:clamp(24px,4vh,48px) clamp(16px,4vw,64px);
+  color:#f8efdf;background:radial-gradient(ellipse at 50% 0%,#45304a 0,#211b32 43%,#10101c 100%);
+}
+.couple-quiz-glow{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 12% 18%,#f0d7a01b 0 2px,transparent 3px),
+    radial-gradient(circle at 88% 27%,#f0d7a01b 0 2px,transparent 3px),
+    radial-gradient(ellipse at 50% 100%,#7e526b33,transparent 56%);
+}
+.couple-quiz-top{
+  width:min(100%,1120px);display:flex;justify-content:space-between;align-items:center;gap:12px;
+  color:#e4c990;font:700 9px Arial,sans-serif;letter-spacing:.18em;
+}
+.couple-quiz-progress{
+  width:min(100%,1120px);height:5px;border-radius:8px;overflow:hidden;background:#5a4b60;
+}
+.couple-quiz-progress i{
+  display:block;width:0;height:100%;border-radius:8px;
+  background:linear-gradient(90deg,#c59a66,#f5dfad);box-shadow:0 0 14px #f4d69b99;
+  transition:width .35s ease;
+}
+.couple-quiz-header{width:min(100%,900px);text-align:center}
+.couple-quiz-overline{color:#e5c58b;font:700 10px Arial,sans-serif;letter-spacing:.23em}
+.couple-quiz-header h1{
+  color:#fff0d6;font-size:clamp(30px,5vw,58px);font-weight:400;line-height:1.08;
+  margin:12px 0;
+}
+.couple-quiz-header p{
+  max-width:720px;margin:0 auto;color:#d9cbd6;font:15px/1.7 Arial,sans-serif;
+}
+.couple-quiz-card{
+  width:min(100%,940px);padding:clamp(20px,3vw,38px);
+  border:1px solid #927a9b;border-radius:18px;
+  background:linear-gradient(145deg,#30273d,#211c30 75%);
+  box-shadow:0 22px 65px #0008,inset 0 0 0 5px #ffffff08;
+}
+.couple-quiz-question-tag{
+  color:#e6c58e;font:700 10px Arial,sans-serif;letter-spacing:.18em;
+}
+.couple-quiz-card h2{
+  color:#fff0d9;font-size:clamp(23px,3vw,37px);font-weight:400;line-height:1.2;
+  max-width:760px;margin:15px auto 8px;text-align:center;
+}
+.couple-quiz-hint{
+  margin:0 auto 22px;color:#c9b8cb;text-align:center;font:13px/1.6 Arial,sans-serif;
+}
+.couple-quiz-options{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;
+}
+.couple-quiz-option{
+  min-height:64px;padding:14px 18px;text-align:left;
+  border:1px solid #776383;border-radius:11px;
+  background:linear-gradient(145deg,#473851,#342b43);color:#f7ecdf;
+  font:15px/1.45 Arial,sans-serif;cursor:pointer;
+  transition:transform .18s,border-color .18s,background .18s;
+}
+.couple-quiz-option:hover:not(:disabled){
+  transform:translateY(-2px);border-color:#e4c68f;background:#55425e;
+}
+.couple-quiz-option:disabled{cursor:default;opacity:.76}
+.couple-quiz-option.is-correct{
+  opacity:1;border-color:#a9d2a4;background:linear-gradient(145deg,#355443,#273e3b);
+  color:#efffe9;box-shadow:0 0 18px #a8d7a322;
+}
+.couple-quiz-option.is-selected-wrong{
+  opacity:1;border-color:#ca8d91;background:linear-gradient(145deg,#684047,#422d3a);
+  color:#fff0ee;
+}
+.couple-quiz-feedback{
+  margin:17px auto 0;padding:16px 18px;border:1px solid #867092;border-radius:10px;
+  background:#181523;color:#f2e6d9;text-align:center;
+}
+.couple-quiz-feedback[hidden],.couple-quiz-result[hidden]{display:none!important}
+.couple-quiz-feedback strong{display:block;color:#f0d397;font:700 13px Arial,sans-serif;letter-spacing:.06em}
+.couple-quiz-feedback p{margin:8px auto 14px;color:#e4d8e6;font:14px/1.65 Arial,sans-serif}
+.couple-quiz-next,.couple-quiz-restart{
+  border:1px solid #f0d59a;border-radius:30px;padding:13px 22px;
+  background:linear-gradient(135deg,#e4c386,#ac8054);color:#271c1b;
+  font:700 11px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;
+  box-shadow:0 6px 16px #0005;
+}
+.couple-quiz-result{
+  width:min(100%,820px);padding:clamp(28px,5vw,54px);
+  border:1px solid #d2b37b;border-radius:18px;
+  background:radial-gradient(ellipse at 50% 0%,#51405a,#2e263c 67%,#211b2c);
+  box-shadow:0 22px 65px #0008;text-align:center;
+}
+.couple-quiz-result-stamp{color:#e8ce9a;font:700 10px Arial,sans-serif;letter-spacing:.2em}
+.couple-quiz-result-score{margin:14px auto;color:#f6dfa9}
+.couple-quiz-result-score strong{font:400 clamp(58px,9vw,92px) Georgia,serif}
+.couple-quiz-result-score span{font:22px Georgia,serif;opacity:.75}
+.couple-quiz-result h2{color:#fff0d6;font-size:clamp(27px,4vw,42px);font-weight:400;margin:10px 0}
+.couple-quiz-result p{max-width:660px;margin:12px auto;color:#e6dce7;font:15px/1.75 Arial,sans-serif}
+.couple-quiz-result .couple-quiz-result-love{color:#f1d8a6;font-style:italic}
+.couple-quiz-restart{margin-top:10px}
+.couple-quiz-footer{color:#9e8ba7;font:9px Arial,sans-serif;letter-spacing:.18em;text-align:center}
+.couple-quiz-experience [hidden]{display:none!important}
+@media(max-width:620px){
+  .couple-quiz-experience{justify-content:flex-start;padding:64px 14px 24px;gap:13px}
+  .couple-quiz-top{font-size:8px;letter-spacing:.1em}
+  .couple-quiz-header h1{font-size:32px}
+  .couple-quiz-header p{font-size:13px}
+  .couple-quiz-card{padding:18px 14px}
+  .couple-quiz-options{grid-template-columns:1fr;gap:8px}
+  .couple-quiz-option{min-height:54px;padding:12px 14px;font-size:14px}
+  .couple-quiz-footer{font-size:8px}
+}
+@media(max-height:700px) and (min-width:621px){
+  .couple-quiz-experience{gap:10px;padding-top:18px;padding-bottom:18px}
+  .couple-quiz-header h1{font-size:clamp(27px,4vw,42px);margin:7px 0}
+  .couple-quiz-header p{font-size:13px}
+  .couple-quiz-card{padding:16px 22px}
+  .couple-quiz-option{min-height:51px;padding:10px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+  .couple-quiz-progress i,.couple-quiz-option{transition:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1824,6 +1970,12 @@ function unlockedDays(now = new Date()) {
   if (local.year > YEAR || (local.year === YEAR && local.month > 12)) return 24;
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
+
+  // Día 16 abierto anticipadamente para revisión: desde el 15 dic a las 22:00
+  // y durante todo el día 16. A partir del 17 se retoma el calendario habitual.
+  if ((local.day === 15 && local.hour >= 22) || local.day === 16) {
+    return Math.max(16, Math.min(24, local.day));
+  }
 
   // Excepción puntual: el día 11 se adelanta al 10 de diciembre a las 20:00.
   if (local.day === 10 && local.hour >= 20) return Math.max(10, Math.min(24, local.day + 1));
@@ -1987,6 +2139,9 @@ function getSurprise(day) {
   }
   if (day === 15) {
     return { title: "El archivo de los recuerdos perdidos", memoryArchive: true };
+  }
+  if (day === 16) {
+    return { title: "¿Cuánto te acuerdas de nosotros?", coupleQuiz: true };
   }
   if (day === 20) {
     return {
@@ -2521,7 +2676,44 @@ function openDay(day) {
           <footer class="archive-footer">FIN DEL ARCHIVO · NUESTRA HISTORIA SIGUE</footer>
         </article>`;
       initMemoryArchive();
-    } else if (content.cinema) {
+    } else if (content.coupleQuiz) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="couple-quiz-experience" id="couple-quiz-experience">
+          <div class="couple-quiz-glow" aria-hidden="true"></div>
+          <div class="couple-quiz-top">
+            <span>HE PREPARADO UNA PRUEBA PARA TI ♥</span>
+            <span id="couple-quiz-counter">01 / 13</span>
+          </div>
+          <div class="couple-quiz-progress"><i id="couple-quiz-progress-fill"></i></div>
+          <header class="couple-quiz-header">
+            <div class="couple-quiz-overline">DÍA 16 · EXAMEN DE PAREJA</div>
+            <h1>¿Cuánto te acuerdas de nosotros?</h1>
+            <p>Irene, a ver qué tal vas de memoria… He mezclado unas cuantas preguntas de nuestras cosas. No vale pedirle ayuda a Oliver, ¿eh? 😂</p>
+          </header>
+          <section class="couple-quiz-card" id="couple-quiz-card">
+            <div class="couple-quiz-question-tag" id="couple-quiz-tag">PREGUNTA 01</div>
+            <h2 id="couple-quiz-question">¿Dónde nos hicimos nuestra primera foto?</h2>
+            <p class="couple-quiz-hint" id="couple-quiz-hint">Venga, esta no puede fallar…</p>
+            <div class="couple-quiz-options" id="couple-quiz-options"></div>
+            <div class="couple-quiz-feedback" id="couple-quiz-feedback" hidden aria-live="polite">
+              <strong id="couple-quiz-feedback-title"></strong>
+              <p id="couple-quiz-feedback-copy"></p>
+              <button type="button" class="couple-quiz-next" id="couple-quiz-next">Siguiente pregunta →</button>
+            </div>
+          </section>
+          <section class="couple-quiz-result" id="couple-quiz-result" hidden>
+            <div class="couple-quiz-result-stamp">PRUEBA TERMINADA · RESULTADO OFICIAL</div>
+            <div class="couple-quiz-result-score"><strong id="couple-quiz-score">0</strong><span> / 13</span></div>
+            <h2 id="couple-quiz-result-title">¡Ya tenemos el resultado!</h2>
+            <p id="couple-quiz-result-copy"></p>
+            <p class="couple-quiz-result-love">La nota me da un poco igual. Mi plan favorito sigue siendo hacer cosas contigo y seguir llenando esto de recuerdos. Te quiero. ♥</p>
+            <button type="button" class="couple-quiz-restart" id="couple-quiz-restart">Volver a jugar</button>
+          </section>
+          <footer class="couple-quiz-footer">Y NO, NO SE ADMITEN RECLAMACIONES. ♥</footer>
+        </article>`;
+      initCoupleQuiz();
+
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
         <article class="cinema-film" id="cinema-film">
@@ -3066,6 +3258,220 @@ function initTimeCapsule() {
       root.querySelector("#timecapsule-finale").scrollIntoView({behavior:"smooth",block:"center"});
     }
   }));
+}
+
+function initCoupleQuiz() {
+  const root = document.getElementById("couple-quiz-experience");
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "true";
+
+  // Preguntas basadas en recuerdos y detalles que Manuel ha compartido.
+  const questions = [
+    {
+      question: "¿Dónde nos hicimos nuestra primera foto juntos?",
+      hint: "Piensa en aquella primera foto que tenemos guardada.",
+      options: ["En Bar El Sancho", "En Altea", "En Terra Natura", "En Madrid"],
+      answer: 0,
+      right: "¡Claro! En Bar El Sancho, el 12 de diciembre de 2025. Nuestra primera foto. ♥",
+      wrong: "Fue en Bar El Sancho, el 12 de diciembre de 2025. Esa foto ya es historia."
+    },
+    {
+      question: "¿Qué día te pregunté si querías ser mi novia?",
+      hint: "Una fecha que tengo bastante bien marcada…",
+      options: ["14 de febrero de 2026", "20 de diciembre de 2025", "12 de diciembre de 2025", "30 de agosto de 2026"],
+      answer: 1,
+      right: "El 20 de diciembre de 2025, en Altea. Ese día empezó oficialmente lo nuestro.",
+      wrong: "Fue el 20 de diciembre de 2025, en Altea. No se me olvida."
+    },
+    {
+      question: "¿Qué llevaba puesto yo cuando te fijaste en mí por primera vez en el trabajo?",
+      hint: "Reconozco que mi estilismo no era precisamente discreto…",
+      options: ["Un traje y una corbata", "Un disfraz de presidiario y un tutú amarillo", "Un pijama de dinosaurios", "La ropa de siempre"],
+      answer: 1,
+      right: "¡El presidiario con tutú amarillo! Difícil pasar desapercibido con semejante conjunto. 😂",
+      wrong: "¡El traje de presidiario y el tutú amarillo! Desde luego, menudo modelito llevaba."
+    },
+    {
+      question: "¿Cómo se llamaba la canción que me escribiste?",
+      hint: "Una canción que tiene un sitio especial en este calendario.",
+      options: ["Nuestro primer viaje", "Mi Mayor Casualidad", "La historia de Altea", "Contigo en cualquier lugar"],
+      answer: 1,
+      right: "Mi Mayor Casualidad. Y encima la escribiste tú. De mis regalos favoritos, sin duda.",
+      wrong: "Se llamaba «Mi Mayor Casualidad». Y sí, la escribiste tú. ♥"
+    },
+    {
+      question: "En nuestro viaje a Madrid, ¿qué hicimos una noche al volver al hotel?",
+      hint: "Un plan casero después de un día de no parar.",
+      options: ["Nos pusimos mascarillas", "Hicimos una tarta", "Nos pusimos a pintar", "Montamos un karaoke"],
+      answer: 0,
+      right: "¡Las mascarillas! Después de todo el día, acabamos así en el hotel. 😂",
+      wrong: "¡Nos pusimos mascarillas! Una de esas escenas de viaje que también se quedan."
+    },
+    {
+      question: "¿Quién es Oliver Manuel?",
+      hint: "Nuestro pequeño compañero de aventuras.",
+      options: ["Un personaje de una película", "El mono de peluche", "Un amigo que nos acompañó a Madrid", "El nombre secreto de nuestro coche"],
+      answer: 1,
+      right: "¡Nuestro mono de peluche! Oliver Manuel ya es parte del equipo.",
+      wrong: "¡Es nuestro mono de peluche! Oliver Manuel, el protagonista del expediente secreto."
+    },
+    {
+      question: "En Ámsterdam, ¿cómo se llamaba el famoso jardín lleno de flores que visitamos?",
+      hint: "Un sitio lleno de color, flores y fotografías.",
+      options: ["El Retiro", "Keukenhof", "La Mola", "Tabarca"],
+      answer: 1,
+      right: "¡Keukenhof! Aquel jardín lleno de flores de nuestro viaje de abril.",
+      wrong: "Era Keukenhof, en los Países Bajos. ¡Menudo jardín!"
+    },
+    {
+      question: "¿Qué encontramos en Zaanse Schans durante aquel viaje?",
+      hint: "Una imagen muy típica de los Países Bajos.",
+      options: ["Molinos de viento", "Un castillo junto al mar", "Una pista de hielo", "Un parque de atracciones"],
+      answer: 0,
+      right: "¡Los molinos de viento! Otro de los recuerdos de aquella escapada.",
+      wrong: "¡Molinos de viento! Zaanse Schans y sus molinos, imposible olvidarlos."
+    },
+    {
+      question: "En mayo nos fuimos hasta Novelda. ¿Qué lugar visitamos?",
+      hint: "Una visita con mucha historia y unas vistas estupendas.",
+      options: ["El Castillo de Santa Bárbara", "El Castillo de la Mola", "El Castillo de Loarre", "El Palacio Real"],
+      answer: 1,
+      right: "¡El Castillo de la Mola! Otro rincón que ya forma parte de lo nuestro.",
+      wrong: "Fue el Castillo de la Mola, en Novelda. ¡Ese era!"
+    },
+    {
+      question: "¿Dónde fuimos en junio para desconectar un poquito?",
+      hint: "Agua calentita y un plan de relax.",
+      options: ["Balneario de Archena", "Oceanogràfic", "La playa de Tabarca", "Keukenhof"],
+      answer: 0,
+      right: "¡Al Balneario de Archena! Un día para relajarnos y disfrutar juntos.",
+      wrong: "Fue el Balneario de Archena. Ese plan de junio nos vino de maravilla."
+    },
+    {
+      question: "¿Qué hicimos el 29 de julio?",
+      hint: "Un día de atracciones en Madrid.",
+      options: ["Fuimos al zoo", "Visitamos el Museo de las Ciencias", "Fuimos al Parque de Atracciones de Madrid", "Nos fuimos a la playa"],
+      answer: 2,
+      right: "¡Parque de Atracciones de Madrid! El 29 de julio, otro día para guardar.",
+      wrong: "¡Fuimos al Parque de Atracciones de Madrid! El 29 de julio."
+    },
+    {
+      question: "¿A qué isla nos escapamos el 30 de agosto?",
+      hint: "Una escapada en el Mediterráneo, muy cerquita de casa.",
+      options: ["Ibiza", "Formentera", "Isla de Tabarca", "Mallorca"],
+      answer: 2,
+      right: "¡Tabarca! El 30 de agosto. Y todavía nos quedan sitios por descubrir.",
+      wrong: "¡A Tabarca! El 30 de agosto. Ese día también se queda con nosotros."
+    },
+    {
+      question: "¿Qué plan te propuse en uno de los sobres y dejamos pendiente de elegir fecha?",
+      hint: "Una experiencia en la que hay que escuchar y tomar decisiones…",
+      options: ["Una sesión de spa", "The Jury Experience", "Un concierto en Madrid", "Una visita guiada al zoo"],
+      answer: 1,
+      right: "¡The Jury Experience! La fecha la elegimos nosotros, que todavía queda pendiente.",
+      wrong: "¡The Jury Experience! Te lo propuse como plan y aún tenemos que elegir fecha."
+    }
+  ];
+
+  const counter = root.querySelector("#couple-quiz-counter");
+  const progress = root.querySelector("#couple-quiz-progress-fill");
+  const tag = root.querySelector("#couple-quiz-tag");
+  const title = root.querySelector("#couple-quiz-question");
+  const hint = root.querySelector("#couple-quiz-hint");
+  const options = root.querySelector("#couple-quiz-options");
+  const feedback = root.querySelector("#couple-quiz-feedback");
+  const feedbackTitle = root.querySelector("#couple-quiz-feedback-title");
+  const feedbackCopy = root.querySelector("#couple-quiz-feedback-copy");
+  const next = root.querySelector("#couple-quiz-next");
+  const card = root.querySelector("#couple-quiz-card");
+  const result = root.querySelector("#couple-quiz-result");
+  const scoreElement = root.querySelector("#couple-quiz-score");
+  const resultTitle = root.querySelector("#couple-quiz-result-title");
+  const resultCopy = root.querySelector("#couple-quiz-result-copy");
+  const restart = root.querySelector("#couple-quiz-restart");
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  function renderQuestion() {
+    const item = questions[current];
+    answered = false;
+    counter.textContent = String(current + 1).padStart(2, "0") + " / " + questions.length;
+    progress.style.width = (current / questions.length * 100) + "%";
+    tag.textContent = "PREGUNTA " + String(current + 1).padStart(2, "0");
+    title.textContent = item.question;
+    hint.textContent = item.hint;
+    feedback.hidden = true;
+    feedback.classList.remove("is-right", "is-wrong");
+    next.textContent = current === questions.length - 1 ? "Ver mi resultado ♥" : "Siguiente pregunta →";
+    options.replaceChildren();
+    item.options.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "couple-quiz-option";
+      button.textContent = option;
+      button.addEventListener("click", () => {
+        if (answered) return;
+        answered = true;
+        const correct = index === item.answer;
+        if (correct) score += 1;
+        Array.from(options.children).forEach((choice, choiceIndex) => {
+          choice.disabled = true;
+          if (choiceIndex === item.answer) choice.classList.add("is-correct");
+          else if (choiceIndex === index) choice.classList.add("is-selected-wrong");
+        });
+        feedback.hidden = false;
+        feedback.classList.add(correct ? "is-right" : "is-wrong");
+        feedbackTitle.textContent = correct ? "¡Esa es! ♥" : "¡Casi! 😂";
+        feedbackCopy.textContent = correct ? item.right : item.wrong;
+        progress.style.width = ((current + 1) / questions.length * 100) + "%";
+      });
+      options.appendChild(button);
+    });
+  }
+
+  function showResult() {
+    card.hidden = true;
+    result.hidden = false;
+    scoreElement.textContent = String(score);
+    if (score >= 12) {
+      resultTitle.textContent = "Vale, vale… ¡te lo sabes todo!";
+      resultCopy.textContent = "Veo que has estado muy atenta a nuestras aventuras. Así da gusto, Irene. Aunque pienso seguir creando recuerdos contigo para ponerte más preguntas. 😂";
+    } else if (score >= 9) {
+      resultTitle.textContent = "¡Muy bien, señora memoria!";
+      resultCopy.textContent = "Alguna se te ha escapado, pero se nota que te acuerdas de un montón de nuestras cosas. Me gusta que tengamos tantas historias que recordar.";
+    } else if (score >= 6) {
+      resultTitle.textContent = "Aprobada con encanto";
+      resultCopy.textContent = "No está nada mal, pero alguna que otra escapadita habrá que repetirla para refrescar la memoria. Yo encantado, la verdad.";
+    } else {
+      resultTitle.textContent = "Tenemos que repetir más planes";
+      resultCopy.textContent = "Menos mal que yo me acuerdo de todo… Bueno, tocará seguir haciendo cosas juntos para llenar la memoria de más historias. ♥";
+    }
+    progress.style.width = "100%";
+    counter.textContent = questions.length + " / " + questions.length;
+  }
+
+  next.addEventListener("click", () => {
+    if (!answered) return;
+    if (current < questions.length - 1) {
+      current += 1;
+      renderQuestion();
+      root.querySelector(".couple-quiz-card").scrollIntoView({behavior:"smooth",block:"center"});
+    } else {
+      showResult();
+      result.scrollIntoView({behavior:"smooth",block:"center"});
+    }
+  });
+
+  restart.addEventListener("click", () => {
+    current = 0;
+    score = 0;
+    result.hidden = true;
+    card.hidden = false;
+    renderQuestion();
+  });
+
+  renderQuestion();
 }
 
 function initMemoryArchive() {
