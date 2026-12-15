@@ -1825,6 +1825,11 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .d16-victory h2{margin:15px 0;color:#fbefda;font:400 clamp(30px,4.5vw,46px) Georgia,serif}
 .d16-victory p{max-width:650px;margin:12px auto;color:#c6d0d0;font:14px/1.8 Arial,sans-serif}
 .d16-victory .love{color:#ebd1a4;font-style:italic}
+.d16-victory .d16-victory-sign{
+  max-width:650px;margin:22px auto 0;padding-top:17px;
+  border-top:1px solid #d5b07855;color:#f0d39e;
+  font:italic 14px/1.7 Georgia,serif;letter-spacing:.04em;
+}
 .d16-bottomline{justify-content:center;color:#83969e;font-size:8px}
 .day16-game-experience [hidden]{display:none!important}
 @media(max-width:850px){
@@ -1853,36 +1858,6 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 }
 @media(prefers-reduced-motion:reduce){.d16-progress-track i{transition:none!important}}
 
-
-/* Cierre emocional del primer año */
-.closing-letter{
-  position:relative;width:min(100%,820px);margin:48px auto 8px;
-  padding:clamp(25px,5vw,48px) clamp(20px,5vw,54px);overflow:hidden;
-  text-align:center;color:#4a3022;
-  background:linear-gradient(145deg,#fff8e9 0%,#f2e3c9 100%);
-  border:1px solid #d5bd94;border-radius:5px;box-shadow:0 12px 32px #0005;
-}
-.closing-letter:before{
-  content:"";position:absolute;inset:10px;border:1px solid #d9c5a2;pointer-events:none;
-}
-.closing-ornament{position:relative;color:#a4774d;font-size:10px;letter-spacing:3px;margin:0 0 16px}
-.closing-letter h2{
-  position:relative;color:#74472e;font-size:clamp(25px,4.5vw,34px);font-weight:normal;
-  font-style:italic;line-height:1.2;margin:0 0 24px;
-}
-.closing-copy{
-  position:relative;max-width:680px;margin:0 auto;text-align:left;
-  font-size:clamp(15px,2.1vw,17px);line-height:1.85;color:#4a3022;
-}
-.closing-copy p{margin:0 0 16px;color:inherit;line-height:inherit}
-.closing-sign{position:relative;margin:25px auto 0;color:#815638;font-size:16px;line-height:1.8;font-style:italic}
-.closing-sign strong{display:inline-block;margin-top:3px;font-size:19px;font-weight:normal;color:#74472e}
-.closing-seal{position:relative;margin-top:22px;color:#a4774d;font-size:10px;letter-spacing:3px}
-@media(max-width:520px){
-  .closing-letter{margin-top:34px;padding:27px 22px}
-  .closing-copy{font-size:14px;line-height:1.78}
-  .closing-sign{font-size:15px}
-}
 
 </style>
 </head>
@@ -1938,23 +1913,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
     <div class="calendar" id="calendar"></div>
   </section>
 
-  <section class="closing-letter" aria-label="Un mensaje para ti">
-    <div class="closing-ornament">✦ UNA ÚLTIMA COSA QUE QUIERO DECIRTE ✦</div>
-    <h2>Lo mejor de este año ha sido vivirlo contigo</h2>
-    <div class="closing-copy">
-      <p>He preparado estas 24 casitas porque no quería que nuestro primer aniversario fuera solo una fecha marcada en el calendario o un regalo más. Quería que pudiéramos volver a recorrer, poquito a poco, algunos de los momentos que nos han traído hasta aquí. Cada sorpresa guarda algo de nosotros, y eso es lo que hace que este calendario sea tan especial para mí.</p>
-      <p>Me acuerdo de aquel 12 de diciembre de 2025, cuando hicimos nuestra primera foto juntos, y de unos días después, en Altea, cuando te pedí que fueras mi novia. Me gusta pensar que ahí empezó esta historia que, sin darnos cuenta, hemos ido llenando de recuerdos.</p>
-      <p>Después llegaron Madrid, Ámsterdam, La Mola, Archena, el Parque de Atracciones, Tabarca… y todos esos pequeños momentos que no necesitan salir en ninguna foto para quedarse conmigo. Porque cuando pienso en esos lugares no recuerdo solamente dónde estuvimos: recuerdo las risas, las tonterías, las miradas, las aventuras y, sobre todo, que estaba compartiéndolo contigo.</p>
-      <p>También hemos tenido días más fáciles y otros que nos han costado un poquito más. No hace falta que todo sea perfecto para que merezca la pena. Me quedo con lo que vamos aprendiendo, con las veces que encontramos la manera de entendernos y con las ganas de seguir cuidando esto tan bonito que tenemos. Para mí, querer también es seguir eligiéndonos en los días especiales y en los días de siempre.</p>
-      <p>Ojalá nos queden muchísimas escapadas, conciertos, paseos, sobremesas, planes improvisados y otros que llevemos tiempo esperando. Ojalá dentro de muchos años volvamos a mirar estas fotos y nos salga una sonrisa al recordar todo lo que hemos vivido… y todo lo que todavía nos quedaba por vivir.</p>
-      <p>No sé exactamente qué nos traerá el futuro, pero sí sé que me hace muchísima ilusión imaginarlo contigo. Gracias por este primer año, por formar parte de mi vida y por tantos momentos que quizá parecen pequeños, pero que para mí significan muchísimo.</p>
-      <p>Y cuando tengas un día malo o necesites recordar lo importante que eres para mí, vuelve a este calendario. Detrás de cada casita hay alguien que la preparó pensando en ti, con una sonrisa y con todo el cariño del mundo.</p>
-    </div>
-    <div class="closing-sign">Feliz primer aniversario, mi amor.<br><strong>Por este primer año y por todos los que nos quedan. Te quiero muchísimo. ♥</strong></div>
-    <div class="closing-seal">20 · 12 · 2026</div>
-  </section>
-
-  <footer class="footer">POR ESTE PRIMER AÑO Y POR TODOS LOS QUE NOS QUEDAN <span class="heart">♥</span></footer>
+  <footer class="footer">HECHO CON TODO MI CARIÑO <span class="heart">♥</span> PARA NOSOTROS</footer>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="surprise-title">
@@ -2793,8 +2752,8 @@ function openDay(day) {
           "<div class=\"d16-game-controls\"><div class=\"d16-controls-hint\">Muévete con las flechas, WASD o los controles de abajo. Cada toque avanza una casilla.</div><div class=\"d16-dpad\" aria-label=\"Controles de movimiento\"><button type=\"button\" class=\"up\" data-dir=\"up\" aria-label=\"Arriba\">↑</button><button type=\"button\" class=\"left\" data-dir=\"left\" aria-label=\"Izquierda\">←</button><button type=\"button\" class=\"down\" data-dir=\"down\" aria-label=\"Abajo\">↓</button><button type=\"button\" class=\"right\" data-dir=\"right\" aria-label=\"Derecha\">→</button></div></div>",
           "</section>",
           "</div>",
-          "<section class=\"d16-victory\" id=\"d16-victory\" hidden><div class=\"d16-victory-mark\">EXPEDIENTE 0016 · COMPLETADO</div><h2>¡Has encontrado las cuatro llaves! ♥</h2><p>Has cruzado los cuatro mundos, recogido cada pista y resuelto los acertijos. No era cuestión de suerte: había que observar, pensar y no rendirse.</p><p class=\"love\">Y mira que me gusta hacer planes contigo, pero lo que más ilusión me hace es que todavía nos quedan muchísimas aventuras por jugar. Te quiero. ♥</p><button class=\"d16-replay\" id=\"d16-replay\" type=\"button\">VOLVER A JUGAR</button></section>",
-          "<footer class=\"d16-bottomline\">UNA AVENTURA HECHA PARA TI · FIN DEL EXPEDIENTE</footer>",
+          "<section class=\"d16-victory\" id=\"d16-victory\" hidden><div class=\"d16-victory-mark\">EXPEDIENTE 0016 · COMPLETADO</div><h2>¡Has encontrado las cuatro llaves! ♥</h2><p>Has cruzado los cuatro mundos, has encontrado cada pista y has conseguido las cuatro llaves. Pero la aventura que de verdad quiero celebrar no es la de este juego: es la que empezó aquel 20 de diciembre y que, desde entonces, seguimos construyendo juntos.</p><p>En este primer año hemos llenado nuestra historia de lugares y recuerdos: Madrid, Ámsterdam, La Mola, Archena, el Parque de Atracciones, Tabarca… y también de muchísimos momentos que quizá no salen en las fotos, pero que guardo igual de cerca. Porque lo más bonito de cada sitio no fue solo conocerlo, sino compartirlo contigo.</p><p class=\"love\">No espero que todos los días sean perfectos. Quiero seguir disfrutando contigo de los días buenos, aprender de los complicados, reírnos por cualquier tontería, abrazarnos fuerte y convertir también los días normales en recuerdos bonitos.</p><p>Gracias por este primer año, por cada aventura, por cada gesto y por formar parte de mi vida. Ojalá nos queden muchísimos mundos por descubrir, viajes por improvisar, conciertos por cantar y miles de momentos que todavía no sabemos que serán especiales.</p><p class=\"love\">Y cuando se acaben las cuatro llaves, los mapas y los acertijos, que no se te olvide que mi aventura favorita sigue siendo caminar a tu lado. Te quiero muchísimo, mi amor. ♥</p><div class=\"d16-victory-sign\">Feliz primer aniversario · 20.12.2026</div><button class=\"d16-replay\" id=\"d16-replay\" type=\"button\">VOLVER A JUGAR</button></section>",
+          "<footer class=\"d16-bottomline\">FIN DEL EXPEDIENTE · NUESTRA HISTORIA CONTINÚA ♥</footer>",
           "</article>"
       ].join("");
       initRiddleRoom();
