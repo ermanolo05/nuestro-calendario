@@ -1668,6 +1668,163 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   .archive-timeline{margin-top:10px;padding-bottom:5px}
   .archive-slot{min-height:62px}
 }
+
+/* DÍA 16 · sala de escape de recuerdos */
+.modal:has(.riddle-room-experience){
+  padding:0!important;align-items:stretch!important;justify-content:stretch!important;
+  overflow:hidden!important;background:#090b10!important;
+}
+.modal-card:has(.riddle-room-experience){
+  width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  background:#10141b!important;box-shadow:none!important;
+}
+.modal-card:has(.riddle-room-experience)>.close{
+  z-index:100;position:fixed;right:18px;top:14px;width:44px;height:44px;
+  border-radius:50%;background:#111923e8;color:#f4e5c4;border:1px solid #b68b55;
+  font-size:28px;backdrop-filter:blur(8px);
+}
+.modal-card:has(.riddle-room-experience) .opening-scene,
+.modal-card:has(.riddle-room-experience) .modal-caption{display:none!important}
+.modal-card:has(.riddle-room-experience) .surprise,
+.modal-card:has(.riddle-room-experience) .surprise.visible{
+  display:block!important;flex:1;min-height:0;width:100%;height:100%;
+  opacity:1!important;transform:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;overflow:auto!important;
+}
+.riddle-room-experience{
+  --rr-paper:#eee5d2;--rr-muted:#b8b2a7;--rr-gold:#d3a66a;--rr-ink:#202832;
+  position:relative;isolation:isolate;width:100%;min-height:100%;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(14px,2.4vh,24px);padding:clamp(24px,4vh,48px) clamp(16px,4vw,60px);
+  color:var(--rr-paper);
+  background:
+    radial-gradient(ellipse at 14% 12%,#9c70401c,transparent 34%),
+    radial-gradient(ellipse at 90% 86%,#54718a20,transparent 36%),
+    linear-gradient(145deg,#111923,#1a2028 55%,#11161d);
+}
+.riddle-room-experience:before{
+  content:"";position:absolute;inset:12px;border:1px solid #c59b6338;
+  pointer-events:none;z-index:-1;
+}
+.rr-topline,.rr-bottomline{
+  width:min(100%,1050px);display:flex;justify-content:space-between;align-items:center;gap:12px;
+  color:#c7a574;font:700 9px Arial,sans-serif;letter-spacing:.2em;
+}
+.rr-topline span:last-child{color:#8f9aa4}
+.rr-heading{width:min(100%,820px);text-align:center}
+.rr-heading .rr-stamp{
+  display:inline-block;padding:7px 12px;border:1px solid #ae8755;border-radius:3px;
+  color:#ddbd8d;font:700 9px Arial,sans-serif;letter-spacing:.22em;
+}
+.rr-heading h1{
+  margin:14px 0 8px;color:#f4ead7;font:400 clamp(32px,5vw,58px)/1.05 Georgia,serif;
+}
+.rr-heading p{max-width:680px;margin:0 auto;color:#bfc1bf;font:14px/1.65 Arial,sans-serif}
+.rr-case{
+  width:min(100%,860px);padding:clamp(20px,3vw,34px);
+  border:1px solid #b68b554d;border-radius:5px;
+  background:linear-gradient(145deg,#eee5d2,#dfd2b9);
+  color:var(--rr-ink);box-shadow:0 24px 70px #0007, inset 0 0 0 5px #fff5;
+  position:relative;
+}
+.rr-case:before{
+  content:"";position:absolute;inset:9px;border:1px solid #7d684b27;pointer-events:none;
+}
+.rr-case-inner{position:relative;z-index:1}
+.rr-case-meta{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+  color:#806441;font:700 9px Arial,sans-serif;letter-spacing:.18em;
+}
+.rr-case h2{margin:15px 0 9px;color:#26313b;font:400 clamp(25px,3.4vw,39px)/1.12 Georgia,serif}
+.rr-case-copy{margin:0;color:#46515a;font:14px/1.75 Arial,sans-serif}
+.rr-clue-strip{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0;
+}
+.rr-clue{
+  flex:1 1 170px;padding:12px 14px;border:1px solid #8e795b5c;
+  background:#f7f0e2;color:#34404a;text-align:center;border-radius:3px;
+  font:700 11px/1.5 Arial,sans-serif;
+}
+.rr-clue small{display:block;color:#98764c;font:700 8px Arial,sans-serif;letter-spacing:.15em;margin-bottom:5px}
+.rr-riddle-block{
+  margin-top:20px;padding:17px;border-left:3px solid #b68b55;background:#d5c7ad66;
+}
+.rr-riddle-block label{display:block;color:#27323b;font:700 12px/1.5 Arial,sans-serif;margin-bottom:9px}
+.rr-input-row{display:flex;gap:9px;align-items:stretch}
+.rr-input{
+  min-width:0;flex:1;padding:13px 15px;border:1px solid #9a8b74;border-radius:3px;
+  background:#fffaf0;color:#202a33;font:700 16px Arial,sans-serif;letter-spacing:.12em;
+  outline:none;
+}
+.rr-input:focus{border-color:#9c703d;box-shadow:0 0 0 3px #b68b5530}
+.rr-submit,.rr-next,.rr-restart,.rr-hint-button{
+  border:1px solid #8e693e;border-radius:3px;padding:12px 16px;
+  background:linear-gradient(145deg,#3a4b57,#263640);color:#f5ead7;
+  font:700 10px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;
+}
+.rr-submit:hover,.rr-next:hover,.rr-restart:hover{filter:brightness(1.15)}
+.rr-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.rr-hint-button{
+  padding:9px 12px;background:transparent;color:#705b40;border-color:#a88b62;
+}
+.rr-hint{min-height:20px;margin:9px 0 0;color:#70583b;font:12px/1.6 Arial,sans-serif}
+.rr-feedback{
+  min-height:24px;margin:13px 0 0;padding:10px 12px;
+  border:1px solid #9b896d66;background:#f7efdf;color:#49545a;
+  font:12px/1.6 Arial,sans-serif;
+}
+.rr-feedback.good{border-color:#64856c;background:#e6eee2;color:#31533a}
+.rr-feedback.bad{border-color:#b47c68;background:#f4e4dc;color:#793f34}
+.rr-progress-wrap{width:min(100%,860px)}
+.rr-progress-top{display:flex;justify-content:space-between;gap:10px;color:#b6a58d;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.rr-progress{height:4px;margin-top:9px;background:#ffffff20;overflow:hidden}
+.rr-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7447,#e0bd85);transition:width .35s ease}
+.rr-next{display:none;margin:14px 0 0;background:linear-gradient(145deg,#9c7549,#765334);color:#fff7e8}
+.rr-next.show{display:inline-block}
+.rr-final{
+  width:min(100%,800px);padding:clamp(26px,5vw,52px);border:1px solid #ba925e;
+  background:linear-gradient(145deg,#202c35,#131c24);text-align:center;
+  box-shadow:0 22px 65px #0008;
+}
+.rr-final[hidden]{display:none!important}
+.rr-final-mark{color:#dbb77e;font:700 9px Arial,sans-serif;letter-spacing:.22em}
+.rr-final h2{margin:16px 0;color:#f2e6d1;font:400 clamp(28px,4vw,44px) Georgia,serif}
+.rr-final p{max-width:630px;margin:12px auto;color:#c8c9c4;font:14px/1.8 Arial,sans-serif}
+.rr-final .rr-love{color:#e2c99e;font-style:italic}
+.rr-final .rr-replay{margin-top:12px}
+.rr-bottomline{color:#7f8a91;font-size:8px;justify-content:center}
+.riddle-room-experience [hidden]{display:none!important}
+@media(max-width:620px){
+  .riddle-room-experience{justify-content:flex-start;padding:64px 14px 24px;gap:15px}
+  .riddle-room-experience:before{inset:7px}
+  .rr-topline{font-size:8px;letter-spacing:.1em}
+  .rr-heading h1{font-size:34px}
+  .rr-heading p{font-size:12px}
+  .rr-case{padding:18px 14px}
+  .rr-case-meta{font-size:8px;letter-spacing:.1em}
+  .rr-case h2{font-size:28px}
+  .rr-case-copy{font-size:13px}
+  .rr-clue-strip{gap:7px}
+  .rr-clue{flex-basis:125px;padding:10px 8px;font-size:10px}
+  .rr-input-row{flex-direction:column}
+  .rr-submit{min-height:44px}
+  .rr-tools{align-items:flex-start}
+  .rr-final{padding:30px 19px}
+}
+@media(max-height:700px) and (min-width:621px){
+  .riddle-room-experience{gap:10px;padding-top:16px;padding-bottom:16px}
+  .rr-heading h1{font-size:clamp(28px,4vw,42px);margin:7px 0}
+  .rr-heading p{font-size:12px}
+  .rr-case{padding:17px 24px}
+  .rr-case h2{margin:9px 0 6px;font-size:28px}
+  .rr-clue-strip{margin:10px 0;gap:7px}
+  .rr-clue{padding:8px 10px}
+  .rr-riddle-block{margin-top:10px;padding:12px}
+}
+@media(prefers-reduced-motion:reduce){.rr-progress i{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -1824,6 +1981,11 @@ function unlockedDays(now = new Date()) {
   if (local.year > YEAR || (local.year === YEAR && local.month > 12)) return 24;
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
+
+  // Día 16 abierto para revisión desde las 22:00 del 15 de diciembre y durante el día 16.
+  if ((local.day === 15 && local.hour >= 22) || local.day === 16) {
+    return Math.max(16, Math.min(24, local.day));
+  }
 
   // Excepción puntual: el día 11 se adelanta al 10 de diciembre a las 20:00.
   if (local.day === 10 && local.hour >= 20) return Math.max(10, Math.min(24, local.day + 1));
@@ -1988,6 +2150,9 @@ function getSurprise(day) {
   if (day === 15) {
     return { title: "El archivo de los recuerdos perdidos", memoryArchive: true };
   }
+  if (day === 16) {
+    return { title: "La sala de los recuerdos", riddleRoom: true };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -2006,7 +2171,7 @@ function createCalendar() {
   const available = unlockedDays();
 
   for (let day = 1; day <= 24; day++) {
-    const isOpen = day <= available; // Desbloqueo automático diario a las 09:00 (sin excepciones de vista previa)
+    const isOpen = day <= available; // Acceso según la fecha y las excepciones configuradas en unlockedDays().
     const button = document.createElement("button");
     button.type = "button";
     button.className = "day" + (day === 20 ? " special" : "");
@@ -2521,6 +2686,34 @@ function openDay(day) {
           <footer class="archive-footer">FIN DEL ARCHIVO · NUESTRA HISTORIA SIGUE</footer>
         </article>`;
       initMemoryArchive();
+    } else if (content.riddleRoom) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="riddle-room-experience" id="riddle-room-experience">
+          <div class="rr-topline"><span>ARCHIVO PRIVADO · CASO 0016</span><span>ACCESO RESTRINGIDO</span></div>
+          <header class="rr-heading">
+            <div class="rr-stamp">CUATRO CERRADURAS · UNA HISTORIA</div>
+            <h1>La sala de los recuerdos</h1>
+            <p>Irene, alguien ha bloqueado una pequeña caja con pistas de nuestra historia. No basta con acordarse: hay que observar, descifrar, ordenar y conectar las piezas. Coge papel si te hace falta. ♥</p>
+          </header>
+          <div class="rr-progress-wrap">
+            <div class="rr-progress-top"><span id="rr-progress-label">CERRADURA 01 / 04</span><span id="rr-progress-state">EXPEDIENTE ABIERTO</span></div>
+            <div class="rr-progress"><i id="rr-progress-fill"></i></div>
+          </div>
+          <section class="rr-case" id="rr-case" aria-live="polite">
+            <div class="rr-case-inner" id="rr-stage"></div>
+          </section>
+          <section class="rr-final" id="rr-final" hidden>
+            <div class="rr-final-mark">EXPEDIENTE 0016 · DESCLASIFICADO</div>
+            <h2>Has abierto la caja. ♥</h2>
+            <p>Tenías que pensar, relacionar fechas, descifrar un mensaje y ordenar nuestros recuerdos. Y lo has conseguido.</p>
+            <p>Al final, todas las pistas llevaban al mismo sitio: a nosotros. Me encanta que tengamos una historia que merece la pena recordar con tanto detalle, pero me gusta todavía más pensar en todo lo que aún nos queda por vivir.</p>
+            <p class="rr-love">No quiero que nos quedemos solo con lo que ya hemos vivido. Quiero seguir acumulando recuerdos contigo. Te quiero. ♥</p>
+            <button type="button" class="rr-restart rr-replay" id="rr-restart">VOLVER A RESOLVER</button>
+          </section>
+          <footer class="rr-bottomline">OBSERVA LOS DETALLES · NINGUNA PISTA ESTÁ DE ADORNO</footer>
+        </article>`;
+      initRiddleRoom();
     } else if (content.cinema) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = `
@@ -3385,6 +3578,209 @@ function closeModal() {
 document.getElementById("close").addEventListener("click", closeModal);
 modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
+
+
+function initRiddleRoom() {
+  const root = document.getElementById("riddle-room-experience");
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = "true";
+
+  const stageEl = root.querySelector("#rr-stage");
+  const progressLabel = root.querySelector("#rr-progress-label");
+  const progressState = root.querySelector("#rr-progress-state");
+  const progressFill = root.querySelector("#rr-progress-fill");
+  const casePanel = root.querySelector("#rr-case");
+  const finalPanel = root.querySelector("#rr-final");
+  const hints = [
+    [
+      "No cuentes el día 12 como un día transcurrido: busca la diferencia entre los números de día.",
+      "Las dos fechas pertenecen a diciembre de 2025. Resta 12 a 20.",
+      "La distancia es de ocho días. Escribe 8 o 08."
+    ],
+    [
+      "El mensaje usa un desplazamiento César: cada letra del texto cifrado está tres puestos DESPUÉS de la letra original.",
+      "Para descifrarlo, retrocede tres letras. Por ejemplo, D se convierte en A y O se convierte en L.",
+      "El primer código se lee D-O-W-H-D. Retrocede cada letra tres posiciones."
+    ],
+    [
+      "Empieza colocando los dos extremos: La Mola ocupa el primer mes y Tabarca el último.",
+      "Archena va justo después de La Mola. El Parque de Atracciones queda entre Archena y Tabarca.",
+      "El orden cronológico es La Mola (mayo), Archena (junio), Parque (julio), Tabarca (agosto). Pero introduce los meses en el orden que aparece en la pregunta."
+    ],
+    [
+      "La clave tiene seis cifras y se construye con tres bloques de dos cifras.",
+      "Primer bloque: días entre la foto y Altea. Segundo: día de la fecha de Altea. Tercero: mes de ambas fechas.",
+      "Une 08 + 20 + 12, sin espacios."
+    ]
+  ];
+  const stages = [
+    {
+      tag: "CERRADURA 01 · EL INTERVALO",
+      title: "Ocho días que parecen poca cosa",
+      copy: "La primera foto juntos está fechada el 12 de diciembre de 2025. El día que te pedí que fueras mi novia fue el 20 de diciembre de 2025, en Altea. La primera cerradura no quiere ninguna de las dos fechas: quiere el tiempo que pasó entre ellas.",
+      clues: [
+        ["PRIMERA FOTO", "12 · 12 · 2025"],
+        ["ALTEA", "20 · 12 · 2025"]
+      ],
+      question: "¿Cuántos días completos transcurrieron entre una fecha y la otra? No cuentes el día inicial.",
+      placeholder: "INTRODUCE EL NÚMERO",
+      answer: ["8","08"],
+      good: "Correcto. Ocho días entre una primera foto y una fecha que lo cambió todo. Una cerradura menos."
+    },
+    {
+      tag: "CERRADURA 02 · EL MENSAJE CIFRADO",
+      title: "El lugar está escrito delante de tus narices",
+      copy: "Alguien ha desplazado cada letra tres posiciones hacia delante en el alfabeto. Para leer el mensaje original tendrás que recorrer el camino inverso. Descifra los códigos y encuentra el lugar donde ocurrió la pregunta del 20 de diciembre.",
+      clues: [
+        ["CÓDIGO A", "DOWHD"],
+        ["CÓDIGO B", "NHXNHQKRI"],
+        ["CÓDIGO C", "CDQVHH VFKDQV"]
+      ],
+      question: "¿Qué lugar debes escribir para abrir esta cerradura? Escribe solo el nombre del sitio.",
+      placeholder: "NOMBRE DEL LUGAR",
+      answer: ["ALTEA"],
+      good: "Eso es: ALTEA. Has descifrado el mensaje y encontrado el lugar de aquella pregunta. Seguimos."
+    },
+    {
+      tag: "CERRADURA 03 · DEDUCCIÓN CRONOLÓGICA",
+      title: "Cuatro meses, cuatro recuerdos",
+      copy: "Hay cuatro recuerdos archivados entre mayo y agosto de 2026. Cada uno ocupa un mes distinto. No hay fechas repetidas ni meses vacíos.",
+      clues: [
+        ["RECUERDO A", "CASTILLO DE LA MOLA · NOVELDA"],
+        ["RECUERDO B", "ISLA DE TABARCA"],
+        ["RECUERDO C", "PARQUE DE ATRACCIONES · MADRID"],
+        ["RECUERDO D", "BALNEARIO DE ARCHENA"]
+      ],
+      extra: "PISTAS: La Mola fue el primero. Tabarca fue el último. Archena ocurrió justo después de La Mola. El Parque de Atracciones quedó entre Archena y Tabarca.",
+      question: "Escribe el número del mes de A, B, C y D, en ese orden y sin separarlos. Usa 5 para mayo, 6 para junio, 7 para julio y 8 para agosto.",
+      placeholder: "CUATRO DÍGITOS",
+      answer: ["5876"],
+      good: "Deducción correcta: 5-8-7-6. La Mola en mayo, Tabarca en agosto, el Parque en julio y Archena en junio. Has seguido todas las pistas."
+    },
+    {
+      tag: "CERRADURA 04 · EL CÓDIGO FINAL",
+      title: "Ahora une todas las piezas",
+      copy: "La última cerradura no añade ningún dato nuevo. Solo comprueba si has sabido guardar los resultados importantes del expediente.",
+      clues: [
+        ["BLOQUE 1", "Días transcurridos entre las dos fechas"],
+        ["BLOQUE 2", "Día en que te pedí que fueras mi novia"],
+        ["BLOQUE 3", "Mes en el que ocurrieron las dos fechas"]
+      ],
+      extra: "Cada bloque debe tener dos cifras. Colócalos en el orden indicado, sin guiones ni espacios.",
+      question: "¿Cuál es el código de seis cifras?",
+      placeholder: "· · · · · ·",
+      answer: ["082012"],
+      good: "Cerradura final abierta. Has conectado las fechas y encontrado la combinación completa."
+    }
+  ];
+
+  let current = 0;
+  let hintLevel = 0;
+  let solved = false;
+
+  const normalize = value => String(value || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+  function setProgress() {
+    progressLabel.textContent = current < 4
+      ? "CERRADURA " + String(current + 1).padStart(2,"0") + " / 04"
+      : "EXPEDIENTE COMPLETADO";
+    progressState.textContent = current < 4 ? "4 PRUEBAS ENCADENADAS" : "ACCESO CONCEDIDO";
+    progressFill.style.width = (current / 4 * 100) + "%";
+  }
+
+  function renderStage() {
+    solved = false;
+    hintLevel = 0;
+    const s = stages[current];
+    setProgress();
+    const clueMarkup = s.clues.map((clue,index) =>
+      '<div class="rr-clue"><small>' + clue[0] + '</small>' + clue[1] + '</div>'
+    ).join("");
+    stageEl.innerHTML = `
+      <div class="rr-case-meta"><span>${s.tag}</span><span>ACCESO ${String(current+1).padStart(2,"0")}</span></div>
+      <h2>${s.title}</h2>
+      <p class="rr-case-copy">${s.copy}</p>
+      <div class="rr-clue-strip">${clueMarkup}</div>
+      ${s.extra ? '<p class="rr-case-copy"><strong>' + s.extra + '</strong></p>' : ''}
+      <div class="rr-riddle-block">
+        <label for="rr-answer">${s.question}</label>
+        <div class="rr-input-row">
+          <input class="rr-input" id="rr-answer" type="text" autocomplete="off" spellcheck="false" placeholder="${s.placeholder}">
+          <button class="rr-submit" id="rr-check" type="button">COMPROBAR</button>
+        </div>
+        <div class="rr-tools">
+          <button class="rr-hint-button" id="rr-hint" type="button">PEDIR UNA PISTA</button>
+          <span class="rr-case-meta">LAS PISTAS NO RESTAN PUNTOS</span>
+        </div>
+        <p class="rr-hint" id="rr-hint-text" aria-live="polite"></p>
+        <div class="rr-feedback" id="rr-feedback" aria-live="polite">La cerradura está esperando tu respuesta.</div>
+        <button class="rr-next" id="rr-next" type="button">${current === 3 ? "ABRIR LA CAJA ♥" : "SIGUIENTE CERRADURA →"}</button>
+      </div>`;
+    const input = stageEl.querySelector("#rr-answer");
+    const check = () => {
+      if (solved) return;
+      const value = normalize(input.value);
+      const accepted = s.answer.some(answer => normalize(answer) === value);
+      const feedback = stageEl.querySelector("#rr-feedback");
+      if (accepted) {
+        solved = true;
+        feedback.className = "rr-feedback good";
+        feedback.textContent = s.good;
+        input.disabled = true;
+        stageEl.querySelector("#rr-check").disabled = true;
+        stageEl.querySelector("#rr-next").classList.add("show");
+      } else {
+        feedback.className = "rr-feedback bad";
+        feedback.textContent = current === 0
+          ? "Ese intervalo no coincide. Compara los días de ambas fechas, no los meses."
+          : current === 1
+            ? "El código todavía no revela el lugar correcto. Recuerda que hay que retroceder, no avanzar."
+            : current === 2
+              ? "La secuencia no respeta todas las condiciones. Revisa los extremos y el orden intermedio."
+              : "La combinación no encaja. Comprueba que cada bloque tenga exactamente dos cifras y respeta el orden.";
+      }
+    };
+    check.addEventListener("click", check);
+    input.addEventListener("keydown", event => { if (event.key === "Enter") check(); });
+    stageEl.querySelector("#rr-hint").addEventListener("click", () => {
+      const hintText = stageEl.querySelector("#rr-hint-text");
+      if (hintLevel < hints[current].length) {
+        hintText.textContent = "PISTA " + (hintLevel + 1) + ": " + hints[current][hintLevel];
+        hintLevel += 1;
+        if (hintLevel === hints[current].length) {
+          stageEl.querySelector("#rr-hint").textContent = "VER ÚLTIMA PISTA";
+        }
+      } else {
+        hintText.textContent = "Ya has visto todas las pistas disponibles. Tómate tu tiempo y vuelve a leer las condiciones.";
+      }
+    });
+    stageEl.querySelector("#rr-next").addEventListener("click", () => {
+      if (!solved) return;
+      current += 1;
+      if (current < stages.length) {
+        renderStage();
+      } else {
+        casePanel.hidden = true;
+        finalPanel.hidden = false;
+        progressLabel.textContent = "EXPEDIENTE COMPLETADO";
+        progressState.textContent = "ACCESO CONCEDIDO";
+        progressFill.style.width = "100%";
+      }
+    });
+    input.focus({preventScroll:true});
+  }
+
+  root.querySelector("#rr-restart").addEventListener("click", () => {
+    current = 0;
+    casePanel.hidden = false;
+    finalPanel.hidden = true;
+    renderStage();
+  });
+
+  renderStage();
+}
 
 function updateCountdown() {
   const now = new Date();
