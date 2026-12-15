@@ -1669,161 +1669,189 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   .archive-slot{min-height:62px}
 }
 
-/* DÍA 16 · sala de escape de recuerdos */
-.modal:has(.riddle-room-experience){
+
+/* DÍA 16 · videojuego de exploración y acertijos */
+.modal:has(.day16-game-experience){
   padding:0!important;align-items:stretch!important;justify-content:stretch!important;
-  overflow:hidden!important;background:#090b10!important;
+  overflow:hidden!important;background:#080d13!important;
 }
-.modal-card:has(.riddle-room-experience){
+.modal-card:has(.day16-game-experience){
   width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;
   margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
-  display:flex!important;flex-direction:column!important;overflow:hidden!important;
-  background:#10141b!important;box-shadow:none!important;
+  display:flex!important;flex-direction:column!important;overflow:auto!important;
+  background:#101a23!important;box-shadow:none!important;
 }
-.modal-card:has(.riddle-room-experience)>.close{
-  z-index:100;position:fixed;right:18px;top:14px;width:44px;height:44px;
-  border-radius:50%;background:#111923e8;color:#f4e5c4;border:1px solid #b68b55;
+.modal-card:has(.day16-game-experience)>.close{
+  z-index:100;position:fixed;right:17px;top:14px;width:44px;height:44px;
+  border-radius:50%;background:#101b25e8;color:#f7ebd8;border:1px solid #d5ad70;
   font-size:28px;backdrop-filter:blur(8px);
 }
-.modal-card:has(.riddle-room-experience) .opening-scene,
-.modal-card:has(.riddle-room-experience) .modal-caption{display:none!important}
-.modal-card:has(.riddle-room-experience) .surprise,
-.modal-card:has(.riddle-room-experience) .surprise.visible{
+.modal-card:has(.day16-game-experience) .opening-scene,
+.modal-card:has(.day16-game-experience) .modal-caption{display:none!important}
+.modal-card:has(.day16-game-experience) .surprise,
+.modal-card:has(.day16-game-experience) .surprise.visible{
   display:block!important;flex:1;min-height:0;width:100%;height:100%;
   opacity:1!important;transform:none!important;margin:0!important;padding:0!important;
-  border:0!important;border-radius:0!important;background:transparent!important;overflow:auto!important;
+  border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;
 }
-.riddle-room-experience{
-  --rr-paper:#eee5d2;--rr-muted:#b8b2a7;--rr-gold:#d3a66a;--rr-ink:#202832;
-  position:relative;isolation:isolate;width:100%;min-height:100%;overflow:hidden;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(14px,2.4vh,24px);padding:clamp(24px,4vh,48px) clamp(16px,4vw,60px);
-  color:var(--rr-paper);
+.day16-game-experience{
+  --d16-gold:#e5bf81;--d16-paper:#f6eddb;--d16-muted:#b8c2c8;
+  width:100%;min-height:100%;position:relative;isolation:isolate;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;gap:16px;
+  padding:clamp(23px,3.8vh,42px) clamp(14px,3vw,42px) 25px;
+  color:var(--d16-paper);
   background:
-    radial-gradient(ellipse at 14% 12%,#9c70401c,transparent 34%),
-    radial-gradient(ellipse at 90% 86%,#54718a20,transparent 36%),
-    linear-gradient(145deg,#111923,#1a2028 55%,#11161d);
+    radial-gradient(ellipse at 12% 0%,#d1a66b18,transparent 34%),
+    radial-gradient(ellipse at 95% 100%,#6ca6ad18,transparent 38%),
+    linear-gradient(145deg,#101923,#172732 54%,#101820);
 }
-.riddle-room-experience:before{
-  content:"";position:absolute;inset:12px;border:1px solid #c59b6338;
+.day16-game-experience:before{
+  content:"";position:absolute;inset:10px;border:1px solid #d7b77a38;
   pointer-events:none;z-index:-1;
 }
-.rr-topline,.rr-bottomline{
-  width:min(100%,1050px);display:flex;justify-content:space-between;align-items:center;gap:12px;
-  color:#c7a574;font:700 9px Arial,sans-serif;letter-spacing:.2em;
+.d16-topline,.d16-bottomline{
+  width:min(100%,1220px);display:flex;justify-content:space-between;align-items:center;
+  gap:12px;color:#d7b57f;font:700 9px Arial,sans-serif;letter-spacing:.2em;
 }
-.rr-topline span:last-child{color:#8f9aa4}
-.rr-heading{width:min(100%,820px);text-align:center}
-.rr-heading .rr-stamp{
-  display:inline-block;padding:7px 12px;border:1px solid #ae8755;border-radius:3px;
-  color:#ddbd8d;font:700 9px Arial,sans-serif;letter-spacing:.22em;
+.d16-topline span:last-child{color:#92a4ad}
+.d16-heading{width:min(100%,900px);text-align:center}
+.d16-kicker{
+  display:inline-block;padding:7px 12px;border:1px solid #b68b55;
+  color:#e4c28e;font:700 9px Arial,sans-serif;letter-spacing:.2em;
 }
-.rr-heading h1{
-  margin:14px 0 8px;color:#f4ead7;font:400 clamp(32px,5vw,58px)/1.05 Georgia,serif;
+.d16-heading h1{
+  margin:12px 0 7px;color:#f8efdf;
+  font:400 clamp(31px,4.7vw,54px)/1.08 Georgia,serif;
 }
-.rr-heading p{max-width:680px;margin:0 auto;color:#bfc1bf;font:14px/1.65 Arial,sans-serif}
-.rr-case{
-  width:min(100%,860px);padding:clamp(20px,3vw,34px);
-  border:1px solid #b68b554d;border-radius:5px;
-  background:linear-gradient(145deg,#eee5d2,#dfd2b9);
-  color:var(--rr-ink);box-shadow:0 24px 70px #0007, inset 0 0 0 5px #fff5;
-  position:relative;
+.d16-heading p{max-width:780px;margin:0 auto;color:#c0cbd0;font:13px/1.65 Arial,sans-serif}
+.d16-progress-wrap{width:min(100%,1220px)}
+.d16-progress-meta{
+  display:flex;justify-content:space-between;gap:12px;
+  color:#c6b28f;font:700 9px Arial,sans-serif;letter-spacing:.14em;
 }
-.rr-case:before{
-  content:"";position:absolute;inset:9px;border:1px solid #7d684b27;pointer-events:none;
+.d16-progress-track{height:5px;margin-top:8px;overflow:hidden;background:#ffffff20}
+.d16-progress-track i{
+  display:block;width:0;height:100%;background:linear-gradient(90deg,#9c754b,#edcf99);
+  box-shadow:0 0 14px #f4d39877;transition:width .25s ease;
 }
-.rr-case-inner{position:relative;z-index:1}
-.rr-case-meta{
-  display:flex;justify-content:space-between;gap:12px;align-items:center;
-  color:#806441;font:700 9px Arial,sans-serif;letter-spacing:.18em;
+.d16-game-layout{
+  width:min(100%,1220px);display:grid;grid-template-columns:minmax(290px,.78fr) minmax(0,1.22fr);
+  gap:16px;align-items:stretch;
 }
-.rr-case h2{margin:15px 0 9px;color:#26313b;font:400 clamp(25px,3.4vw,39px)/1.12 Georgia,serif}
-.rr-case-copy{margin:0;color:#46515a;font:14px/1.75 Arial,sans-serif}
-.rr-clue-strip{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0;
+.d16-info-panel,.d16-play-panel{
+  border:1px solid #c5a16b55;border-radius:8px;
+  background:linear-gradient(145deg,#243541ed,#172630ed);
+  box-shadow:0 18px 48px #0005;
 }
-.rr-clue{
-  flex:1 1 170px;padding:12px 14px;border:1px solid #8e795b5c;
-  background:#f7f0e2;color:#34404a;text-align:center;border-radius:3px;
-  font:700 11px/1.5 Arial,sans-serif;
+.d16-info-panel{padding:clamp(17px,2.2vw,27px);display:flex;flex-direction:column;gap:13px}
+.d16-stage-tag{color:#e1bd83;font:700 9px Arial,sans-serif;letter-spacing:.18em}
+.d16-info-panel h2{margin:0;color:#f7ead5;font:400 clamp(24px,2.6vw,34px)/1.12 Georgia,serif}
+.d16-story{margin:0;color:#c4cdd0;font:13px/1.7 Arial,sans-serif}
+.d16-objective{
+  padding:13px 14px;border-left:3px solid #d6ad70;background:#ffffff0b;
+  color:#ead9bd;font:700 11px/1.6 Arial,sans-serif;
 }
-.rr-clue small{display:block;color:#98764c;font:700 8px Arial,sans-serif;letter-spacing:.15em;margin-bottom:5px}
-.rr-riddle-block{
-  margin-top:20px;padding:17px;border-left:3px solid #b68b55;background:#d5c7ad66;
+.d16-clue-title{color:#e0bb81;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.d16-clues{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.d16-clues li{
+  padding:9px 11px;border:1px solid #ffffff17;border-radius:4px;
+  background:#0f1b24;color:#c4d0d5;font:11px/1.5 Arial,sans-serif;
 }
-.rr-riddle-block label{display:block;color:#27323b;font:700 12px/1.5 Arial,sans-serif;margin-bottom:9px}
-.rr-input-row{display:flex;gap:9px;align-items:stretch}
-.rr-input{
-  min-width:0;flex:1;padding:13px 15px;border:1px solid #9a8b74;border-radius:3px;
-  background:#fffaf0;color:#202a33;font:700 16px Arial,sans-serif;letter-spacing:.12em;
-  outline:none;
+.d16-clues li.found{border-color:#9bbf9d66;background:#1a342e;color:#e3efdf}
+.d16-clues li b{display:block;color:#e4c28f;font-size:9px;letter-spacing:.1em;margin-bottom:3px}
+.d16-hint-row{display:flex;align-items:center;gap:10px;margin-top:auto}
+.d16-hint-button{
+  flex:0 0 auto;padding:10px 12px;border:1px solid #c19a62;border-radius:4px;
+  background:transparent;color:#e7c894;font:700 9px Arial,sans-serif;letter-spacing:.09em;cursor:pointer;
 }
-.rr-input:focus{border-color:#9c703d;box-shadow:0 0 0 3px #b68b5530}
-.rr-submit,.rr-next,.rr-restart,.rr-hint-button{
-  border:1px solid #8e693e;border-radius:3px;padding:12px 16px;
-  background:linear-gradient(145deg,#3a4b57,#263640);color:#f5ead7;
-  font:700 10px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;
+.d16-hint-text{margin:0;min-height:28px;color:#b9c9c8;font:11px/1.55 Arial,sans-serif}
+.d16-play-panel{padding:clamp(12px,1.8vw,20px);display:flex;flex-direction:column;gap:12px}
+.d16-map-header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.d16-map-header strong{color:#f0dfc3;font:700 9px Arial,sans-serif;letter-spacing:.16em}
+.d16-map-header span{color:#9eafb5;font:10px Arial,sans-serif}
+.d16-canvas-frame{
+  width:100%;padding:7px;border:1px solid #7d9a9d55;border-radius:6px;
+  background:#0b141a;box-shadow:inset 0 0 30px #0008;
 }
-.rr-submit:hover,.rr-next:hover,.rr-restart:hover{filter:brightness(1.15)}
-.rr-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
-.rr-hint-button{
-  padding:9px 12px;background:transparent;color:#705b40;border-color:#a88b62;
+#d16-canvas{
+  width:100%;height:auto;display:block;aspect-ratio:13/9;
+  image-rendering:pixelated;touch-action:pan-y;
 }
-.rr-hint{min-height:20px;margin:9px 0 0;color:#70583b;font:12px/1.6 Arial,sans-serif}
-.rr-feedback{
-  min-height:24px;margin:13px 0 0;padding:10px 12px;
-  border:1px solid #9b896d66;background:#f7efdf;color:#49545a;
-  font:12px/1.6 Arial,sans-serif;
+.d16-game-status{
+  min-height:32px;padding:8px 11px;border:1px solid #ffffff17;border-radius:4px;
+  background:#0d1820;color:#c7d2d3;font:11px/1.45 Arial,sans-serif;
 }
-.rr-feedback.good{border-color:#64856c;background:#e6eee2;color:#31533a}
-.rr-feedback.bad{border-color:#b47c68;background:#f4e4dc;color:#793f34}
-.rr-progress-wrap{width:min(100%,860px)}
-.rr-progress-top{display:flex;justify-content:space-between;gap:10px;color:#b6a58d;font:700 9px Arial,sans-serif;letter-spacing:.16em}
-.rr-progress{height:4px;margin-top:9px;background:#ffffff20;overflow:hidden}
-.rr-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7447,#e0bd85);transition:width .35s ease}
-.rr-next{display:none;margin:14px 0 0;background:linear-gradient(145deg,#9c7549,#765334);color:#fff7e8}
-.rr-next.show{display:inline-block}
-.rr-final{
-  width:min(100%,800px);padding:clamp(26px,5vw,52px);border:1px solid #ba925e;
-  background:linear-gradient(145deg,#202c35,#131c24);text-align:center;
-  box-shadow:0 22px 65px #0008;
+.d16-game-controls{display:flex;justify-content:space-between;align-items:center;gap:13px}
+.d16-controls-hint{max-width:210px;color:#9eafb5;font:10px/1.5 Arial,sans-serif}
+.d16-dpad{display:grid;grid-template-columns:repeat(3,43px);grid-template-rows:repeat(2,39px);gap:4px}
+.d16-dpad button{
+  display:grid;place-items:center;border:1px solid #c09a65;border-radius:5px;
+  background:linear-gradient(145deg,#425563,#263843);color:#f4e3c6;
+  font:700 19px Arial,sans-serif;cursor:pointer;touch-action:manipulation;
+  box-shadow:0 3px 8px #0004;
 }
-.rr-final[hidden]{display:none!important}
-.rr-final-mark{color:#dbb77e;font:700 9px Arial,sans-serif;letter-spacing:.22em}
-.rr-final h2{margin:16px 0;color:#f2e6d1;font:400 clamp(28px,4vw,44px) Georgia,serif}
-.rr-final p{max-width:630px;margin:12px auto;color:#c8c9c4;font:14px/1.8 Arial,sans-serif}
-.rr-final .rr-love{color:#e2c99e;font-style:italic}
-.rr-final .rr-replay{margin-top:12px}
-.rr-bottomline{color:#7f8a91;font-size:8px;justify-content:center}
-.riddle-room-experience [hidden]{display:none!important}
-@media(max-width:620px){
-  .riddle-room-experience{justify-content:flex-start;padding:64px 14px 24px;gap:15px}
-  .riddle-room-experience:before{inset:7px}
-  .rr-topline{font-size:8px;letter-spacing:.1em}
-  .rr-heading h1{font-size:34px}
-  .rr-heading p{font-size:12px}
-  .rr-case{padding:18px 14px}
-  .rr-case-meta{font-size:8px;letter-spacing:.1em}
-  .rr-case h2{font-size:28px}
-  .rr-case-copy{font-size:13px}
-  .rr-clue-strip{gap:7px}
-  .rr-clue{flex-basis:125px;padding:10px 8px;font-size:10px}
-  .rr-input-row{flex-direction:column}
-  .rr-submit{min-height:44px}
-  .rr-tools{align-items:flex-start}
-  .rr-final{padding:30px 19px}
+.d16-dpad button:active{transform:translateY(1px);background:#8c6b46}
+.d16-dpad .up{grid-column:2;grid-row:1}
+.d16-dpad .left{grid-column:1;grid-row:2}
+.d16-dpad .down{grid-column:2;grid-row:2}
+.d16-dpad .right{grid-column:3;grid-row:2}
+.d16-terminal{
+  padding:14px;border:1px solid #d2ae74;border-radius:5px;
+  background:linear-gradient(145deg,#efe4d0,#dbccb1);color:#26343d;
 }
-@media(max-height:700px) and (min-width:621px){
-  .riddle-room-experience{gap:10px;padding-top:16px;padding-bottom:16px}
-  .rr-heading h1{font-size:clamp(28px,4vw,42px);margin:7px 0}
-  .rr-heading p{font-size:12px}
-  .rr-case{padding:17px 24px}
-  .rr-case h2{margin:9px 0 6px;font-size:28px}
-  .rr-clue-strip{margin:10px 0;gap:7px}
-  .rr-clue{padding:8px 10px}
-  .rr-riddle-block{margin-top:10px;padding:12px}
+.d16-terminal[hidden],.d16-victory[hidden]{display:none!important}
+.d16-terminal-tag{color:#88643d;font:700 9px Arial,sans-serif;letter-spacing:.17em}
+.d16-terminal h3{margin:7px 0;color:#24313a;font:400 22px Georgia,serif}
+.d16-terminal p{margin:0 0 11px;color:#4b575c;font:12px/1.6 Arial,sans-serif}
+.d16-answer-row{display:flex;gap:8px}
+.d16-answer{
+  flex:1;min-width:0;padding:12px;border:1px solid #9a8b73;border-radius:4px;
+  background:#fffaf0;color:#202b34;font:700 15px Arial,sans-serif;letter-spacing:.12em;
 }
-@media(prefers-reduced-motion:reduce){.rr-progress i{transition:none!important}}
+.d16-check,.d16-continue,.d16-replay{
+  padding:12px 15px;border:1px solid #88643d;border-radius:4px;
+  background:linear-gradient(145deg,#405560,#273b46);color:#fff2dc;
+  font:700 9px Arial,sans-serif;letter-spacing:.1em;cursor:pointer;
+}
+.d16-feedback{min-height:20px;margin:10px 0 0;color:#50604d;font:12px/1.5 Arial,sans-serif}
+.d16-continue{display:none;margin-top:10px;background:linear-gradient(145deg,#9b7449,#735031)}
+.d16-continue.show{display:inline-block}
+.d16-victory{
+  width:min(100%,850px);padding:clamp(27px,5vw,52px);
+  border:1px solid #d5b078;border-radius:8px;background:linear-gradient(145deg,#243943,#14232b);
+  text-align:center;box-shadow:0 25px 70px #0008;
+}
+.d16-victory-mark{color:#e7c48e;font:700 9px Arial,sans-serif;letter-spacing:.2em}
+.d16-victory h2{margin:15px 0;color:#fbefda;font:400 clamp(30px,4.5vw,46px) Georgia,serif}
+.d16-victory p{max-width:650px;margin:12px auto;color:#c6d0d0;font:14px/1.8 Arial,sans-serif}
+.d16-victory .love{color:#ebd1a4;font-style:italic}
+.d16-bottomline{justify-content:center;color:#83969e;font-size:8px}
+.day16-game-experience [hidden]{display:none!important}
+@media(max-width:850px){
+  .d16-game-layout{grid-template-columns:1fr}
+  .d16-info-panel{order:2}
+  .d16-play-panel{order:1}
+  .d16-info-panel{gap:10px}
+}
+@media(max-width:560px){
+  .day16-game-experience{justify-content:flex-start;padding:62px 12px 22px;gap:13px}
+  .day16-game-experience:before{inset:6px}
+  .d16-topline{font-size:8px;letter-spacing:.1em}
+  .d16-heading h1{font-size:32px}
+  .d16-heading p{font-size:12px}
+  .d16-game-layout{gap:10px}
+  .d16-play-panel{padding:9px}
+  .d16-canvas-frame{padding:4px}
+  .d16-game-controls{align-items:center}
+  .d16-controls-hint{font-size:9px;max-width:120px}
+  .d16-dpad{grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,36px);gap:3px}
+  .d16-dpad button{font-size:17px}
+  .d16-info-panel{padding:15px}
+  .d16-answer-row{flex-direction:column}
+  .d16-check{min-height:43px}
+  .d16-victory{padding:29px 18px}
+}
+@media(prefers-reduced-motion:reduce){.d16-progress-track i{transition:none!important}}
 
 </style>
 </head>
@@ -2151,7 +2179,7 @@ function getSurprise(day) {
     return { title: "El archivo de los recuerdos perdidos", memoryArchive: true };
   }
   if (day === 16) {
-    return { title: "La sala de los recuerdos", riddleRoom: true };
+    return { title: "La aventura de las cuatro llaves", riddleRoom: true };
   }
   if (day === 20) {
     return {
@@ -2688,31 +2716,38 @@ function openDay(day) {
       initMemoryArchive();
     } else if (content.riddleRoom) {
       surprise.classList.remove("romantic-letter");
-      surprise.innerHTML = `
-        <article class="riddle-room-experience" id="riddle-room-experience">
-          <div class="rr-topline"><span>ARCHIVO PRIVADO · CASO 0016</span><span>ACCESO RESTRINGIDO</span></div>
-          <header class="rr-heading">
-            <div class="rr-stamp">CUATRO CERRADURAS · UNA HISTORIA</div>
-            <h1>La sala de los recuerdos</h1>
-            <p>Irene, alguien ha bloqueado una pequeña caja con pistas de nuestra historia. No basta con acordarse: hay que observar, descifrar, ordenar y conectar las piezas. Coge papel si te hace falta. ♥</p>
-          </header>
-          <div class="rr-progress-wrap">
-            <div class="rr-progress-top"><span id="rr-progress-label">CERRADURA 01 / 04</span><span id="rr-progress-state">EXPEDIENTE ABIERTO</span></div>
-            <div class="rr-progress"><i id="rr-progress-fill"></i></div>
-          </div>
-          <section class="rr-case" id="rr-case" aria-live="polite">
-            <div class="rr-case-inner" id="rr-stage"></div>
+      surprise.innerHTML = '<article class="day16-game-experience" id="day16-game" tabindex="0">
+        <div class="d16-topline"><span>AVENTURA INTERACTIVA · EXPEDIENTE 0016</span><span>4 MUNDOS · 4 ACERTIJOS</span></div>
+        <header class="d16-heading"><div class="d16-kicker">CONTROLES EN TUS MANOS</div><h1>La aventura de las cuatro llaves</h1><p>Irene, guía a la exploradora por cada mundo. Muévete, encuentra los fragmentos ocultos y llega al portal para resolver el acertijo. Cada pista está repartida por el escenario.</p></header>
+        <div class="d16-progress-wrap"><div class="d16-progress-meta"><span id="d16-progress-label">MUNDO 01 / 04</span><span id="d16-progress-count">0 / 4 LLAVES</span></div><div class="d16-progress-track"><i id="d16-progress-fill"></i></div></div>
+        <div class="d16-game-layout" id="d16-game-layout">
+          <section class="d16-info-panel">
+            <div class="d16-stage-tag" id="d16-stage-tag">MUNDO 01 · EL PASILLO DE LAS FECHAS</div>
+            <h2 id="d16-stage-title">Los primeros pasos</h2>
+            <p class="d16-story" id="d16-stage-story"></p>
+            <div class="d16-objective" id="d16-objective"></div>
+            <div class="d16-clue-title">PISTAS RECUPERADAS</div>
+            <ul class="d16-clues" id="d16-clues"></ul>
+            <div class="d16-hint-row"><button type="button" class="d16-hint-button" id="d16-hint">PEDIR UNA PISTA</button><p class="d16-hint-text" id="d16-hint-text">Puedes pedir una pista cuando la necesites.</p></div>
+            <section class="d16-terminal" id="d16-terminal" hidden>
+              <div class="d16-terminal-tag">PORTAL ACTIVADO · CERRADURA ABIERTA</div>
+              <h3 id="d16-riddle-title">Resuelve el acertijo</h3>
+              <p id="d16-riddle-copy"></p>
+              <form id="d16-answer-form"><div class="d16-answer-row"><input class="d16-answer" id="d16-answer" type="text" autocomplete="off" spellcheck="false" placeholder="ESCRIBE TU RESPUESTA" aria-label="Respuesta del acertijo"><button type="submit" class="d16-check" id="d16-check">COMPROBAR</button></div></form>
+              <p class="d16-feedback" id="d16-feedback" aria-live="polite"></p>
+              <button type="button" class="d16-continue" id="d16-continue">SIGUIENTE MUNDO →</button>
+            </section>
           </section>
-          <section class="rr-final" id="rr-final" hidden>
-            <div class="rr-final-mark">EXPEDIENTE 0016 · DESCLASIFICADO</div>
-            <h2>Has abierto la caja. ♥</h2>
-            <p>Tenías que pensar, relacionar fechas, descifrar un mensaje y ordenar nuestros recuerdos. Y lo has conseguido.</p>
-            <p>Al final, todas las pistas llevaban al mismo sitio: a nosotros. Me encanta que tengamos una historia que merece la pena recordar con tanto detalle, pero me gusta todavía más pensar en todo lo que aún nos queda por vivir.</p>
-            <p class="rr-love">No quiero que nos quedemos solo con lo que ya hemos vivido. Quiero seguir acumulando recuerdos contigo. Te quiero. ♥</p>
-            <button type="button" class="rr-restart rr-replay" id="rr-restart">VOLVER A RESOLVER</button>
+          <section class="d16-play-panel">
+            <div class="d16-map-header"><strong id="d16-map-name">EL MAPA</strong><span>PORTAL ✧</span></div>
+            <div class="d16-canvas-frame"><canvas id="d16-canvas" width="624" height="432" aria-label="Laberinto del videojuego. Usa las flechas o WASD para mover a la exploradora."></canvas></div>
+            <div class="d16-game-status" id="d16-game-status" aria-live="polite">Encuentra todos los fragmentos y después alcanza el portal.</div>
+            <div class="d16-game-controls"><div class="d16-controls-hint">Muévete con las flechas, WASD o los controles de abajo. Cada toque avanza una casilla.</div><div class="d16-dpad" aria-label="Controles de movimiento"><button type="button" class="up" data-dir="up" aria-label="Arriba">↑</button><button type="button" class="left" data-dir="left" aria-label="Izquierda">←</button><button type="button" class="down" data-dir="down" aria-label="Abajo">↓</button><button type="button" class="right" data-dir="right" aria-label="Derecha">→</button></div></div>
           </section>
-          <footer class="rr-bottomline">OBSERVA LOS DETALLES · NINGUNA PISTA ESTÁ DE ADORNO</footer>
-        </article>`;
+        </div>
+        <section class="d16-victory" id="d16-victory" hidden><div class="d16-victory-mark">EXPEDIENTE 0016 · COMPLETADO</div><h2>¡Has encontrado las cuatro llaves! ♥</h2><p>Has cruzado los cuatro mundos, recogido cada pista y resuelto los acertijos. No era cuestión de suerte: había que observar, pensar y no rendirse.</p><p class="love">Y mira que me gusta hacer planes contigo, pero lo que más ilusión me hace es que todavía nos quedan muchísimas aventuras por jugar. Te quiero. ♥</p><button class="d16-replay" id="d16-replay" type="button">VOLVER A JUGAR</button></section>
+        <footer class="d16-bottomline">UNA AVENTURA HECHA PARA TI · FIN DEL EXPEDIENTE</footer>
+      </article>';
       initRiddleRoom();
     } else if (content.cinema) {
       surprise.classList.remove("romantic-letter");
@@ -3580,206 +3615,481 @@ modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) closeModal(); });
 
 
+
 function initRiddleRoom() {
-  const root = document.getElementById("riddle-room-experience");
+  const root = document.getElementById("day16-game");
   if (!root || root.dataset.ready) return;
   root.dataset.ready = "true";
 
-  const stageEl = root.querySelector("#rr-stage");
-  const progressLabel = root.querySelector("#rr-progress-label");
-  const progressState = root.querySelector("#rr-progress-state");
-  const progressFill = root.querySelector("#rr-progress-fill");
-  const casePanel = root.querySelector("#rr-case");
-  const finalPanel = root.querySelector("#rr-final");
-  const hints = [
+  const canvas = root.querySelector("#d16-canvas");
+  const ctx = canvas.getContext("2d");
+  const stageTag = root.querySelector("#d16-stage-tag");
+  const stageTitle = root.querySelector("#d16-stage-title");
+  const stageStory = root.querySelector("#d16-stage-story");
+  const objective = root.querySelector("#d16-objective");
+  const clueList = root.querySelector("#d16-clues");
+  const status = root.querySelector("#d16-game-status");
+  const mapName = root.querySelector("#d16-map-name");
+  const progressLabel = root.querySelector("#d16-progress-label");
+  const progressCount = root.querySelector("#d16-progress-count");
+  const progressFill = root.querySelector("#d16-progress-fill");
+  const hintButton = root.querySelector("#d16-hint");
+  const hintText = root.querySelector("#d16-hint-text");
+  const terminal = root.querySelector("#d16-terminal");
+  const riddleTitle = root.querySelector("#d16-riddle-title");
+  const riddleCopy = root.querySelector("#d16-riddle-copy");
+  const answerForm = root.querySelector("#d16-answer-form");
+  const answerInput = root.querySelector("#d16-answer");
+  const checkButton = root.querySelector("#d16-check");
+  const feedback = root.querySelector("#d16-feedback");
+  const continueButton = root.querySelector("#d16-continue");
+  const gameLayout = root.querySelector("#d16-game-layout");
+  const victory = root.querySelector("#d16-victory");
+  const restartButton = root.querySelector("#d16-replay");
+
+  const tileSize = 48;
+  const gate = {x:11,y:7};
+  const maps = [
     [
-      "No cuentes el día 12 como un día transcurrido: busca la diferencia entre los números de día.",
-      "Las dos fechas pertenecen a diciembre de 2025. Resta 12 a 20.",
-      "La distancia es de ocho días. Escribe 8 o 08."
+      "#############",
+      "#P....#.....#",
+      "#.##..#..#..#",
+      "#.....#..#..#",
+      "###.###..#..#",
+      "#...#......#.",
+      "#...#.####..#",
+      "#..........E#",
+      "#############"
     ],
     [
-      "El mensaje usa un desplazamiento César: cada letra del texto cifrado está tres puestos DESPUÉS de la letra original.",
-      "Para descifrarlo, retrocede tres letras. Por ejemplo, D se convierte en A y O se convierte en L.",
-      "El primer código se lee D-O-W-H-D. Retrocede cada letra tres posiciones."
+      "#############",
+      "#P......#...#",
+      "#####.#.#.#.#",
+      "#.....#...#.#",
+      "#.#####.###.#",
+      "#....#......#",
+      "#.##..#.##..#",
+      "#..........E#",
+      "#############"
     ],
     [
-      "Empieza colocando los dos extremos: La Mola ocupa el primer mes y Tabarca el último.",
-      "Archena va justo después de La Mola. El Parque de Atracciones queda entre Archena y Tabarca.",
-      "El orden cronológico es La Mola (mayo), Archena (junio), Parque (julio), Tabarca (agosto). Pero introduce los meses en el orden que aparece en la pregunta."
+      "#############",
+      "#P..#.......#",
+      "#.#.#.#####.#",
+      "#.#...#.....#",
+      "#.#####.###.#",
+      "#.....#...#.#",
+      "###.#...#...#",
+      "#..........E#",
+      "#############"
     ],
     [
-      "La clave tiene seis cifras y se construye con tres bloques de dos cifras.",
-      "Primer bloque: días entre la foto y Altea. Segundo: día de la fecha de Altea. Tercero: mes de ambas fechas.",
-      "Une 08 + 20 + 12, sin espacios."
+      "#############",
+      "#P....#.....#",
+      "#.##..#.###.#",
+      "#....##.....#",
+      "####....###.#",
+      "#.....#.....#",
+      "#.###.#.###.#",
+      "#..........E#",
+      "#############"
     ]
   ];
+
   const stages = [
     {
-      tag: "CERRADURA 01 · EL INTERVALO",
-      title: "Ocho días que parecen poca cosa",
-      copy: "La primera foto juntos está fechada el 12 de diciembre de 2025. El día que te pedí que fueras mi novia fue el 20 de diciembre de 2025, en Altea. La primera cerradura no quiere ninguna de las dos fechas: quiere el tiempo que pasó entre ellas.",
-      clues: [
-        ["PRIMERA FOTO", "12 · 12 · 2025"],
-        ["ALTEA", "20 · 12 · 2025"]
+      tag:"MUNDO 01 · EL PASILLO DE LAS FECHAS",
+      title:"Los primeros pasos",
+      mapName:"EL PASILLO DE LOS COMIENZOS",
+      story:"Dos fechas están separadas por un pequeño intervalo. Encuentra los dos fragmentos que guardan el principio de nuestra historia. Cuando tengas ambos, busca el portal dorado.",
+      objective:"OBJETIVO: recupera las dos fechas y calcula cuántos días completos las separan.",
+      palette:{floor1:"#344b4c",floor2:"#2a4044",wall1:"#657d72",wall2:"#344c50",glow:"#edc782",portal:"#e4b46a"},
+      items:[
+        {x:9,y:5,short:"12",label:"Primera foto",detail:"12 de diciembre de 2025 · Bar El Sancho"},
+        {x:1,y:7,short:"20",label:"Altea",detail:"20 de diciembre de 2025 · El día que le pedí que fuera mi novia"}
       ],
-      question: "¿Cuántos días completos transcurrieron entre una fecha y la otra? No cuentes el día inicial.",
-      placeholder: "INTRODUCE EL NÚMERO",
-      answer: ["8","08"],
-      good: "Correcto. Ocho días entre una primera foto y una fecha que lo cambió todo. Una cerradura menos."
+      riddleTitle:"La distancia entre dos recuerdos",
+      riddleCopy:"La primera foto juntos fue el 12 de diciembre de 2025. En Altea, el 20 de diciembre de 2025, le pedí que fuera mi novia. ¿Cuántos días completos transcurrieron entre ambas fechas? No cuentes el día inicial.",
+      answers:["8","08"],
+      success:"¡Exacto! Pasaron ocho días. Has encontrado la primera llave.",
+      hints:["Mira solo los números del día: 12 y 20.","Resta 12 a 20. No hace falta cambiar de mes."]
     },
     {
-      tag: "CERRADURA 02 · EL MENSAJE CIFRADO",
-      title: "El lugar está escrito delante de tus narices",
-      copy: "Alguien ha desplazado cada letra tres posiciones hacia delante en el alfabeto. Para leer el mensaje original tendrás que recorrer el camino inverso. Descifra los códigos y encuentra el lugar donde ocurrió la pregunta del 20 de diciembre.",
-      clues: [
-        ["CÓDIGO A", "DOWHD"],
-        ["CÓDIGO B", "NHXNHQKRI"],
-        ["CÓDIGO C", "CDDQVH VFKDQV"]
+      tag:"MUNDO 02 · EL BOSQUE DEL ALFABETO",
+      title:"El bosque de las letras desplazadas",
+      mapName:"EL BOSQUE DEL CÓDIGO",
+      story:"Tres piedras contienen mensajes cifrados. Cada letra se ha desplazado tres puestos hacia delante en el alfabeto. Recógelas todas y retrocede tres posiciones para leerlas.",
+      objective:"OBJETIVO: encuentra los tres mensajes y descifra el lugar de aquella pregunta especial.",
+      palette:{floor1:"#344b40",floor2:"#293f39",wall1:"#6e8b68",wall2:"#3f604e",glow:"#b4e29e",portal:"#9dcf9d"},
+      items:[
+        {x:11,y:1,short:"A",label:"Piedra A · DOWHD",detail:"DOWHD · Cada letra está tres puestos por delante."},
+        {x:1,y:5,short:"B",label:"Piedra B · NHXNHQKRI",detail:"NHXNHQKRI · Descifra el nombre del jardín de flores de Países Bajos."},
+        {x:8,y:7,short:"C",label:"Piedra C · CDDQVH VFKDQV",detail:"CDDQVH VFKDQV · Descifra el nombre del pueblo de los molinos."}
       ],
-      question: "¿Qué lugar debes escribir para abrir esta cerradura? Escribe solo el nombre del sitio.",
-      placeholder: "NOMBRE DEL LUGAR",
-      answer: ["ALTEA"],
-      good: "Eso es: ALTEA. Has descifrado el mensaje y encontrado el lugar de aquella pregunta. Seguimos."
+      riddleTitle:"¿Dónde ocurrió la pregunta?",
+      riddleCopy:"Los tres mensajes ya están reunidos. Descifra las letras retrocediendo tres posiciones. Escribe el lugar donde, el 20 de diciembre de 2025, le pedí que fuera mi novia.",
+      answers:["ALTEA"],
+      success:"¡Lo has descifrado! ALTEA. Los tres mensajes guardaban el camino de vuelta a aquel día.",
+      hints:["Para descifrar, no avances: retrocede tres letras. D se convierte en A.","DOWHD se convierte en ALTEA. Los otros dos mensajes sirven para comprobar que has entendido el código."]
     },
     {
-      tag: "CERRADURA 03 · DEDUCCIÓN CRONOLÓGICA",
-      title: "Cuatro meses, cuatro recuerdos",
-      copy: "Hay cuatro recuerdos archivados entre mayo y agosto de 2026. Cada uno ocupa un mes distinto. No hay fechas repetidas ni meses vacíos.",
-      clues: [
-        ["RECUERDO A", "CASTILLO DE LA MOLA · NOVELDA"],
-        ["RECUERDO B", "ISLA DE TABARCA"],
-        ["RECUERDO C", "PARQUE DE ATRACCIONES · MADRID"],
-        ["RECUERDO D", "BALNEARIO DE ARCHENA"]
+      tag:"MUNDO 03 · EL OBSERVATORIO DEL TIEMPO",
+      title:"La constelación de los cuatro viajes",
+      mapName:"EL OBSERVATORIO CRONOLÓGICO",
+      story:"Cuatro recuerdos se han convertido en estrellas. Encuentra los cuatro símbolos A, B, C y D. Cada uno pertenece a un mes distinto, de mayo a agosto de 2026.",
+      objective:"OBJETIVO: recupera las cuatro estrellas y usa las pistas para ordenar los meses.",
+      palette:{floor1:"#353b59",floor2:"#292f4b",wall1:"#727da7",wall2:"#454f7b",glow:"#c7b8ff",portal:"#c7a6f1"},
+      items:[
+        {x:3,y:3,short:"A",label:"Recuerdo A",detail:"Castillo de la Mola · Novelda"},
+        {x:8,y:1,short:"B",label:"Recuerdo B",detail:"Isla de Tabarca"},
+        {x:1,y:5,short:"C",label:"Recuerdo C",detail:"Parque de Atracciones de Madrid · 29 de julio"},
+        {x:11,y:4,short:"D",label:"Recuerdo D",detail:"Balneario de Archena"}
       ],
-      extra: "PISTAS: La Mola fue el primero. Tabarca fue el último. Archena ocurrió justo después de La Mola. El Parque de Atracciones quedó entre Archena y Tabarca.",
-      question: "Escribe el número del mes de A, B, C y D, en ese orden y sin separarlos. Usa 5 para mayo, 6 para junio, 7 para julio y 8 para agosto.",
-      placeholder: "CUATRO DÍGITOS",
-      answer: ["5876"],
-      good: "Deducción correcta: 5-8-7-6. La Mola en mayo, Tabarca en agosto, el Parque en julio y Archena en junio. Has seguido todas las pistas."
+      riddleTitle:"El orden de los cuatro recuerdos",
+      riddleCopy:"Cada recuerdo ocupa un mes distinto entre mayo (5) y agosto (8). A fue el primero; B fue el último; D ocurrió justo después de A; y C quedó entre D y B. Escribe los números de mes en el orden A-B-C-D, sin espacios.",
+      answers:["5876"],
+      success:"¡Deducción resuelta! A=5, B=8, C=7 y D=6. Has reconstruido el orden correcto.",
+      hints:["A ocupa mayo y B ocupa agosto. D tiene que ser el mes siguiente a A.","D es junio, así que C queda en julio. Escribe los meses en el orden A-B-C-D."]
     },
     {
-      tag: "CERRADURA 04 · EL CÓDIGO FINAL",
-      title: "Ahora une todas las piezas",
-      copy: "La última cerradura no añade ningún dato nuevo. Solo comprueba si has sabido guardar los resultados importantes del expediente.",
-      clues: [
-        ["BLOQUE 1", "Días transcurridos entre las dos fechas"],
-        ["BLOQUE 2", "Día en que te pedí que fueras mi novia"],
-        ["BLOQUE 3", "Mes en el que ocurrieron las dos fechas"]
+      tag:"MUNDO 04 · LA CÁMARA DE LA ÚLTIMA LLAVE",
+      title:"La combinación que lo une todo",
+      mapName:"LA CÁMARA DEL ÚLTIMO CÓDIGO",
+      story:"Has llegado al último mundo. Hay tres piezas repartidas por la cámara. No son nuevas pistas: son los resultados que has ido consiguiendo en el camino.",
+      objective:"OBJETIVO: recupera los tres bloques y júntalos en una única combinación de seis cifras.",
+      palette:{floor1:"#514238",floor2:"#40342f",wall1:"#9a7858",wall2:"#65503c",glow:"#f2d18a",portal:"#e9bd73"},
+      items:[
+        {x:5,y:5,short:"08",label:"Bloque 1",detail:"08 · Días transcurridos entre la primera foto y Altea"},
+        {x:9,y:5,short:"20",label:"Bloque 2",detail:"20 · Día de diciembre en que le pedí que fuera mi novia"},
+        {x:3,y:7,short:"12",label:"Bloque 3",detail:"12 · Mes de ambas fechas"}
       ],
-      extra: "Cada bloque debe tener dos cifras. Colócalos en el orden indicado, sin guiones ni espacios.",
-      question: "¿Cuál es el código de seis cifras?",
-      placeholder: "· · · · · ·",
-      answer: ["082012"],
-      good: "Cerradura final abierta. Has conectado las fechas y encontrado la combinación completa."
+      riddleTitle:"La clave final",
+      riddleCopy:"Une los tres bloques en el orden 1-2-3. Cada bloque debe tener dos cifras. No pongas espacios, puntos ni guiones.",
+      answers:["082012"],
+      success:"¡La última cerradura se ha abierto! Has reunido todas las piezas de nuestra historia.",
+      hints:["El primer bloque es el intervalo de días, escrito con dos cifras.","El orden es 08 + 20 + 12. Júntalos sin separadores."]
     }
   ];
 
-  let current = 0;
+  let stageIndex = 0;
+  let player = {x:1,y:1};
+  let collected = new Set();
+  let terminalOpen = false;
+  let stageSolved = false;
   let hintLevel = 0;
-  let solved = false;
 
   const normalize = value => String(value || "")
-    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-    .toUpperCase().replace(/[^A-Z0-9]/g, "");
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .toUpperCase().replace(/[^A-Z0-9]/g,"");
 
-  function setProgress() {
-    progressLabel.textContent = current < 4
-      ? "CERRADURA " + String(current + 1).padStart(2,"0") + " / 04"
-      : "EXPEDIENTE COMPLETADO";
-    progressState.textContent = current < 4 ? "4 PRUEBAS ENCADENADAS" : "ACCESO CONCEDIDO";
-    progressFill.style.width = (current / 4 * 100) + "%";
+  function updateProgress() {
+    const s = stages[stageIndex];
+    const collectedCount = collected.size;
+    progressLabel.textContent = "MUNDO " + String(stageIndex+1).padStart(2,"0") + " / 04";
+    progressCount.textContent = collectedCount + " / " + s.items.length + " FRAGMENTOS";
+    progressFill.style.width = (((stageIndex + collectedCount / s.items.length) / stages.length) * 100) + "%";
   }
 
-  function renderStage() {
-    solved = false;
-    hintLevel = 0;
-    const s = stages[current];
-    setProgress();
-    const clueMarkup = s.clues.map((clue,index) =>
-      '<div class="rr-clue"><small>' + clue[0] + '</small>' + clue[1] + '</div>'
-    ).join("");
-    stageEl.innerHTML = `
-      <div class="rr-case-meta"><span>${s.tag}</span><span>ACCESO ${String(current+1).padStart(2,"0")}</span></div>
-      <h2>${s.title}</h2>
-      <p class="rr-case-copy">${s.copy}</p>
-      <div class="rr-clue-strip">${clueMarkup}</div>
-      ${s.extra ? '<p class="rr-case-copy"><strong>' + s.extra + '</strong></p>' : ''}
-      <div class="rr-riddle-block">
-        <label for="rr-answer">${s.question}</label>
-        <div class="rr-input-row">
-          <input class="rr-input" id="rr-answer" type="text" autocomplete="off" spellcheck="false" placeholder="${s.placeholder}">
-          <button class="rr-submit" id="rr-check" type="button">COMPROBAR</button>
-        </div>
-        <div class="rr-tools">
-          <button class="rr-hint-button" id="rr-hint" type="button">PEDIR UNA PISTA</button>
-          <span class="rr-case-meta">LAS PISTAS NO RESTAN PUNTOS</span>
-        </div>
-        <p class="rr-hint" id="rr-hint-text" aria-live="polite"></p>
-        <div class="rr-feedback" id="rr-feedback" aria-live="polite">La cerradura está esperando tu respuesta.</div>
-        <button class="rr-next" id="rr-next" type="button">${current === 3 ? "ABRIR LA CAJA ♥" : "SIGUIENTE CERRADURA →"}</button>
-      </div>`;
-    const input = stageEl.querySelector("#rr-answer");
-    const check = () => {
-      if (solved) return;
-      const value = normalize(input.value);
-      const accepted = s.answer.some(answer => normalize(answer) === value);
-      const feedback = stageEl.querySelector("#rr-feedback");
-      if (accepted) {
-        solved = true;
-        feedback.className = "rr-feedback good";
-        feedback.textContent = s.good;
-        input.disabled = true;
-        stageEl.querySelector("#rr-check").disabled = true;
-        stageEl.querySelector("#rr-next").classList.add("show");
-      } else {
-        feedback.className = "rr-feedback bad";
-        feedback.textContent = current === 0
-          ? "Ese intervalo no coincide. Compara los días de ambas fechas, no los meses."
-          : current === 1
-            ? "El código todavía no revela el lugar correcto. Recuerda que hay que retroceder, no avanzar."
-            : current === 2
-              ? "La secuencia no respeta todas las condiciones. Revisa los extremos y el orden intermedio."
-              : "La combinación no encaja. Comprueba que cada bloque tenga exactamente dos cifras y respeta el orden.";
+  function updateClues() {
+    const s = stages[stageIndex];
+    clueList.innerHTML = s.items.map((item,index) => {
+      if (collected.has(index)) {
+        return '<li class="found"><b>' + item.label + '</b>' + item.detail + '</li>';
       }
-    };
-    check.addEventListener("click", check);
-    input.addEventListener("keydown", event => { if (event.key === "Enter") check(); });
-    stageEl.querySelector("#rr-hint").addEventListener("click", () => {
-      const hintText = stageEl.querySelector("#rr-hint-text");
-      if (hintLevel < hints[current].length) {
-        hintText.textContent = "PISTA " + (hintLevel + 1) + ": " + hints[current][hintLevel];
-        hintLevel += 1;
-        if (hintLevel === hints[current].length) {
-          stageEl.querySelector("#rr-hint").textContent = "VER ÚLTIMA PISTA";
+      return '<li><b>FRAGMENTO ' + String(index+1).padStart(2,"0") + '</b>Sin recuperar · busca el brillo en el mapa</li>';
+    }).join("");
+    updateProgress();
+  }
+
+  function drawPortal() {
+    const x = gate.x * tileSize + tileSize/2;
+    const y = gate.y * tileSize + tileSize/2;
+    const open = collected.size === stages[stageIndex].items.length;
+    const color = stages[stageIndex].palette.portal;
+    ctx.save();
+    ctx.shadowColor = color;
+    ctx.shadowBlur = open ? 22 : 8;
+    ctx.fillStyle = open ? color : "#53636a";
+    ctx.beginPath();
+    ctx.ellipse(x,y+2,15,20,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#101820";
+    ctx.beginPath();
+    ctx.ellipse(x,y+3,8,13,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = open ? "#fff0ce" : "#89969a";
+    ctx.font = "bold 10px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(open ? "✦" : "×",x,y+6);
+    ctx.restore();
+  }
+
+  function drawPlayer() {
+    const cx = player.x*tileSize + tileSize/2;
+    const cy = player.y*tileSize + tileSize/2;
+    ctx.save();
+    ctx.fillStyle = "#0006";
+    ctx.beginPath();
+    ctx.ellipse(cx,cy+14,13,5,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = "#b66e61";
+    ctx.beginPath();
+    ctx.moveTo(cx-10,cy-1);
+    ctx.lineTo(cx+10,cy-1);
+    ctx.lineTo(cx+8,cy+15);
+    ctx.lineTo(cx-8,cy+15);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#ead0a5";
+    ctx.fillRect(cx-8,cy+10,6,7);
+    ctx.fillRect(cx+2,cy+10,6,7);
+    ctx.fillStyle = "#3e5361";
+    ctx.fillRect(cx-9,cy-5,18,16);
+    ctx.fillStyle = "#e8c99e";
+    ctx.beginPath();
+    ctx.arc(cx,cy-10,8,0,Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = "#332b30";
+    ctx.beginPath();
+    ctx.arc(cx,cy-13,8,Math.PI,Math.PI*2);
+    ctx.lineTo(cx+7,cy-8);
+    ctx.lineTo(cx-7,cy-8);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = "#282b2d";
+    ctx.fillRect(cx-3,cy-10,2,2);
+    ctx.fillRect(cx+3,cy-10,2,2);
+    ctx.restore();
+  }
+
+  function drawMap() {
+    const s = stages[stageIndex];
+    const palette = s.palette;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for (let y=0;y<9;y++) {
+      for (let x=0;x<13;x++) {
+        const cell = maps[stageIndex][y][x];
+        const px=x*tileSize, py=y*tileSize;
+        if (cell === "#") {
+          const gradient = ctx.createLinearGradient(px,py,px+tileSize,py+tileSize);
+          gradient.addColorStop(0,palette.wall1);
+          gradient.addColorStop(1,palette.wall2);
+          ctx.fillStyle=gradient;
+          ctx.fillRect(px,py,tileSize,tileSize);
+          ctx.strokeStyle="#ffffff18";
+          ctx.strokeRect(px+3,py+3,tileSize-6,tileSize-6);
+          ctx.fillStyle="#ffffff14";
+          ctx.fillRect(px+7,py+7,tileSize-14,3);
+        } else {
+          ctx.fillStyle=((x+y)%2===0)?palette.floor1:palette.floor2;
+          ctx.fillRect(px,py,tileSize,tileSize);
+          ctx.strokeStyle="#ffffff0b";
+          ctx.strokeRect(px,py,tileSize,tileSize);
+          ctx.fillStyle="#ffffff12";
+          ctx.fillRect(px+8+(x%3)*5,py+10+(y%3)*4,3,3);
         }
-      } else {
-        hintText.textContent = "Ya has visto todas las pistas disponibles. Tómate tu tiempo y vuelve a leer las condiciones.";
       }
+    }
+
+    drawPortal();
+
+    s.items.forEach((item,index) => {
+      if (collected.has(index)) return;
+      const cx=item.x*tileSize+tileSize/2;
+      const cy=item.y*tileSize+tileSize/2;
+      ctx.save();
+      ctx.shadowColor=palette.glow;
+      ctx.shadowBlur=18;
+      ctx.fillStyle=palette.glow;
+      ctx.beginPath();
+      ctx.moveTo(cx,cy-15);
+      ctx.lineTo(cx+12,cy);
+      ctx.lineTo(cx,cy+15);
+      ctx.lineTo(cx-12,cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.shadowBlur=0;
+      ctx.fillStyle="#17232b";
+      ctx.font="bold 10px Arial";
+      ctx.textAlign="center";
+      ctx.textBaseline="middle";
+      ctx.fillText(item.short,cx,cy+1);
+      ctx.restore();
     });
-    stageEl.querySelector("#rr-next").addEventListener("click", () => {
-      if (!solved) return;
-      current += 1;
-      if (current < stages.length) {
-        renderStage();
-      } else {
-        casePanel.hidden = true;
-        finalPanel.hidden = false;
-        progressLabel.textContent = "EXPEDIENTE COMPLETADO";
-        progressState.textContent = "ACCESO CONCEDIDO";
-        progressFill.style.width = "100%";
-      }
-    });
-    input.focus({preventScroll:true});
+
+    drawPlayer();
   }
 
-  root.querySelector("#rr-restart").addEventListener("click", () => {
-    current = 0;
-    casePanel.hidden = false;
-    finalPanel.hidden = true;
-    renderStage();
+  function openTerminal() {
+    if (terminalOpen || stageSolved) return;
+    if (collected.size < stages[stageIndex].items.length) return;
+    terminalOpen=true;
+    const s=stages[stageIndex];
+    terminal.hidden=false;
+    riddleTitle.textContent=s.riddleTitle;
+    riddleCopy.textContent=s.riddleCopy;
+    feedback.textContent="El portal reconoce los fragmentos. Introduce tu respuesta.";
+    answerInput.value="";
+    answerInput.disabled=false;
+    checkButton.disabled=false;
+    continueButton.classList.remove("show");
+    status.textContent="¡Portal activado! Resuelve el acertijo para abrir el siguiente mundo.";
+    answerInput.focus({preventScroll:true});
+  }
+
+  function collectAtPlayer() {
+    const s=stages[stageIndex];
+    const itemIndex=s.items.findIndex((item,index) =>
+      !collected.has(index) && item.x===player.x && item.y===player.y
+    );
+    if (itemIndex>=0) {
+      collected.add(itemIndex);
+      const item=s.items[itemIndex];
+      status.textContent="Fragmento recuperado: " + item.label + ". " + item.detail;
+      updateClues();
+    }
+  }
+
+  function movePlayer(dx,dy) {
+    if (terminalOpen || stageSolved || !gameLayout || gameLayout.hidden) return;
+    const nx=player.x+dx, ny=player.y+dy;
+    if (nx<0 || nx>=13 || ny<0 || ny>=9 || maps[stageIndex][ny][nx]==="#") return;
+    player={x:nx,y:ny};
+    collectAtPlayer();
+    drawMap();
+    if (player.x===gate.x && player.y===gate.y) {
+      if (collected.size===stages[stageIndex].items.length) {
+        openTerminal();
+      } else {
+        const missing=stages[stageIndex].items.length-collected.size;
+        status.textContent="El portal sigue cerrado. Todavía faltan " + missing + (missing===1 ? " fragmento." : " fragmentos.");
+      }
+    } else if (collected.size===stages[stageIndex].items.length) {
+      status.textContent="Ya tienes todas las pistas. Busca el portal brillante del mapa.";
+    }
+  }
+
+  function beginStage() {
+    const s=stages[stageIndex];
+    player={x:1,y:1};
+    collected=new Set();
+    terminalOpen=false;
+    stageSolved=false;
+    hintLevel=0;
+    stageTag.textContent=s.tag;
+    stageTitle.textContent=s.title;
+    stageStory.textContent=s.story;
+    objective.textContent=s.objective;
+    mapName.textContent=s.mapName;
+    hintText.textContent="Puedes pedir una pista cuando la necesites.";
+    hintButton.disabled=false;
+    hintButton.textContent="PEDIR UNA PISTA";
+    terminal.hidden=true;
+    answerInput.value="";
+    answerInput.disabled=false;
+    checkButton.disabled=false;
+    feedback.textContent="";
+    continueButton.classList.remove("show");
+    status.textContent="Encuentra todos los fragmentos y después alcanza el portal.";
+    updateClues();
+    drawMap();
+  }
+
+  answerForm.addEventListener("submit",event => {
+    event.preventDefault();
+    if (!terminalOpen || stageSolved) return;
+    const s=stages[stageIndex];
+    const answer=normalize(answerInput.value);
+    const correct=s.answers.some(value => normalize(value)===answer);
+    if (!correct) {
+      feedback.textContent="Esa combinación no abre la cerradura. Revisa las pistas recuperadas y vuelve a intentarlo.";
+      feedback.style.color="#8b4c3b";
+      answerInput.focus();
+      answerInput.select();
+      return;
+    }
+    stageSolved=true;
+    feedback.textContent=s.success;
+    feedback.style.color="#315c42";
+    answerInput.disabled=true;
+    checkButton.disabled=true;
+    continueButton.textContent=stageIndex===stages.length-1 ? "TERMINAR AVENTURA ♥" : "SIGUIENTE MUNDO →";
+    continueButton.classList.add("show");
+    status.textContent="¡Prueba superada! La exploradora ha desbloqueado el camino.";
   });
 
-  renderStage();
+  continueButton.addEventListener("click",() => {
+    if (!stageSolved) return;
+    if (stageIndex<stages.length-1) {
+      stageIndex++;
+      beginStage();
+    } else {
+      gameLayout.hidden=true;
+      victory.hidden=false;
+      progressLabel.textContent="EXPEDIENTE COMPLETADO";
+      progressCount.textContent="4 / 4 LLAVES";
+      progressFill.style.width="100%";
+    }
+  });
+
+  hintButton.addEventListener("click",() => {
+    const s=stages[stageIndex];
+    if (hintLevel<s.hints.length) {
+      hintText.textContent="PISTA " + (hintLevel+1) + ": " + s.hints[hintLevel];
+      hintLevel++;
+      if (hintLevel===s.hints.length) hintButton.textContent="PISTAS MOSTRADAS";
+    } else {
+      hintText.textContent="Ya has visto todas las pistas de este mundo.";
+    }
+  });
+
+  const directions={
+    ArrowUp:[0,-1],w:[0,-1],W:[0,-1],
+    ArrowDown:[0,1],s:[0,1],S:[0,1],
+    ArrowLeft:[-1,0],a:[-1,0],A:[-1,0],
+    ArrowRight:[1,0],d:[1,0],D:[1,0]
+  };
+  root.addEventListener("keydown",event => {
+    if (event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    const delta=directions[event.key];
+    if (!delta) return;
+    event.preventDefault();
+    movePlayer(delta[0],delta[1]);
+  });
+
+  root.querySelectorAll("[data-dir]").forEach(button => {
+    button.addEventListener("click",() => {
+      const dir=button.dataset.dir;
+      const delta=dir==="up"?[0,-1]:dir==="down"?[0,1]:dir==="left"?[-1,0]:[1,0];
+      movePlayer(delta[0],delta[1]);
+      root.focus({preventScroll:true});
+    });
+  });
+
+  let touchStart=null;
+  canvas.addEventListener("pointerdown",event => {
+    touchStart={x:event.clientX,y:event.clientY};
+  });
+  canvas.addEventListener("pointerup",event => {
+    if (!touchStart) return;
+    const dx=event.clientX-touchStart.x;
+    const dy=event.clientY-touchStart.y;
+    touchStart=null;
+    if (Math.max(Math.abs(dx),Math.abs(dy))<24) return;
+    if (Math.abs(dx)>Math.abs(dy)) movePlayer(dx>0?1:-1,0);
+    else movePlayer(0,dy>0?1:-1);
+  });
+
+  restartButton.addEventListener("click",() => {
+    stageIndex=0;
+    victory.hidden=true;
+    gameLayout.hidden=false;
+    beginStage();
+  });
+
+  beginStage();
+  root.focus({preventScroll:true});
 }
 
 function updateCountdown() {
