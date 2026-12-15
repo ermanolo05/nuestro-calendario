@@ -2716,38 +2716,40 @@ function openDay(day) {
       initMemoryArchive();
     } else if (content.riddleRoom) {
       surprise.classList.remove("romantic-letter");
-      surprise.innerHTML = '<article class="day16-game-experience" id="day16-game" tabindex="0">
-        <div class="d16-topline"><span>AVENTURA INTERACTIVA · EXPEDIENTE 0016</span><span>4 MUNDOS · 4 ACERTIJOS</span></div>
-        <header class="d16-heading"><div class="d16-kicker">CONTROLES EN TUS MANOS</div><h1>La aventura de las cuatro llaves</h1><p>Irene, guía a la exploradora por cada mundo. Muévete, encuentra los fragmentos ocultos y llega al portal para resolver el acertijo. Cada pista está repartida por el escenario.</p></header>
-        <div class="d16-progress-wrap"><div class="d16-progress-meta"><span id="d16-progress-label">MUNDO 01 / 04</span><span id="d16-progress-count">0 / 4 LLAVES</span></div><div class="d16-progress-track"><i id="d16-progress-fill"></i></div></div>
-        <div class="d16-game-layout" id="d16-game-layout">
-          <section class="d16-info-panel">
-            <div class="d16-stage-tag" id="d16-stage-tag">MUNDO 01 · EL PASILLO DE LAS FECHAS</div>
-            <h2 id="d16-stage-title">Los primeros pasos</h2>
-            <p class="d16-story" id="d16-stage-story"></p>
-            <div class="d16-objective" id="d16-objective"></div>
-            <div class="d16-clue-title">PISTAS RECUPERADAS</div>
-            <ul class="d16-clues" id="d16-clues"></ul>
-            <div class="d16-hint-row"><button type="button" class="d16-hint-button" id="d16-hint">PEDIR UNA PISTA</button><p class="d16-hint-text" id="d16-hint-text">Puedes pedir una pista cuando la necesites.</p></div>
-            <section class="d16-terminal" id="d16-terminal" hidden>
-              <div class="d16-terminal-tag">PORTAL ACTIVADO · CERRADURA ABIERTA</div>
-              <h3 id="d16-riddle-title">Resuelve el acertijo</h3>
-              <p id="d16-riddle-copy"></p>
-              <form id="d16-answer-form"><div class="d16-answer-row"><input class="d16-answer" id="d16-answer" type="text" autocomplete="off" spellcheck="false" placeholder="ESCRIBE TU RESPUESTA" aria-label="Respuesta del acertijo"><button type="submit" class="d16-check" id="d16-check">COMPROBAR</button></div></form>
-              <p class="d16-feedback" id="d16-feedback" aria-live="polite"></p>
-              <button type="button" class="d16-continue" id="d16-continue">SIGUIENTE MUNDO →</button>
-            </section>
-          </section>
-          <section class="d16-play-panel">
-            <div class="d16-map-header"><strong id="d16-map-name">EL MAPA</strong><span>PORTAL ✧</span></div>
-            <div class="d16-canvas-frame"><canvas id="d16-canvas" width="624" height="432" aria-label="Laberinto del videojuego. Usa las flechas o WASD para mover a la exploradora."></canvas></div>
-            <div class="d16-game-status" id="d16-game-status" aria-live="polite">Encuentra todos los fragmentos y después alcanza el portal.</div>
-            <div class="d16-game-controls"><div class="d16-controls-hint">Muévete con las flechas, WASD o los controles de abajo. Cada toque avanza una casilla.</div><div class="d16-dpad" aria-label="Controles de movimiento"><button type="button" class="up" data-dir="up" aria-label="Arriba">↑</button><button type="button" class="left" data-dir="left" aria-label="Izquierda">←</button><button type="button" class="down" data-dir="down" aria-label="Abajo">↓</button><button type="button" class="right" data-dir="right" aria-label="Derecha">→</button></div></div>
-          </section>
-        </div>
-        <section class="d16-victory" id="d16-victory" hidden><div class="d16-victory-mark">EXPEDIENTE 0016 · COMPLETADO</div><h2>¡Has encontrado las cuatro llaves! ♥</h2><p>Has cruzado los cuatro mundos, recogido cada pista y resuelto los acertijos. No era cuestión de suerte: había que observar, pensar y no rendirse.</p><p class="love">Y mira que me gusta hacer planes contigo, pero lo que más ilusión me hace es que todavía nos quedan muchísimas aventuras por jugar. Te quiero. ♥</p><button class="d16-replay" id="d16-replay" type="button">VOLVER A JUGAR</button></section>
-        <footer class="d16-bottomline">UNA AVENTURA HECHA PARA TI · FIN DEL EXPEDIENTE</footer>
-      </article>';
+      surprise.innerHTML = [
+          "<article class=\"day16-game-experience\" id=\"day16-game\" tabindex=\"0\">",
+          "<div class=\"d16-topline\"><span>AVENTURA INTERACTIVA · EXPEDIENTE 0016</span><span>4 MUNDOS · 4 ACERTIJOS</span></div>",
+          "<header class=\"d16-heading\"><div class=\"d16-kicker\">CONTROLES EN TUS MANOS</div><h1>La aventura de las cuatro llaves</h1><p>Irene, guía a la exploradora por cada mundo. Muévete, encuentra los fragmentos ocultos y llega al portal para resolver el acertijo. Cada pista está repartida por el escenario.</p></header>",
+          "<div class=\"d16-progress-wrap\"><div class=\"d16-progress-meta\"><span id=\"d16-progress-label\">MUNDO 01 / 04</span><span id=\"d16-progress-count\">0 / 2 FRAGMENTOS</span></div><div class=\"d16-progress-track\"><i id=\"d16-progress-fill\"></i></div></div>",
+          "<div class=\"d16-game-layout\" id=\"d16-game-layout\">",
+          "<section class=\"d16-info-panel\">",
+          "<div class=\"d16-stage-tag\" id=\"d16-stage-tag\">MUNDO 01 · EL PASILLO DE LAS FECHAS</div>",
+          "<h2 id=\"d16-stage-title\">Los primeros pasos</h2>",
+          "<p class=\"d16-story\" id=\"d16-stage-story\"></p>",
+          "<div class=\"d16-objective\" id=\"d16-objective\"></div>",
+          "<div class=\"d16-clue-title\">PISTAS RECUPERADAS</div>",
+          "<ul class=\"d16-clues\" id=\"d16-clues\"></ul>",
+          "<div class=\"d16-hint-row\"><button type=\"button\" class=\"d16-hint-button\" id=\"d16-hint\">PEDIR UNA PISTA</button><p class=\"d16-hint-text\" id=\"d16-hint-text\">Puedes pedir una pista cuando la necesites.</p></div>",
+          "<section class=\"d16-terminal\" id=\"d16-terminal\" hidden>",
+          "<div class=\"d16-terminal-tag\">PORTAL ACTIVADO · CERRADURA ABIERTA</div>",
+          "<h3 id=\"d16-riddle-title\">Resuelve el acertijo</h3>",
+          "<p id=\"d16-riddle-copy\"></p>",
+          "<form id=\"d16-answer-form\"><div class=\"d16-answer-row\"><input class=\"d16-answer\" id=\"d16-answer\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"ESCRIBE TU RESPUESTA\" aria-label=\"Respuesta del acertijo\"><button type=\"submit\" class=\"d16-check\" id=\"d16-check\">COMPROBAR</button></div></form>",
+          "<p class=\"d16-feedback\" id=\"d16-feedback\" aria-live=\"polite\"></p>",
+          "<button type=\"button\" class=\"d16-continue\" id=\"d16-continue\">SIGUIENTE MUNDO →</button>",
+          "</section>",
+          "</section>",
+          "<section class=\"d16-play-panel\">",
+          "<div class=\"d16-map-header\"><strong id=\"d16-map-name\">EL MAPA</strong><span>PORTAL ✧</span></div>",
+          "<div class=\"d16-canvas-frame\"><canvas id=\"d16-canvas\" width=\"624\" height=\"432\" aria-label=\"Laberinto del videojuego. Usa las flechas o WASD para mover a la exploradora.\"></canvas></div>",
+          "<div class=\"d16-game-status\" id=\"d16-game-status\" aria-live=\"polite\">Encuentra todos los fragmentos y después alcanza el portal.</div>",
+          "<div class=\"d16-game-controls\"><div class=\"d16-controls-hint\">Muévete con las flechas, WASD o los controles de abajo. Cada toque avanza una casilla.</div><div class=\"d16-dpad\" aria-label=\"Controles de movimiento\"><button type=\"button\" class=\"up\" data-dir=\"up\" aria-label=\"Arriba\">↑</button><button type=\"button\" class=\"left\" data-dir=\"left\" aria-label=\"Izquierda\">←</button><button type=\"button\" class=\"down\" data-dir=\"down\" aria-label=\"Abajo\">↓</button><button type=\"button\" class=\"right\" data-dir=\"right\" aria-label=\"Derecha\">→</button></div></div>",
+          "</section>",
+          "</div>",
+          "<section class=\"d16-victory\" id=\"d16-victory\" hidden><div class=\"d16-victory-mark\">EXPEDIENTE 0016 · COMPLETADO</div><h2>¡Has encontrado las cuatro llaves! ♥</h2><p>Has cruzado los cuatro mundos, recogido cada pista y resuelto los acertijos. No era cuestión de suerte: había que observar, pensar y no rendirse.</p><p class=\"love\">Y mira que me gusta hacer planes contigo, pero lo que más ilusión me hace es que todavía nos quedan muchísimas aventuras por jugar. Te quiero. ♥</p><button class=\"d16-replay\" id=\"d16-replay\" type=\"button\">VOLVER A JUGAR</button></section>",
+          "<footer class=\"d16-bottomline\">UNA AVENTURA HECHA PARA TI · FIN DEL EXPEDIENTE</footer>",
+          "</article>"
+      ].join("");
       initRiddleRoom();
     } else if (content.cinema) {
       surprise.classList.remove("romantic-letter");
