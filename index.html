@@ -4776,7 +4776,8 @@ function initEscapeDesigner() {
     if (category.kind === "types") {
       const typeGroup = typeGroups[category.groupIndex];
       const typeItems = typeGroup.items.concat(category.groupIndex === 0 ? [["Sorpréndeme","✨","No elijo un tipo: quiero descubrir algo que nos enamore."]] : []);
-      return group(typeGroup.title,"stayType",typeItems,false,false) + imagePreview("stayType",state.stayType) +
+      const selectedInThisGroup = typeItems.some(function(item){return item[0] === state.stayType;});
+      return group(typeGroup.title,"stayType",typeItems,false,false) + imagePreview("stayType",selectedInThisGroup ? state.stayType : "") +
         "<p class='d17-hint'>Puedes cambiar tu elección tantas veces como quieras. Estas son tipologías y estilos de alojamiento: la disponibilidad y la denominación turística pueden variar según el destino.</p>";
     }
     if (category.kind === "fields") {
@@ -4855,7 +4856,7 @@ function initEscapeDesigner() {
     const total = wizardCategories.length;
     const percent = Math.round((state.step+1)/total*100);
     const progress = Array.from({length:total},function(_,i){return "<span class='" + (i <= state.step ? "done" : "") + "'></span>";}).join("");
-    const currentSelection = category.kind === "fields" ? true : (category.multi ? (Array.isArray(state[category.key]) && state[category.key].length > 0) : !!state[category.key]);
+    const currentSelection = category.kind === "fields" ? true : (category.kind === "types" ? typeGroups[category.groupIndex].items.concat(category.groupIndex === 0 ? [["Sorpréndeme","✨","No elijo un tipo: quiero descubrir algo que nos enamore."]] : []).some(function(item){return item[0] === state.stayType;}) : (category.multi ? (Array.isArray(state[category.key]) && state[category.key].length > 0) : !!state[category.key]));
     const nextLabel = state.step === total-1 ? "GUARDAR MI DISEÑO ♥" : (currentSelection ? "CONFIRMAR Y CONTINUAR →" : "SALTAR ESTA CATEGORÍA →");
     root.innerHTML = "<div class='d17-wrap'>" +
       "<div class='d17-topline'><span>AVENTURA INTERACTIVA · EXPEDIENTE 0017</span><span>DISEÑA TU ESCAPADA IDEAL</span></div>" +
