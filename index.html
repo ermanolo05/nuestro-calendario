@@ -2149,9 +2149,7 @@ function unlockedDays(now = new Date()) {
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
 
-  // El Día 17 queda disponible desde las 23:00 del 16 y durante todo el 17 de diciembre.
-  // El Día 18 mantiene su desbloqueo habitual a las 09:00.
-  if ((local.day === 16 && local.hour >= 23) || local.day === 17) return 17;
+
 
   // El día 16 se desbloquea con el horario general: 09:00, hora de Europe/Madrid.
   // Excepción puntual: el día 11 se adelanta al 10 de diciembre a las 20:00.
