@@ -4843,8 +4843,9 @@ function initEscapeDesigner() {
       "<div class='d17-summary-grid'>" + rows.map(function(row){return "<section class='d17-summary-card'><h3>" + esc(row[0]) + "</h3><p>" + esc(row[1]) + "</p></section>";}).join("") + "</div>" +
       "<div class='d17-love-note'>No hace falta que esté todo decidido hoy. Lo bonito es que ya tenemos una idea de ese pequeño mundo que nos gustaría compartir. El siguiente paso será encontrar el lugar que se parezca a este sueño. ♥</div>" +
       "<div class='d17-passport-sign'>DISEÑADO CON CARIÑO · DOS PERSONAS · UNA ESCAPADA</div></div>" +
-      "<div class='d17-final-actions'><button type='button' class='d17-action secondary' data-action='back-to-edit'>← EDITAR MI DISEÑO</button><button type='button' class='d17-action' data-action='copy'>COPIAR MI ESCAPADA</button><button type='button' class='d17-action' data-action='download'>DESCARGAR PASAPORTE ↓</button></div>" +
-      "<p class='d17-explain'>Este diseño guarda sus preferencias en este dispositivo. No reserva ni contrata ningún alojamiento: la elección y la reserva las haremos juntos.</p>";
+      "<div class='d17-final-actions'><button type='button' class='d17-action' data-action='share'>COMPARTIR CON MANUEL ♥</button><button type='button' class='d17-action secondary' data-action='back-to-edit'>← EDITAR MI DISEÑO</button><button type='button' class='d17-action secondary' data-action='copy'>COPIAR MI ESCAPADA</button><button type='button' class='d17-action secondary' data-action='download'>DESCARGAR PASAPORTE ↓</button></div>" +
+      "<p class='d17-explain'>Cuando termines, comparte el diseño conmigo para que pueda ver todas tus elecciones. Se abrirá el menú de compartir del móvil o del navegador; podrás enviármelo por WhatsApp. Si no está disponible, se copiará el resumen para que puedas pegármelo en un mensaje. El diseño también queda guardado en este dispositivo.</p>" +
+      "<p class='d17-explain'>Este diseño no reserva ni contrata ningún alojamiento: la elección y la reserva las haremos juntos.</p>";
   }
 
   function render() {
@@ -4908,6 +4909,25 @@ function initEscapeDesigner() {
     } else if (action.dataset.action === "back-to-edit") {
       state.step = wizardCategories.length - 1; save(); render();
       root.scrollIntoView({behavior:"smooth",block:"start"});
+    } else if (action.dataset.action === "share") {
+      const shareText = summaryText() + "\n\nHe diseñado nuestra próxima escapada. ¡Mira todo lo que he elegido! ♥";
+      if (navigator.share) {
+        navigator.share({
+          title: "Nuestra escapada perfecta ♥",
+          text: shareText,
+          url: window.location.href
+        }).then(function(){
+          action.textContent = "DISEÑO COMPARTIDO ♥";
+        }).catch(function(error){
+          if (error && error.name !== "AbortError") {
+            fallbackCopy(shareText,action);
+            action.textContent = "COPIADO · PÉGALO EN UN MENSAJE";
+          }
+        });
+      } else {
+        fallbackCopy(shareText,action);
+        action.textContent = "COPIADO · PÉGALO EN UN MENSAJE";
+      }
     } else if (action.dataset.action === "copy") {
       const textToCopy = summaryText();
       if (navigator.clipboard && navigator.clipboard.writeText) {
