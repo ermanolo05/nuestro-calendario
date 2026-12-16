@@ -1859,6 +1859,132 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 @media(prefers-reduced-motion:reduce){.d16-progress-track i{transition:none!important}}
 
 
+
+/* DÍA 17 · configurador completo de nuestra escapada rural */
+.modal:has(.day17-experience){
+  padding:0!important;align-items:stretch!important;justify-content:stretch!important;
+  overflow:hidden!important;background:#08110f!important;
+}
+.modal-card:has(.day17-experience){
+  width:100vw!important;height:100dvh!important;max-width:none!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  display:flex!important;flex-direction:column!important;overflow:auto!important;
+  background:#101a16!important;box-shadow:none!important;
+}
+.modal-card:has(.day17-experience)>.close{
+  z-index:100;position:fixed;right:17px;top:14px;width:44px;height:44px;
+  border-radius:50%;background:#10201be8;color:#f8efdf;border:1px solid #d5b078;
+  font-size:28px;backdrop-filter:blur(8px);
+}
+.modal-card:has(.day17-experience) .opening-scene,
+.modal-card:has(.day17-experience) .modal-caption{display:none!important}
+.modal-card:has(.day17-experience) .surprise,
+.modal-card:has(.day17-experience) .surprise.visible{
+  display:block!important;flex:1;min-height:0;width:100%;height:100%;
+  opacity:1!important;transform:none!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important;
+}
+.day17-experience{
+  --d17-ink:#f7efdf;--d17-muted:#bac5b8;--d17-gold:#e7c58c;--d17-line:#d5b07855;
+  width:100%;min-height:100%;position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(22px,3.8vh,42px) clamp(13px,3vw,42px) 34px;
+  color:var(--d17-ink);
+  background:
+    radial-gradient(ellipse at 10% 0%,#b4a16d18,transparent 35%),
+    radial-gradient(ellipse at 95% 85%,#62927a21,transparent 36%),
+    linear-gradient(145deg,#101b17,#1b2c23 54%,#101a16);
+  font-family:Georgia,"Times New Roman",serif;
+}
+.day17-experience:before{content:"";position:absolute;inset:10px;border:1px solid #d7b77a35;pointer-events:none;z-index:-1}
+.d17-wrap{width:min(1120px,100%);margin:0 auto;position:relative}
+.d17-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#d5b078;font:700 9px Arial,sans-serif;letter-spacing:.2em}
+.d17-topline span:last-child{color:#9eafa2}
+.d17-hero{text-align:center;max-width:820px;margin:27px auto 23px}
+.d17-kicker{display:inline-block;padding:7px 12px;border:1px solid #b68b55;color:#e3c28c;font:700 9px Arial,sans-serif;letter-spacing:.2em}
+.d17-hero h1{font:400 clamp(31px,5vw,54px) Georgia,serif;color:#fff4df;margin:15px 0 10px}
+.d17-hero p{max-width:720px;margin:0 auto;color:#c4cfc5;font:14px/1.8 Arial,sans-serif}
+.d17-progress{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:0 auto 25px;max-width:850px}
+.d17-progress span{height:4px;border-radius:8px;background:#ffffff20}
+.d17-progress span.done{background:linear-gradient(90deg,#bd945c,#f0d7a4);box-shadow:0 0 12px #e4c48a55}
+.d17-step-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 9px;color:#c9b58e;font:700 9px Arial,sans-serif;letter-spacing:.15em}
+.d17-panel{max-width:1050px;margin:0 auto;padding:clamp(18px,3.5vw,32px);border:1px solid #d3b27b66;border-radius:15px;background:linear-gradient(145deg,#21372dcc,#14231dcc);box-shadow:0 18px 55px #0005}
+.d17-panel h2{color:#fff0d6;font:400 clamp(25px,4vw,36px) Georgia,serif;margin:0 0 7px}
+.d17-lead{color:#bbc9be;font:13px/1.7 Arial,sans-serif;margin:0 0 22px}
+.d17-group{margin:22px 0 0}
+.d17-group:first-child{margin-top:0}
+.d17-group-title{display:flex;align-items:center;gap:9px;color:#e5c58e;font:700 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0 0 10px}
+.d17-group-title:after{content:"";height:1px;flex:1;background:#d4b77a35}
+.d17-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.d17-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.d17-choice{
+  min-width:0;min-height:82px;position:relative;display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:5px;text-align:left;padding:13px 15px;
+  border:1px solid #c5b18a3d;border-radius:10px;background:#ffffff08;color:#f4ead8;
+  cursor:pointer;transition:background .16s,border-color .16s,transform .16s;
+}
+.d17-choice:hover{border-color:#e4c48b99;background:#ffffff12;transform:translateY(-2px)}
+.d17-choice.selected{border-color:#e5c48b;background:linear-gradient(135deg,#b38a4a2b,#ffffff0c);box-shadow:inset 0 0 0 1px #e5c48b44}
+.d17-choice .d17-icon{font-size:23px;line-height:1.1}
+.d17-choice strong{font:700 12px/1.35 Arial,sans-serif;color:#fff1d9}
+.d17-choice small{font:11px/1.45 Arial,sans-serif;color:#b9c5ba}
+.d17-choice .d17-tick{position:absolute;right:10px;top:9px;color:#e8c98f;font:700 12px Arial,sans-serif}
+.d17-choice:focus-visible,.d17-nav button:focus-visible,.d17-action:focus-visible{outline:2px solid #f1d59d;outline-offset:3px}
+.d17-hint{margin:13px 0 0;color:#9eafa2;font:11px/1.6 Arial,sans-serif}
+.d17-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:18px}
+.d17-field{display:flex;flex-direction:column;gap:7px}
+.d17-field.full{grid-column:1/-1}
+.d17-field label{font:700 10px Arial,sans-serif;letter-spacing:.12em;color:#e2c48f;text-transform:uppercase}
+.d17-field input,.d17-field textarea{
+  width:100%;border:1px solid #cbb58a66;border-radius:8px;background:#0e1b17;color:#f8efdf;
+  padding:12px 13px;font:13px/1.5 Arial,sans-serif;outline:none;
+}
+.d17-field input:focus,.d17-field textarea:focus{border-color:#e6c58e;box-shadow:0 0 0 3px #e6c58e20}
+.d17-field textarea{min-height:94px;resize:vertical}
+.d17-nav{max-width:1050px;margin:16px auto 0;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.d17-nav-note{color:#aab8ad;font:10px/1.5 Arial,sans-serif}
+.d17-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.d17-action{border:1px solid #d9b879;border-radius:999px;padding:12px 19px;background:linear-gradient(135deg,#e8d09d,#b68b50);color:#1b211a;font:700 10px Arial,sans-serif;letter-spacing:.08em;cursor:pointer}
+.d17-action.secondary{background:transparent;color:#ead9b9;border-color:#a78a5a}
+.d17-action:disabled{opacity:.35;cursor:not-allowed}
+.d17-passport{max-width:1000px;margin:0 auto;border:1px solid #d8b77c;border-radius:16px;padding:clamp(22px,4vw,38px);background:linear-gradient(145deg,#f6efdf,#e9dcc0);color:#403327;box-shadow:0 22px 65px #0007}
+.d17-passport-head{text-align:center;border-bottom:1px solid #bba17b;padding-bottom:21px;margin-bottom:20px}
+.d17-passport-stamp{color:#987448;font:700 9px Arial,sans-serif;letter-spacing:.25em}
+.d17-passport h2{color:#654a31;font:italic 35px Georgia,serif;margin:10px 0 8px}
+.d17-passport-intro{font:italic 14px/1.7 Georgia,serif;color:#7a6247;max-width:700px;margin:0 auto}
+.d17-summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.d17-summary-card{padding:14px;border:1px solid #d0bd9b;border-radius:9px;background:#fff9ed}
+.d17-summary-card h3{margin:0 0 7px;color:#956f43;font:700 9px Arial,sans-serif;letter-spacing:.17em}
+.d17-summary-card p{margin:0;color:#4b3b2b;font:13px/1.7 Arial,sans-serif;white-space:pre-line}
+.d17-love-note{margin:18px 0 0;padding:17px;border-radius:9px;background:#eadcc1;text-align:center;color:#705339;font:italic 14px/1.8 Georgia,serif}
+.d17-passport-sign{text-align:center;margin:17px 0 0;color:#9c794e;font:700 9px Arial,sans-serif;letter-spacing:.19em}
+.d17-final-actions{max-width:1000px;margin:16px auto 0;display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.d17-storage-note{text-align:center;color:#9eafa2;font:10px Arial,sans-serif;margin:13px 0 0}
+.d17-explain{max-width:1000px;margin:14px auto 0;text-align:center;color:#9eafa2;font:11px/1.6 Arial,sans-serif}
+@media(max-width:760px){
+  .d17-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .d17-panel{padding:17px}
+}
+@media(max-width:560px){
+  .day17-experience{padding:62px 10px 24px}
+  .day17-experience:before{inset:5px}
+  .d17-topline{font-size:7px;letter-spacing:.11em}
+  .d17-hero{margin:19px auto 17px}
+  .d17-hero h1{font-size:32px}
+  .d17-hero p{font-size:12px}
+  .d17-grid,.d17-grid.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .d17-choice{min-height:77px;padding:10px}
+  .d17-choice .d17-icon{font-size:20px}
+  .d17-choice strong{font-size:11px}
+  .d17-choice small{font-size:10px}
+  .d17-fields{grid-template-columns:1fr}
+  .d17-field.full{grid-column:auto}
+  .d17-summary-grid{grid-template-columns:1fr}
+  .d17-passport h2{font-size:29px}
+  .d17-nav{align-items:flex-end}
+  .d17-nav-note{max-width:130px}
+  .d17-action{padding:11px 13px;font-size:9px}
+}
+
 </style>
 </head>
 <body>
@@ -2182,6 +2308,9 @@ function getSurprise(day) {
   }
   if (day === 16) {
     return { title: "La aventura de las cuatro llaves", riddleRoom: true };
+  }
+  if (day === 17) {
+    return { title: "Diseñemos nuestra escapada perfecta", escapeDesigner: true };
   }
   if (day === 20) {
     return {
@@ -2716,6 +2845,10 @@ function openDay(day) {
           <footer class="archive-footer">FIN DEL ARCHIVO · NUESTRA HISTORIA SIGUE</footer>
         </article>`;
       initMemoryArchive();
+    } else if (content.escapeDesigner) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = "<article class='day17-experience' id='escape-designer'></article>";
+      initEscapeDesigner();
     } else if (content.riddleRoom) {
       surprise.classList.remove("romantic-letter");
       surprise.innerHTML = [
@@ -4263,6 +4396,448 @@ function initDay3Player() {
   audio.load();
   render();
 }
+
+/* DÍA 17 · diseñador interactivo de nuestra escapada rural */
+function initEscapeDesigner() {
+  const root = document.getElementById("escape-designer");
+  if (!root || root.dataset.ready === "1") return;
+  root.dataset.ready = "1";
+
+  const storageKey = "nuestro-calendario-dia17-escapada-v1";
+  const defaultState = {
+    step: 0,
+    stayType: "",
+    landscape: "",
+    area: "",
+    privacy: "",
+    bed: "",
+    layout: "",
+    comforts: [],
+    luxuries: [],
+    style: "",
+    atmosphere: [],
+    welcome: "",
+    food: [],
+    foodNotes: "",
+    activities: [],
+    pace: "",
+    duration: "",
+    timing: "",
+    budget: "",
+    transport: "",
+    dateNotes: "",
+    mustHave: ""
+  };
+  let state = Object.assign({}, defaultState);
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (saved && typeof saved === "object") state = Object.assign({}, defaultState, saved);
+  } catch (error) {}
+
+  const typeGroups = [
+    { title: "Cabañas y construcciones de madera", items: [
+      ["Cabaña de madera","🏡","La clásica escapada de bosque, madera y calidez."],
+      ["Cabaña A-frame","🔺","Techo triangular, ventanales y estética alpina."],
+      ["Casa del árbol","🌳","Elevada entre ramas, con terraza y vistas verdes."],
+      ["Cabaña de cristal","🪟","Grandes ventanales para sentir la naturaleza desde la cama."],
+      ["Tiny house","🚪","Pequeña, ingeniosa y muy acogedora."],
+      ["Casa estilo hobbit","🌿","Integrada en la tierra, con formas redondeadas."],
+      ["Chalet alpino","🏔️","Aire de montaña, madera robusta y ambiente de refugio."]
+    ]},
+    { title: "Casas rurales tradicionales", items: [
+      ["Casa rural de piedra","🪨","Muros de piedra, carácter y encanto tradicional."],
+      ["Masía / masovería","🫒","Casa de campo mediterránea, patio y paisaje rural."],
+      ["Cortijo andaluz","🌾","Patio, cal, naturaleza y esencia del sur."],
+      ["Pazo / casona","🏛️","Casa señorial histórica con jardines y personalidad."],
+      ["Caserío / borda","🌲","Arquitectura tradicional de montaña y entorno verde."],
+      ["Casa de aldea","🏘️","Una vivienda acogedora dentro de un pequeño pueblo."],
+      ["Casa cueva","🕯️","Habitaciones excavadas o integradas en la roca."],
+      ["Molino rehabilitado","⚙️","Un antiguo molino transformado en alojamiento."],
+      ["Chozo tradicional","🌾","Construcción rural rústica y singular."]
+    ]},
+    { title: "Glamping y alojamientos singulares", items: [
+      ["Domo geodésico","🌐","Estructura panorámica, original y muy luminosa."],
+      ["Burbuja panorámica","🫧","Dormir viendo el cielo y las estrellas."],
+      ["Yurta mongola","🏕️","Alojamiento circular con ambiente cálido y especial."],
+      ["Tienda safari","⛺","Glamping con cama cómoda y terraza en plena naturaleza."],
+      ["Tipi","🔥","Una experiencia diferente, sencilla y con encanto."],
+      ["Caravana vintage / vagón","🚂","Un alojamiento pequeño con estética retro."],
+      ["Cabaña flotante","🛶","Sobre el agua o junto a un embarcadero."],
+      ["Faro / torre rehabilitada","🗼","Un edificio singular convertido en refugio."],
+      ["Refugio de montaña","🏔️","Un rincón apartado para desconectar."]
+    ]},
+    { title: "Otras formas de turismo rural", items: [
+      ["Apartamento rural","🏠","Práctico, independiente y en un entorno rural."],
+      ["Hotel rural con encanto","🛎️","Habitación especial y servicios de alojamiento."],
+      ["Agroturismo / casa de campo","🐓","Una estancia vinculada a una finca o explotación rural."]
+    ]}
+  ];
+
+  const options = {
+    landscape: [
+      ["Bosque frondoso","🌲","Árboles alrededor y sensación de aislamiento."],
+      ["Montaña","🏔️","Vistas a montañas y aire puro."],
+      ["Junto a un río o lago","💧","Agua, tranquilidad y sonidos de naturaleza."],
+      ["Valle y praderas","🌿","Campos abiertos y paisajes verdes."],
+      ["Viñedos u olivares","🍇","Paisaje mediterráneo y atardeceres."],
+      ["Costa rural","🌊","Naturaleza y mar, lejos de zonas masificadas."],
+      ["Paisaje nevado","❄️","Una escapada de invierno de postal."],
+      ["Pueblo pequeño","🏘️","Cerca de restaurantes y calles con encanto."]
+    ],
+    area: [
+      ["Alicante y alrededores","📍","Sin alejarnos demasiado de casa."],
+      ["Comunidad Valenciana","🍊","Interior, montaña o costa tranquila."],
+      ["A unas horas en coche","🚗","Una escapada por carretera sin ir demasiado lejos."],
+      ["Cualquier lugar de España","🇪🇸","Lo importante es que el alojamiento merezca la pena."],
+      ["Sin destino decidido","✨","Primero elegimos el alojamiento y luego vemos dónde está."]
+    ],
+    privacy: [
+      ["Aislada y sin vecinos a la vista","🌙","Máxima intimidad y silencio."],
+      ["En una finca privada","🌳","Nuestro espacio exterior para nosotros."],
+      ["Cerca de un pueblo","🏘️","Privacidad, pero con servicios a mano."],
+      ["Me da igual","🤍","Que decida el encanto del sitio."]
+    ],
+    bed: [
+      ["Cama king size","🛏️","Grande, cómoda y protagonista de la habitación."],
+      ["Cama queen size","🤎","Una cama amplia y acogedora."],
+      ["Cama con dosel","👑","Un toque romántico y especial."],
+      ["Loft o altillo","🪵","Dormitorio abierto con personalidad."],
+      ["Me dejo sorprender","✨","La cama más bonita que tenga el alojamiento."]
+    ],
+    layout: [
+      ["Estudio diáfano","🪟","Todo integrado en un único espacio."],
+      ["Dormitorio independiente","🚪","Una habitación separada y acogedora."],
+      ["Dormitorio con vistas","🌄","Despertarnos mirando el paisaje."],
+      ["Dos alturas / altillo","🪜","Un espacio con distribución diferente."]
+    ],
+    comforts: [
+      ["Chimenea de leña","🔥"],
+      ["Ventanales panorámicos","🪟"],
+      ["Terraza privada","🌅"],
+      ["Jardín o parcela propia","🌱"],
+      ["Cocina equipada","🍳"],
+      ["Barbacoa exterior","🥩"],
+      ["Proyector o cine privado","🎬"],
+      ["Hamaca o columpio","🌿"],
+      ["Piscina privada","🏊"],
+      ["Piscina climatizada","♨️"],
+      ["Aire acondicionado / calefacción","🌡️"],
+      ["Balcón con vistas","🌄"]
+    ],
+    luxuries: [
+      ["Jacuzzi interior privado","🛁"],
+      ["Jacuzzi exterior privado","♨️"],
+      ["Bañera exenta","🫧"],
+      ["Sauna privada","🧖"],
+      ["Ducha efecto lluvia","🚿"],
+      ["Spa o zona wellness","🕯️"],
+      ["Cama extragrande y colchón premium","☁️"],
+      ["Amenities especiales y albornoces","🧴"]
+    ],
+    style: [
+      ["Rústico y cálido","🪵"],
+      ["Nórdico y minimalista","🤍"],
+      ["Romántico y elegante","🕯️"],
+      ["Boho natural","🌾"],
+      ["Moderno de lujo","✨"],
+      ["Cabaña de montaña","🏔️"]
+    ],
+    atmosphere: [
+      ["Velas y luz tenue","🕯️"],
+      ["Guirnaldas de luces cálidas","✨"],
+      ["Pétalos y flores","🌹"],
+      ["Chimenea encendida al llegar","🔥"],
+      ["Música suave de bienvenida","🎶"],
+      ["Vistas al atardecer","🌅"],
+      ["Desayuno sorpresa preparado","🥐"],
+      ["Una botella y algo para brindar","🥂"]
+    ],
+    welcome: [
+      ["Una cesta de productos locales","🧺"],
+      ["Flores y una nota romántica","💐"],
+      ["Dulces, chocolate y bebida","🍫"],
+      ["Un detalle de spa y relax","🧖"],
+      ["Sin sorpresas, tranquilidad total","🤍"]
+    ],
+    food: [
+      ["Desayuno servido en la cabaña","🥐"],
+      ["Cesta de desayuno en la puerta","🧺"],
+      ["Brunch largo sin prisas","🥞"],
+      ["Cena romántica en el alojamiento","🍽️"],
+      ["Barbacoa o cena al aire libre","🔥"],
+      ["Picnic en plena naturaleza","🧀"],
+      ["Productos locales y degustación","🍷"],
+      ["Cocinar juntos en la cabaña","👩‍🍳"],
+      ["Que tenga restaurante cerca","🍴"]
+    ],
+    activities: [
+      ["Ruta de senderismo sencilla","🥾"],
+      ["Mirar las estrellas","🌌"],
+      ["Jacuzzi y spa sin horarios","♨️"],
+      ["Masaje en pareja","💆"],
+      ["Paseo en bici","🚲"],
+      ["Paseo a caballo","🐎"],
+      ["Kayak o actividad acuática","🛶"],
+      ["Visitar pueblos bonitos","🏘️"],
+      ["Cata de vinos o productos locales","🍇"],
+      ["Juegos de mesa y manta","🎲"],
+      ["Película y palomitas","🍿"],
+      ["Leer y descansar sin planes","📖"],
+      ["Fotografías y rincones especiales","📸"],
+      ["Actividad de aventura","🧗"],
+      ["Solo nosotros, sin agenda","🤍"]
+    ],
+    pace: [
+      ["Relax absoluto","☁️","Descansar, comer rico y disfrutar del alojamiento."],
+      ["Un poco de todo","🌿","Combinar descanso con alguna actividad."],
+      ["Aventura y exploración","🧭","Aprovechar para descubrir el entorno."]
+    ],
+    duration: [
+      ["Una noche","🌙"],
+      ["Dos noches","🌙🌙"],
+      ["Tres noches","🌙🌙🌙"],
+      ["Cuatro o más noches","✨"],
+      ["Una semana si nos encaja","🗓️"]
+    ],
+    timing: [
+      ["Cuando encontremos el sitio perfecto","🤍"],
+      ["Un fin de semana cualquiera","📆"],
+      ["Un puente o festivo","🎉"],
+      ["En invierno","❄️"],
+      ["En primavera","🌷"],
+      ["En verano","☀️"],
+      ["En otoño","🍂"]
+    ],
+    budget: [
+      ["Hasta 200 € en total","€"],
+      ["200–350 € en total","€€"],
+      ["350–500 € en total","€€€"],
+      ["500–700 € en total","€€€€"],
+      ["Más de 700 € si merece la pena","✨"],
+      ["Prefiero ver opciones antes","🤍"]
+    ],
+    transport: [
+      ["Ir en nuestro coche","🚗"],
+      ["Transporte público si es posible","🚆"],
+      ["Lo decidimos según el lugar","🧭"]
+    ]
+  };
+
+  function esc(value) {
+    return String(value == null ? "" : value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  function save() {
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (error) {}
+  }
+  function isSelected(key,value,multi) {
+    return multi ? (Array.isArray(state[key]) && state[key].includes(value)) : state[key] === value;
+  }
+  function choiceButton(key,item,multi) {
+    const name = item[0], icon = item[1], description = item[2] || "";
+    const selected = isSelected(key,name,multi);
+    return "<button type='button' class='d17-choice" + (selected ? " selected" : "") + "' data-choice='1' data-field='" + esc(key) + "' data-value='" + esc(name) + "' data-multi='" + (multi ? "1" : "0") + "' aria-pressed='" + (selected ? "true" : "false") + "'>" +
+      "<span class='d17-tick'>" + (selected ? "✓" : (multi ? "+" : "")) + "</span><span class='d17-icon'>" + esc(icon) + "</span><strong>" + esc(name) + "</strong>" +
+      (description ? "<small>" + esc(description) + "</small>" : "") + "</button>";
+  }
+  function choiceGrid(key,items,multi,twoColumns) {
+    return "<div class='d17-grid" + (twoColumns ? " two" : "") + "'>" + items.map(function(item){return choiceButton(key,item,multi);}).join("") + "</div>";
+  }
+  function group(title,key,items,multi,twoColumns) {
+    return "<section class='d17-group'><h3 class='d17-group-title'>" + esc(title) + "</h3>" + choiceGrid(key,items,multi,twoColumns) + "</section>";
+  }
+  function field(label,key,value,placeholder,full,area) {
+    const className = "d17-field" + (full ? " full" : "");
+    if (area) {
+      return "<div class='" + className + "'><label for='d17-" + key + "'>" + esc(label) + "</label><textarea id='d17-" + key + "' data-text='" + key + "' placeholder='" + esc(placeholder || "") + "'>" + esc(value) + "</textarea></div>";
+    }
+    return "<div class='" + className + "'><label for='d17-" + key + "'>" + esc(label) + "</label><input id='d17-" + key + "' data-text='" + key + "' type='text' value='" + esc(value) + "' placeholder='" + esc(placeholder || "") + "'></div>";
+  }
+  function selectedText(key) {
+    const value = state[key];
+    if (Array.isArray(value)) return value.length ? value.join(" · ") : "Por decidir";
+    return value || "Por decidir";
+  }
+  const stepTitles = ["El alojamiento","El entorno","La cabaña por dentro","Ambiente y gastronomía","Nuestros planes","Cuándo y cuánto"];
+  const stepDescriptions = [
+    "Empieza eligiendo dónde te gustaría pasar esos días. Hay alojamientos clásicos, rurales y muy especiales.",
+    "Ahora imagina el paisaje, la ubicación y cuánta intimidad te gustaría tener.",
+    "Vamos a diseñar ese refugio por dentro: cómo dormiríamos y qué comodidades no pueden faltar.",
+    "Los pequeños detalles hacen que una estancia se convierta en un recuerdo. Elige el ambiente y cómo nos gustaría comer.",
+    "¿Qué nos apetece hacer allí? Puedes elegir muchos planes o ninguno.",
+    "Últimos detalles: duración, época del año, presupuesto y cualquier cosa que quieras añadir."
+  ];
+
+  function renderTypeGroups() {
+    return typeGroups.map(function(category){
+      return group(category.title,"stayType",category.items.concat(category.title === "Cabañas y construcciones de madera" ? [["Sorpréndeme","✨","No elijo un tipo: quiero descubrir algo que nos enamore."]] : []),false,false);
+    }).join("");
+  }
+
+  function renderStepBody() {
+    if (state.step === 0) {
+      return renderTypeGroups() + "<p class='d17-hint'>Puedes cambiar tu elección tantas veces como quieras. Estas son tipologías y estilos de alojamiento: la disponibilidad y la denominación turística pueden variar según el destino.</p>";
+    }
+    if (state.step === 1) {
+      return group("El paisaje que nos gustaría","landscape",options.landscape,false,false) +
+        group("¿En qué zona buscamos?","area",options.area,false,true) +
+        group("¿Cuánta privacidad queremos?","privacy",options.privacy,false,true);
+    }
+    if (state.step === 2) {
+      return group("La cama y la distribución","bed",options.bed,false,true) +
+        group("Cómo nos gustaría que estuviera distribuida","layout",options.layout,false,true) +
+        group("Comodidades que nos encantaría tener · puedes elegir varias","comforts",options.comforts,true,false) +
+        group("Un toque de lujo y bienestar · elige todas las que quieras","luxuries",options.luxuries,true,false);
+    }
+    if (state.step === 3) {
+      return group("El estilo de decoración","style",options.style,false,true) +
+        group("El ambiente al llegar · selección múltiple","atmosphere",options.atmosphere,true,false) +
+        group("Un detalle de bienvenida","welcome",options.welcome,false,true) +
+        group("Cómo nos gustaría disfrutar de la comida · selección múltiple","food",options.food,true,false) +
+        "<div class='d17-fields'>" + field("Alergias, intolerancias o preferencias de comida","foodNotes",state.foodNotes,"Por ejemplo: sin lactosa, vegetariano…",true,true) + "</div>";
+    }
+    if (state.step === 4) {
+      return group("Planes y experiencias · puedes elegir varios","activities",options.activities,true,false) +
+        group("El ritmo de nuestra escapada","pace",options.pace,false,true);
+    }
+    if (state.step === 5) {
+      return group("¿Cuántas noches?","duration",options.duration,false,true) +
+        group("¿Cuándo nos gustaría ir?","timing",options.timing,false,true) +
+        group("Presupuesto orientativo para los dos · alojamiento y extras","budget",options.budget,false,true) +
+        group("Cómo llegaríamos","transport",options.transport,false,true) +
+        "<div class='d17-fields'>" +
+          field("¿Hay alguna fecha, mes o puente que te ilusione?","dateNotes",state.dateNotes,"Puedes dejarlo en blanco si no lo sabes todavía.",true,false) +
+          field("¿Qué es imprescindible para que sea perfecta?","mustHave",state.mustHave,"Ese detalle que no puede faltar, por pequeño que sea…",true,true) +
+        "</div>";
+    }
+    return "";
+  }
+
+  function summaryText() {
+    const rows = [
+      ["Tipo de alojamiento",selectedText("stayType")],
+      ["Paisaje",selectedText("landscape")],
+      ["Zona",selectedText("area")],
+      ["Privacidad",selectedText("privacy")],
+      ["Cama",selectedText("bed")],
+      ["Distribución",selectedText("layout")],
+      ["Comodidades",selectedText("comforts")],
+      ["Bienestar y lujo",selectedText("luxuries")],
+      ["Decoración",selectedText("style")],
+      ["Ambiente",selectedText("atmosphere")],
+      ["Bienvenida",selectedText("welcome")],
+      ["Gastronomía",selectedText("food")],
+      ["Preferencias de comida",state.foodNotes || "Sin indicaciones"],
+      ["Actividades",selectedText("activities")],
+      ["Ritmo",selectedText("pace")],
+      ["Duración",selectedText("duration")],
+      ["Época",selectedText("timing")],
+      ["Presupuesto",selectedText("budget")],
+      ["Transporte",selectedText("transport")],
+      ["Fechas o ideas",state.dateNotes || "Sin fecha decidida"],
+      ["Imprescindible",state.mustHave || "Por descubrir juntos"]
+    ];
+    return "NUESTRA ESCAPADA PERFECTA ♥\nDÍA 17 · DISEÑADA POR NOSOTROS\n\n" + rows.map(function(row){return row[0].toUpperCase() + "\n" + row[1];}).join("\n\n") + "\n\nEl destino definitivo y la reserva los elegiremos juntos.";
+  }
+
+  function renderFinal() {
+    const stay = state.stayType || "el alojamiento que más ilusión nos haga";
+    const place = state.landscape ? " en un entorno de " + state.landscape.toLowerCase() : "";
+    const opener = "Nuestro refugio será " + stay.toLowerCase() + place + ".";
+    const rows = [
+      ["01 · EL REFUGIO", "Alojamiento: " + selectedText("stayType") + "\nCama: " + selectedText("bed") + "\nDistribución: " + selectedText("layout")],
+      ["02 · EL ENTORNO", "Paisaje: " + selectedText("landscape") + "\nZona: " + selectedText("area") + "\nPrivacidad: " + selectedText("privacy")],
+      ["03 · COMODIDADES", "En la cabaña: " + selectedText("comforts") + "\nBienestar: " + selectedText("luxuries")],
+      ["04 · AMBIENTE Y SABORES", "Decoración: " + selectedText("style") + "\nAmbiente: " + selectedText("atmosphere") + "\nBienvenida: " + selectedText("welcome") + "\nComida: " + selectedText("food") + "\nPreferencias: " + (state.foodNotes || "Sin indicaciones")],
+      ["05 · EXPERIENCIAS", "Actividades: " + selectedText("activities") + "\nRitmo: " + selectedText("pace")],
+      ["06 · ORGANIZACIÓN", "Duración: " + selectedText("duration") + "\nCuándo: " + selectedText("timing") + "\nPresupuesto: " + selectedText("budget") + "\nTransporte: " + selectedText("transport") + "\nFechas o ideas: " + (state.dateNotes || "Por decidir")],
+      ["NUESTRO IMPRESCINDIBLE", state.mustHave || "Lo descubriremos juntos."]
+    ];
+    return "<div class='d17-passport' id='d17-passport'>" +
+      "<div class='d17-passport-head'><div class='d17-passport-stamp'>✦ PASAPORTE DE NUESTRA PRÓXIMA AVENTURA ✦</div><h2>Nuestra escapada perfecta</h2><p class='d17-passport-intro'>" + esc(opener) + " Este es el refugio que has imaginado para compartirlo conmigo.</p></div>" +
+      "<div class='d17-summary-grid'>" + rows.map(function(row){return "<section class='d17-summary-card'><h3>" + esc(row[0]) + "</h3><p>" + esc(row[1]) + "</p></section>";}).join("") + "</div>" +
+      "<div class='d17-love-note'>No hace falta que esté todo decidido hoy. Lo bonito es que ya tenemos una idea de ese pequeño mundo que nos gustaría compartir. El siguiente paso será encontrar el lugar que se parezca a este sueño. ♥</div>" +
+      "<div class='d17-passport-sign'>DISEÑADO CON CARIÑO · DOS PERSONAS · UNA ESCAPADA</div></div>" +
+      "<div class='d17-final-actions'><button type='button' class='d17-action secondary' data-action='back-to-edit'>← EDITAR MI DISEÑO</button><button type='button' class='d17-action' data-action='copy'>COPIAR MI ESCAPADA</button><button type='button' class='d17-action' data-action='download'>DESCARGAR PASAPORTE ↓</button></div>" +
+      "<p class='d17-explain'>Este diseño guarda sus preferencias en este dispositivo. No reserva ni contrata ningún alojamiento: la elección y la reserva las haremos juntos.</p>";
+  }
+
+  function render() {
+    if (state.step >= 6) {
+      root.innerHTML = "<div class='d17-wrap'><div class='d17-topline'><span>AVENTURA INTERACTIVA · EXPEDIENTE 0017</span><span>EL VIAJE LO DISEÑAS TÚ</span></div><header class='d17-hero'><div class='d17-kicker'>✦ TU IDEA · NUESTRO PRÓXIMO RECUERDO ✦</div><h1>Así sería nuestra escapada…</h1><p>Has diseñado el refugio. Ahora tenemos una lista de deseos para encontrar el lugar que encaje con nosotros.</p></header>" + renderFinal() + "</div>";
+      return;
+    }
+    const progress = Array.from({length:6},function(_,i){return "<span class='" + (i <= state.step ? "done" : "") + "'></span>";}).join("");
+    root.innerHTML = "<div class='d17-wrap'>" +
+      "<div class='d17-topline'><span>AVENTURA INTERACTIVA · EXPEDIENTE 0017</span><span>DISEÑA TU ESCAPADA IDEAL</span></div>" +
+      "<header class='d17-hero'><div class='d17-kicker'>✦ UNA INVITACIÓN PARA DOS ✦</div><h1>Diseñemos nuestra escapada perfecta</h1><p>Elige cada detalle de ese pequeño refugio al que nos gustaría escaparnos. No hay respuestas equivocadas: imagina, combina y crea un viaje a nuestra manera.</p></header>" +
+      "<div class='d17-step-meta'><span>PASO " + (state.step+1) + " DE 6 · " + esc(stepTitles[state.step].toUpperCase()) + "</span><span>" + Math.round((state.step+1)/6*100) + "%</span></div>" +
+      "<div class='d17-progress'>" + progress + "</div>" +
+      "<section class='d17-panel'><h2>" + esc(stepTitles[state.step]) + "</h2><p class='d17-lead'>" + esc(stepDescriptions[state.step]) + "</p>" + renderStepBody() + "</section>" +
+      "<div class='d17-nav'><span class='d17-nav-note'>♥ Tus elecciones se guardan automáticamente en este dispositivo.</span><div class='d17-actions'>" +
+      "<button type='button' class='d17-action secondary' data-action='prev'" + (state.step===0 ? " disabled" : "") + ">← ANTERIOR</button>" +
+      "<button type='button' class='d17-action' data-action='next'>" + (state.step===5 ? "CREAR MI ESCAPADA ♥" : "SIGUIENTE →") + "</button></div></div></div>";
+  }
+
+  root.addEventListener("input",function(event){
+    const input = event.target.closest("[data-text]");
+    if (!input) return;
+    state[input.dataset.text] = input.value;
+    save();
+  });
+
+  root.addEventListener("click",function(event){
+    const choice = event.target.closest("[data-choice]");
+    if (choice) {
+      const key = choice.dataset.field;
+      const value = choice.dataset.value;
+      if (choice.dataset.multi === "1") {
+        if (!Array.isArray(state[key])) state[key] = [];
+        state[key] = state[key].includes(value) ? state[key].filter(function(item){return item!==value;}) : state[key].concat(value);
+      } else {
+        state[key] = value;
+      }
+      save();
+      render();
+      return;
+    }
+    const action = event.target.closest("[data-action]");
+    if (!action) return;
+    if (action.dataset.action === "prev" && state.step > 0) {
+      state.step--; save(); render();
+    } else if (action.dataset.action === "next") {
+      state.step = Math.min(6,state.step+1); save(); render();
+      root.scrollIntoView({behavior:"smooth",block:"start"});
+    } else if (action.dataset.action === "back-to-edit") {
+      state.step = 5; save(); render();
+      root.scrollIntoView({behavior:"smooth",block:"start"});
+    } else if (action.dataset.action === "copy") {
+      const textToCopy = summaryText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(function(){action.textContent="COPIADO ♥";}).catch(function(){fallbackCopy(textToCopy,action);});
+      } else fallbackCopy(textToCopy,action);
+    } else if (action.dataset.action === "download") {
+      const blob = new Blob([summaryText()],{type:"text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url; link.download = "nuestra-escapada-perfecta-dia-17.txt";
+      document.body.appendChild(link); link.click(); link.remove();
+      URL.revokeObjectURL(url);
+      action.textContent="PASAPORTE DESCARGADO ♥";
+    }
+  });
+
+  function fallbackCopy(textToCopy,button) {
+    const area = document.createElement("textarea");
+    area.value=textToCopy; area.style.position="fixed"; area.style.opacity="0";
+    document.body.appendChild(area); area.select();
+    try { document.execCommand("copy"); button.textContent="COPIADO ♥"; }
+    catch (error) { button.textContent="COPIA NO DISPONIBLE"; }
+    area.remove();
+  }
+
+  render();
+}
+
 </script>
 </body>
 </html>
