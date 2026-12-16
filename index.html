@@ -1903,7 +1903,7 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
 .d17-kicker{display:inline-block;padding:7px 12px;border:1px solid #b68b55;color:#e3c28c;font:700 9px Arial,sans-serif;letter-spacing:.2em}
 .d17-hero h1{font:400 clamp(31px,5vw,54px) Georgia,serif;color:#fff4df;margin:15px 0 10px}
 .d17-hero p{max-width:720px;margin:0 auto;color:#c4cfc5;font:14px/1.8 Arial,sans-serif}
-.d17-progress{display:grid;grid-template-columns:repeat(19,1fr);gap:6px;margin:0 auto 25px;max-width:850px}
+.d17-progress{display:grid;grid-template-columns:repeat(22,1fr);gap:6px;margin:0 auto 25px;max-width:850px}
 .d17-progress span{height:4px;border-radius:8px;background:#ffffff20}
 .d17-progress span.done{background:linear-gradient(90deg,#bd945c,#f0d7a4);box-shadow:0 0 12px #e4c48a55}
 .d17-step-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 0 9px;color:#c9b58e;font:700 9px Arial,sans-serif;letter-spacing:.15em}
@@ -4417,7 +4417,7 @@ function initEscapeDesigner() {
   const storageKey = "nuestro-calendario-dia17-escapada-v1";
   const defaultState = {
     step: 0,
-    wizardVersion: 2,
+    wizardVersion: 3,
     stayType: "",
     landscape: "",
     area: "",
@@ -4445,10 +4445,14 @@ function initEscapeDesigner() {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
     if (saved && typeof saved === "object") {
       state = Object.assign({}, defaultState, saved);
-      if (!saved.wizardVersion) {
+      if (saved.wizardVersion === 2) {
+        const oldStep = Math.max(0, Math.min(18, Number(saved.step) || 0));
+        state.step = [0, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21][oldStep];
+        state.wizardVersion = 3;
+      } else if (!saved.wizardVersion) {
         const oldStep = Math.max(0, Math.min(6, Number(saved.step) || 0));
-        state.step = [0, 1, 4, 8, 12, 14, 19][oldStep];
-        state.wizardVersion = 2;
+        state.step = [0, 4, 7, 11, 15, 17, wizardCategories.length][oldStep];
+        state.wizardVersion = 3;
       }
     }
   } catch (error) {}
@@ -4677,7 +4681,10 @@ function initEscapeDesigner() {
     return value || "Por decidir";
   }
   const wizardCategories = [
-    { title: "El alojamiento", description: "Empecemos por lo más importante: ¿en qué tipo de lugar te imaginas nuestra escapada?", key: "stayType", kind: "types" },
+    { title: "Cabañas y construcciones de madera", description: "Empecemos por las cabañas de madera y los alojamientos con arquitectura cálida y natural.", key: "stayType", kind: "types", groupIndex: 0 },
+    { title: "Casas rurales tradicionales", description: "Ahora descubre las casas rurales con historia, piedra y esencia de campo.", key: "stayType", kind: "types", groupIndex: 1 },
+    { title: "Glamping y alojamientos singulares", description: "También podemos elegir algo diferente: dormir bajo las estrellas o en un alojamiento muy especial.", key: "stayType", kind: "types", groupIndex: 2 },
+    { title: "Otras formas de turismo rural", description: "Y estas son otras opciones para disfrutar de una escapada en plena naturaleza.", key: "stayType", kind: "types", groupIndex: 3 },
     { title: "El paisaje", description: "Cierra los ojos e imagina qué te gustaría ver al abrir la ventana por la mañana.", key: "landscape", prompt: "¿Qué paisaje nos gustaría?", items: options.landscape },
     { title: "El destino", description: "Ahora pensemos hasta dónde nos apetece viajar para encontrar ese lugar especial.", key: "area", prompt: "¿En qué zona buscamos?", items: options.area },
     { title: "La privacidad", description: "¿Cómo de escondido debería estar nuestro pequeño refugio?", key: "privacy", prompt: "¿Qué nivel de intimidad preferimos?", items: options.privacy },
@@ -4697,7 +4704,6 @@ function initEscapeDesigner() {
     { title: "Cómo llegar", description: "Un último detalle práctico antes de terminar de diseñar nuestro viaje.", key: "transport", prompt: "¿Cómo llegaríamos hasta allí?", items: options.transport },
     { title: "Los últimos detalles", description: "Ya casi está. Añade cualquier fecha, idea o detalle imprescindible que quieras guardar para cuando busquemos el alojamiento.", kind: "fields" }
   ];
-
   const photoLibrary = {
     cabin: { id: "photo-1758509362549-df81e9e779c5", credit: "vu anh" },
     glass: { id: "photo-1755795922314-a74332360877", credit: "Bram Van Oost" },
@@ -4768,7 +4774,9 @@ function initEscapeDesigner() {
     const category = wizardCategories[state.step];
     if (!category) return "";
     if (category.kind === "types") {
-      return renderTypeGroups() + imagePreview("stayType",state.stayType) +
+      const typeGroup = typeGroups[category.groupIndex];
+      const typeItems = typeGroup.items.concat(category.groupIndex === 0 ? [["Sorpréndeme","✨","No elijo un tipo: quiero descubrir algo que nos enamore."]] : []);
+      return group(typeGroup.title,"stayType",typeItems,false,false) + imagePreview("stayType",state.stayType) +
         "<p class='d17-hint'>Puedes cambiar tu elección tantas veces como quieras. Estas son tipologías y estilos de alojamiento: la disponibilidad y la denominación turística pueden variar según el destino.</p>";
     }
     if (category.kind === "fields") {
