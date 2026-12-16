@@ -4447,7 +4447,7 @@ function initEscapeDesigner() {
       state = Object.assign({}, defaultState, saved);
       if (!saved.wizardVersion) {
         const oldStep = Math.max(0, Math.min(6, Number(saved.step) || 0));
-        state.step = [0, 1, 4, 8, 12, 14, wizardCategories.length][oldStep];
+        state.step = [0, 1, 4, 8, 12, 14, 19][oldStep];
         state.wizardVersion = 2;
       }
     }
@@ -4847,6 +4847,8 @@ function initEscapeDesigner() {
     const total = wizardCategories.length;
     const percent = Math.round((state.step+1)/total*100);
     const progress = Array.from({length:total},function(_,i){return "<span class='" + (i <= state.step ? "done" : "") + "'></span>";}).join("");
+    const currentSelection = category.kind === "fields" ? true : (category.multi ? (Array.isArray(state[category.key]) && state[category.key].length > 0) : !!state[category.key]);
+    const nextLabel = state.step === total-1 ? "GUARDAR MI DISEÑO ♥" : (currentSelection ? "CONFIRMAR Y CONTINUAR →" : "SALTAR ESTA CATEGORÍA →");
     root.innerHTML = "<div class='d17-wrap'>" +
       "<div class='d17-topline'><span>AVENTURA INTERACTIVA · EXPEDIENTE 0017</span><span>DISEÑA TU ESCAPADA IDEAL</span></div>" +
       "<header class='d17-hero'><div class='d17-kicker'>✦ UNA INVITACIÓN PARA DOS ✦</div><h1>Diseñemos nuestra escapada perfecta</h1><p>Elige cada detalle de ese pequeño refugio al que nos gustaría escaparnos. No hay respuestas equivocadas: imagina, combina y crea un viaje a nuestra manera.</p></header>" +
@@ -4855,7 +4857,7 @@ function initEscapeDesigner() {
       "<section class='d17-panel'><h2>" + esc(category.title) + "</h2><p class='d17-lead'>" + esc(category.description) + "</p>" + renderStepBody() + "</section>" +
       "<div class='d17-nav'><span class='d17-nav-note'>♥ Tus elecciones se guardan automáticamente en este dispositivo.</span><div class='d17-actions'>" +
       "<button type='button' class='d17-action secondary' data-action='prev'" + (state.step===0 ? " disabled" : "") + ">← ANTERIOR</button>" +
-      "<button type='button' class='d17-action' data-action='next'>" + (state.step === total-1 ? "GUARDAR MI DISEÑO ♥" : (state.step===18 || (category.kind === "fields") ? "GUARDAR Y CONTINUAR →" : "CONFIRMAR Y CONTINUAR →")) + "</button></div></div></div>";
+      "<button type='button' class='d17-action' data-action='next'>" + nextLabel + "</button></div></div></div>";
     root.querySelectorAll(".d17-photo-preview img").forEach(function(img){
       img.addEventListener("error",function(){
         if (this.dataset.fallbackTried) return;
