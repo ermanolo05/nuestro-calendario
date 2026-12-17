@@ -1992,6 +1992,53 @@ h1{font-size:clamp(34px,6vw,58px);font-weight:normal;margin:12px 0 8px;text-shad
   .d17-action{padding:11px 13px;font-size:9px}
 }
 
+/* Día 18 · Revelado breve del regalo sorpresa */
+.d18-gift-card{
+  width:min(820px,100%);margin:0 auto;padding:clamp(22px,5vw,48px) 18px 30px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.d18-kicker{
+  color:#d5b078;font:700 10px Arial,sans-serif;letter-spacing:.24em;
+  animation:d18-kicker-in .8s ease both;
+}
+.d18-big-title{
+  margin:24px auto 0;color:#ffe4ad;
+  font:900 clamp(48px,12vw,104px)/.94 Arial,Helvetica,sans-serif;
+  letter-spacing:-.055em;text-shadow:0 0 16px #f4c87688,0 8px 34px #f2a94c55;
+  animation:d18-title-reveal 4.2s cubic-bezier(.2,.8,.2,1) both;
+}
+.d18-message{
+  max-width:650px;margin:0 auto;color:#f5ead8;
+  opacity:0;transform:translateY(15px);
+  animation:d18-message-appear 1.15s ease 3.15s forwards;
+}
+.d18-heart{margin:0 0 12px;color:#e8c58a;font-size:26px}
+.d18-message p{
+  margin:0 auto 13px;color:#f3e8d6;
+  font:clamp(14px,2.4vw,17px)/1.85 Georgia,serif;
+}
+.d18-message .d18-sign{
+  margin-top:23px;color:#e8c58a;font-style:italic;font-size:18px;
+}
+@keyframes d18-kicker-in{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes d18-title-reveal{
+  0%{opacity:0;transform:scale(.72) translateY(18px);filter:blur(8px)}
+  15%{opacity:1;transform:scale(1.06) translateY(0);filter:blur(0)}
+  24%,66%{opacity:1;transform:scale(1);filter:blur(0)}
+  100%{opacity:0;transform:scale(1.08) translateY(-20px);filter:blur(5px)}
+}
+@keyframes d18-message-appear{
+  to{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .d18-kicker{animation:none}
+  .d18-big-title{animation:none;opacity:0}
+  .d18-message{animation:none;opacity:1;transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -2150,6 +2197,10 @@ function unlockedDays(now = new Date()) {
   if (local.day > 24) return 24;
 
 
+
+  // Vista previa temporal del Día 18: se puede probar desde las 22:00 del 17.
+  // Durante el 18 sigue abierto; el Día 19 conserva su horario habitual de las 09:00.
+  if ((local.day === 17 && local.hour >= 22) || local.day === 18) return 18;
 
   // El día 16 se desbloquea con el horario general: 09:00, hora de Europe/Madrid.
   // Excepción puntual: el día 11 se adelanta al 10 de diciembre a las 20:00.
@@ -2320,6 +2371,9 @@ function getSurprise(day) {
   }
   if (day === 17) {
     return { title: "Diseñemos nuestra escapada perfecta", escapeDesigner: true };
+  }
+  if (day === 18) {
+    return { title: "Regalo sorpresa", giftSurprise: true };
   }
   if (day === 20) {
     return {
@@ -3150,6 +3204,20 @@ function openDay(day) {
             <p style="text-align:right;font-style:italic;color:#815638;margin-top:20px">${content.sign}</p>
           </div>
           <div class="photo-heart">♥</div>
+        </article>
+      `;
+    } else if (content.giftSurprise) {
+      surprise.classList.remove("romantic-letter");
+      surprise.innerHTML = `
+        <article class="d18-gift-card" aria-live="polite">
+          <div class="d18-kicker">✦ UNA PEQUEÑA SORPRESA ✦</div>
+          <h2 class="d18-big-title">REGALO<br>SORPRESA</h2>
+          <div class="d18-message">
+            <div class="d18-heart">♥</div>
+            <p>Sé que no es el regalo del siglo. Es una chuminada, sí, pero la vi y me apeteció regalártela.</p>
+            <p>No hace falta que sea una fecha especial ni que haya un gran motivo. Simplemente pensé en ti, me hizo ilusión tener este detalle contigo y quería verte sonreír un ratito.</p>
+            <p class="d18-sign">Espero que te guste, mi amor. ♥</p>
+          </div>
         </article>
       `;
     } else if (content.letter) {
