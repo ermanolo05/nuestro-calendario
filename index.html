@@ -2198,10 +2198,6 @@ function unlockedDays(now = new Date()) {
 
 
 
-  // Vista previa temporal del Día 18: se puede probar desde las 22:00 del 17.
-  // Durante el 18 sigue abierto; el Día 19 conserva su horario habitual de las 09:00.
-  if ((local.day === 17 && local.hour >= 22) || local.day === 18) return 18;
-
   // El día 16 se desbloquea con el horario general: 09:00, hora de Europe/Madrid.
   // Excepción puntual: el día 11 se adelanta al 10 de diciembre a las 20:00.
   if (local.day === 10 && local.hour >= 20) return Math.max(10, Math.min(24, local.day + 1));
