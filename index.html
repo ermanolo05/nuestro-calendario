@@ -2196,10 +2196,6 @@ function unlockedDays(now = new Date()) {
   if (local.day < 1) return 0;
   if (local.day > 24) return 24;
 
-  // El día 19 se omite: el siguiente desbloqueo será directamente el día 20.
-  // Hasta las 09:00 del día 20 permanecen abiertos únicamente los días 1–18.
-  if (local.day === 19 || (local.day === 20 && local.hour < RELEASE_HOUR)) return 18;
-
 
 
   // El día 16 se desbloquea con el horario general: 09:00, hora de Europe/Madrid.
@@ -2375,6 +2371,20 @@ function getSurprise(day) {
   if (day === 18) {
     return { title: "Regalo sorpresa", giftSurprise: true };
   }
+  if (day === 19) {
+    return {
+      title: "La víspera de nuestro primer año",
+      letter: true,
+      paragraphs: [
+        "Hoy es la víspera de un día muy especial para nosotros. Mañana hará un año desde aquel 20 de diciembre en Altea, cuando empezamos oficialmente esta aventura juntos.",
+        "Parece mentira todo lo que hemos vivido en estos doce meses. Los viajes, las escapadas, las risas, los planes improvisados, las pequeñas tonterías y hasta los días que no han sido tan fáciles. Si algo tengo claro es que todos esos momentos han ido construyendo una historia que me encanta vivir contigo.",
+        "No quería que terminara el día sin recordarte que, si pudiera volver atrás, volvería a elegirte. Volvería a hacerte aquella pregunta y volvería a desear con todas mis ganas que me dijeras que sí.",
+        "Gracias por este primer año, por cada recuerdo y por todo lo que todavía nos queda por vivir.",
+        "Mañana celebramos nuestro primer aniversario, pero ojalá sea solamente el primero de muchísimos."
+      ],
+      sign: "Te quiero muchísimo, mi niña. Y qué suerte la mía de tenerte. ♥"
+    };
+  }
   if (day === 20) {
     return {
       title: "♥ 20 de diciembre · Nuestro día ♥",
@@ -2393,7 +2403,7 @@ function createCalendar() {
   const available = unlockedDays();
 
   for (let day = 1; day <= 24; day++) {
-    const isOpen = day <= available && day !== 19; // El día 19 se omite; el 20 abre directamente.
+    const isOpen = day <= available; // Acceso según la fecha y las excepciones configuradas en unlockedDays().
     const button = document.createElement("button");
     button.type = "button";
     button.className = "day" + (day === 20 ? " special" : "");
@@ -2547,7 +2557,7 @@ function initMysteryGift(){
   });
 }
 function openDay(day) {
-  if (day < 1 || day > 24 || day === 19 || day > unlockedDays()) return;
+  if (day < 1 || day > 24 || day > unlockedDays()) return;
 
   modalTimers.forEach(clearTimeout);
   modalTimers = [];
@@ -4310,8 +4320,7 @@ function updateCountdown() {
   const now = new Date();
   const local = madridParts(now);
   const available = unlockedDays(now);
-  let targetDay = Math.min(24, Math.max(1, available + 1));
-  if (targetDay === 19) targetDay = 20;
+  const targetDay = Math.min(24, Math.max(1, available + 1));
   let targetYear = YEAR, targetMonth = 12;
   // Los días 7, 9 y 12 abren a medianoche; el día 11 se adelanta al día 10 a las 20:00; el resto a las 09:00.
   const targetHour = (targetDay === 7 || targetDay === 9 || targetDay === 12 || targetDay === 15) ? 0 : targetDay === 11 && local.day === 10 ? 20 : RELEASE_HOUR;
@@ -4327,7 +4336,7 @@ function updateCountdown() {
   document.getElementById("minutes").textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2,"0");
   document.getElementById("seconds").textContent = String(totalSeconds % 60).padStart(2,"0");
   const note = document.getElementById("countdown-note");
-  const openCount = available - (available >= 20 ? 1 : 0);
+  const openCount = available;
   if (openCount >= 23) {
     note.textContent = "♥ ¡Ya están abiertas todas las sorpresas! ♥";
   } else if (openCount === 0) {
